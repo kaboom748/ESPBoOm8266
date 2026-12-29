@@ -1,3 +1,5 @@
+> **Beyond Wi-Fi — Experimental LTE Spectrum Reception:** ESPBoOm8266 extends the ESP8266's native radio capabilities beyond the standard 2.4 GHz Wi-Fi band, enabling raw I/Q acquisition and spectrum visualization at selected LTE cellular frequencies without additional RF hardware. Reception has been experimentally verified at 1877.5, 1955, 2147.5 and 2650 MHz using a HackRF Pro reference source. For actual LTE cell detection and broadcast information decoding, see the companion project [ESP8266-LTE](https://github.com/kaboom748/ESP8266-LTE).
+
 # ESPBoOm8266
 
 **Raw I/Q capture and WebSDR for the ESP8266EX** · [V8.5 guide](ESP8266_WebSDRv8/README.md) · [Browser viewer](ESP8266_WebSDRv8/WebSDR-V8.5.html) · [D1 mini firmware](ESP8266_WebSDRv8/ESP8266_WebSDRv8/build/esp8266.esp8266.d1_mini/ESP8266_WebSDRv8.ino.bin) · [Arduino source](ESP8266_WebSDRv8/ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino)
