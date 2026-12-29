@@ -1,12 +1,102 @@
-
 # ESPBoOm8266
-Raw IQ Capture with ESP8266 SDR [NOW FAST AND COVERING 90mhz wide !!!]
+
+**Raw I/Q capture and WebSDR for the ESP8266EX** · [V8.5 guide](ESP8266_WebSDRv8/README.md) · [Browser viewer](ESP8266_WebSDRv8/WebSDR-V8.5.html) · [D1 mini firmware](ESP8266_WebSDRv8/ESP8266_WebSDRv8/build/esp8266.esp8266.d1_mini/ESP8266_WebSDRv8.ino.bin) · [Arduino source](ESP8266_WebSDRv8/ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino)
+
+ESPBoOm8266 uses the ESP8266’s own 2.4 GHz radio to capture short bursts of complex I/Q samples. Open a single HTML file in desktop Chrome to explore the spectrum, inspect the waterfall and export raw samples. Connect over **USB** for setup and offline work or **Wi-Fi** for faster updates.
+
+The default **90 MHz panorama** spans **2,392–2,482 MHz**. The ESP8266 visits three overlapping windows in sequence. Each 40 MHz window is a separate snapshot, so a short transmission can fall between captures.
+
+<img width="1888" height="903" alt="ESPBoOm8266 WebSDR V8.5 browser interface" src="https://github.com/user-attachments/assets/3f176800-7c3b-4f48-bb88-2fce60c06dd8" />
+
+[Quick start](#quick-start) · [Version guide](#version-guide) · [Reading the spectrum](#reading-the-spectrum) · [Bench results](#bench-results) · [Original images](#original-images) · [Historical guide](#historical-guide)
+
+## Quick start
+
+1. **Try the viewer.** Open [WebSDR-V8.5.html](ESP8266_WebSDRv8/WebSDR-V8.5.html) on GitHub and select **Download raw file**. Open the downloaded file in desktop Chrome. Choose **Local demo** to explore simulated signals without a board.
+2. **Prepare the receiver.** If V8.5 is already installed, skip this step. Otherwise exit the demo and follow the [firmware installation guide](ESP8266_WebSDRv8/README.md#install-the-firmware). The supplied D1 mini image targets an ESP8266EX with 4 MB flash and a 26 MHz crystal. For a custom build, use [these settings](ESP8266_WebSDRv8/README.md#build-from-source) with a **160 MHz CPU**.
+3. **Start over USB.** Use a data cable, close any serial monitor and click **Open USB**. The running firmware uses **1,500,000 baud, 8N1**. Choose **Single** to examine one window or **Panorama** for all three.
+4. **Switch to Wi-Fi if desired.** With USB connected, open **Network**, choose a 2.4 GHz access point on channel 1–11, and enter the credentials. Select DHCP or a static address, then **Save and connect**. Once the receiver has an IP address, click **Open stream** and close the panel to resume acquisition.
+
+The V8.5 viewer runs on your computer. It connects directly to one receiver over Web Serial or a TCP WebSocket on port 81. No relay or local server is required. Use a trusted network because the WebSocket is unencrypted. The optional browser installer downloads its flashing module on first use.
+
+<details>
+<summary>V8.5 screenshot and connection controls</summary>
+
+<img width="842" height="740" alt="Additional screenshot from the WebSDR V8.5 guide" src="https://github.com/user-attachments/assets/86e7171f-0add-4fb7-8e84-bf622718a5d8" />
+
+- **Close stream** closes the WebSocket and leaves the board connected to the access point.
+- **Disconnect** takes the board offline and keeps the saved network.
+- **Forget network** removes the Wi-Fi profile and preserves the pairing key and board calibration.
+- **Factory reset** clears the profile and calibration, replaces the pairing key and restarts the receiver.
+
+See [Wi-Fi setup and pairing](ESP8266_WebSDRv8/README.md#set-up-wi-fi) for reconnecting without USB.
+
+</details>
+
+## Version guide
+
+Use the viewer and firmware from the same directory. Folder names reflect the project’s development history. The original `v1beta` directory, for example, includes firmware revisions through V4.
+
+| Directory | What changed | How to use it |
+|---|---|---|
+| [V8 · WebSDR V8.5](ESP8266_WebSDRv8/) | USB and Wi-Fi in one viewer, extended tuning, two I/Q sources and per-board frequency correction | Start with the [V8.5 guide](ESP8266_WebSDRv8/README.md). |
+| [V7 · WiFiSpeed](ESP8266_WebSDRv7WIFISPEED/) | Three-window panorama over Wi-Fi with the web interface hosted on the ESP | Choose one sketch variant. See the [Wi-Fi guide](ESP8266_WebSDRv7WIFISPEED/README.md) and [demo video](ESP8266_WebSDRv7WIFISPEED/example.mp4). |
+| [V6 · NoCopy](ESP8266_v6-160mhz-NOCOPY/) | Direct reading of BANK0 at 160 MHz without an intermediate sample copy | Use the [V6 Web Serial viewer](ESP8266_v6-160mhz-NOCOPY/ESP8266_WebSDRv6.html). |
+| [V5 · ASM](ESP8266v5-160mhz-ASM/) | 160 MHz operation and an Xtensa assembly copy routine | Use the [V5 Web Serial viewer](ESP8266v5-160mhz-ASM/ESP8266_WebSDRv5.html). |
+| [V3 beta](ESP8266_WebSDR-v3beta/) | Spectral zoom with the `ZCAP` command | Use the [V3 Web Serial viewer](ESP8266_WebSDR-v3beta/ESP8266_WebSDRv3.html). |
+| [V1 beta · original package](ESP8266_WebSDR-v1beta/) | Early serial captures, experiments and V4 reference firmware at 80 MHz | See the [original instructions](ESP8266_WebSDR-v1beta/README.md) and [validation archive](ESP8266_WebSDR-v1beta/validation/). |
+
+## Reading the spectrum
+
+**BANK0** is useful for locating activity across a wide span. Switch to the **Estimator** to inspect a narrow region with finer FFT spacing. The following figures use 2,048 complex samples and a 2,048-point FFT.
+
+| V8.5 source | Nominal rate during capture | Burst duration | FFT bin spacing | I/Q components |
+|---|---:|---:|---:|---|
+| BANK0 | 40 MS/s | 51.2 µs | 19,531.25 Hz | 10-bit or 8-bit |
+| Estimator | 1.6 MS/s | 1.28 ms | 781.25 Hz | 8-bit |
+
+In the default BANK0 panorama, the three centers are **2,412**, **2,437** and **2,462 MHz**. Adjacent windows overlap by 15 MHz. The viewer aligns their spectra and combines power in the overlaps. The three windows cannot be treated as one simultaneous, phase-coherent I/Q recording.
+
+- **Frequency.** Tune in 1 kHz steps. Auto selects the 5/6 mixer ratio below 2,300 MHz and 1/1 at or above it. The PLL can reject individual settings. Its readback checks the programmed divider. Verify reception with a known signal before relying on a frequency.
+- **Signal level.** Read the spectrum in dBFS. The optional BANK0 compensation adjusts the displayed response across a window. It can also raise the noise floor. Absolute antenna power in dBm requires separate calibration.
+- **Peak stability.** Under **Diagnostics and measurement limits**, check how often the strongest bin falls within one bin of the latest peak over the last 12 captures. Retune slightly and compare the same absolute frequency to check for artifacts.
+- **Timing.** LIVE favors the newest complete frame. Watch the sampled-time estimate, longest frame interval, CRC errors and skipped frames when looking for short bursts.
+
+Chrome normally calculates the FFT and draws the waterfall. **Compact** and **ESP · SPEC** can move spectrum processing to the board. Use **Full I/Q** for raw exports or WFM audio. See the [viewer controls](ESP8266_WebSDRv8/README.md#acquisition-and-tuning) and [frequency calibration procedure](ESP8266_WebSDRv8/README.md#frequency-calibration).
+
+## Bench results
+
+Two ESP8266EX boards were checked against a HackRF Pro in a closed RF enclosure. The tests used a relative frequency reference. Across **21 center frequencies**, 137 of 182 tone observations met the screening criteria and 45 were inconclusive. The results apply to the tested points and conditions.
+
+| Center frequency | Observed on the two boards |
+|---|---|
+| 1,800 MHz | Both boards rejected the requested PLL setting at 5/6. |
+| 1,955 MHz | The Estimator passed all eight checks. BANK0 passed four with the stronger reference. |
+| 2,400 MHz | All eight checks passed. The largest interpolated error was 103 Hz relative to the HackRF. |
+| 2,900 MHz | No tone observation met the screening criteria. |
+
+During a 120-second simultaneous Wi-Fi test, the receivers delivered **22.74 and 22.65 panoramas/s** in three-window, 10-bit mode. No CRC errors or spontaneous disconnects were observed. The longest interval between valid frames was 386 ms.
+
+These measurements used the source-built **DOUT** configuration with TCP MSS 1,460. The published D1 mini **DIO** binary uses TCP MSS 536. See the [build comparison](ESP8266_WebSDRv8/README.md#build-profiles) and [test results](ESP8266_WebSDRv8/README.md#bench-results) before comparing throughput.
+
+## Original images
+
 <img width="1919" height="1050" alt="microwave" src="https://github.com/user-attachments/assets/4504c803-7d14-442c-af53-157d98534210" />
+
 <img width="1913" height="987" alt="1" src="https://github.com/user-attachments/assets/48c12fb6-30a6-462f-bd5a-3e39370ca46a" />
+
 <img width="1916" height="987" alt="2" src="https://github.com/user-attachments/assets/3e62cac4-3f41-4fba-962f-4d14dc15d48a" />
+
+<details>
+<summary>ESP8266 I/Q capture reference · 4,800 × 7,700 pixels</summary>
+
 <img width="4800" height="7700" alt="ESP8266_IQ_CAPTURE_REFERENCE" src="https://github.com/user-attachments/assets/14cbf9f5-21d1-4aaf-8c18-bab8f3683f3d" />
 
-# ESPBoOm8266 — ESP8266 WebSDR
+[Open the full-resolution reference](https://github.com/user-attachments/assets/14cbf9f5-21d1-4aaf-8c18-bab8f3683f3d)
+
+</details>
+
+## Project credits
 
 **Original project credit: [ESPARGOS / ESP-WebSDR](https://github.com/ESPARGOS/esp-web-sdr).**
 
@@ -20,7 +110,20 @@ this project** belongs to **kaboom748**, the creator of this port. The rest of
 the project builds on ESPARGOS's work, with the adaptations needed to connect
 the ESP8266 firmware to the browser. This is an independent port.
 
-## What it does
+See the [repository license](LICENSE) and [original third-party notices](ESP8266_WebSDR-v1beta/THIRD_PARTY_NOTICES.txt). The V8.5 [radio driver](ESP8266_WebSDRv8/ESP8266_WebSDRv8/Radio.h) credits SP8ESA and includes the MIT notice. The [WebSocket implementation](ESP8266_WebSDRv8/ESP8266_WebSDRv8/Socket.h) credits Links2004/arduinoWebSockets under LGPL-2.1-or-later.
+
+## Historical guide
+
+The original guide below documents the **V4 firmware in [ESP8266_WebSDR-v1beta](ESP8266_WebSDR-v1beta/)**. All file paths in its instructions are relative to that folder. Its 80 MHz CPU setting, 1,000,000 baud serial default, legacy commands and validation results apply to that version. For V8.5, use [the current guide](ESP8266_WebSDRv8/README.md).
+
+<details>
+<summary>ESPBoOm8266 — ESP8266 WebSDR · Original V4 instructions, protocol and validation</summary>
+
+**Original project announcement**
+
+> Raw IQ Capture with ESP8266 SDR [NOW FAST AND COVERING 90mhz wide !!!]
+
+### What it does
 
 ESPBoOm8266 captures short bursts of raw I/Q samples from an ESP8266 and displays
 their spectrum and waterfall in a web browser. It consists of two runtime files:
@@ -37,9 +140,9 @@ The firmware runs from normal flash using the Arduino ESP8266 core. No RFTest
 firmware, RFTest library, or custom linker script is required. The HTML is opened
 on your computer; it is not uploaded to the ESP8266 or served over its Wi-Fi.
 
-![ESPBoOm8266 browser interface](validation/interface_ESPBoOm8266.png)
+![ESPBoOm8266 browser interface](ESP8266_WebSDR-v1beta/validation/interface_ESPBoOm8266.png)
 
-## Current capabilities
+### Current capabilities
 
 | Feature | This release |
 | --- | --- |
@@ -62,7 +165,7 @@ The supported tuning range belongs to this release. Reception at 433 MHz,
 5 GHz, or experimental frequencies obtained by changing crystal/PLL settings
 is not an implemented or validated feature.
 
-## What you need
+### What you need
 
 - An ESP8266 development board with a USB-to-serial bridge. The reference
   configuration is **NodeMCU 1.0 / ESP-12E with 4 MB flash**.
@@ -75,7 +178,7 @@ of the specified core. Other core versions, SDKs, CPU speeds, and memory layouts
 have not been qualified for this capture method. No extra Arduino library is
 needed: `ESP8266WiFi` is included with the core.
 
-## Compile and flash with Arduino IDE
+### Compile and flash with Arduino IDE
 
 1. Open Arduino IDE preferences and add the following Boards Manager URL:
 
@@ -120,7 +223,7 @@ settings; see the [core's board options](https://arduino-esp8266.readthedocs.io/
 The HTML does not flash the board. Use the sketch and the procedure above for
 this ESP8266 port.
 
-## Connect and use the browser interface
+### Connect and use the browser interface
 
 1. Connect the board by USB to the computer running the browser. If a VM owns
    the USB device through passthrough or redirection, release it to the host
@@ -147,7 +250,7 @@ The **Floor**, **Range**, **Trace averaging**, **Max hold**, and **Auto scale**
 controls adjust how the spectrum is presented. They do not change the physical
 sample rate or turn the burst captures into a continuous recording.
 
-## Understand the display
+### Understand the display
 
 | FFT size | Nominal duration per FFT window | FFT-bin spacing |
 | ---: | ---: | ---: |
@@ -183,7 +286,7 @@ This is the convention used for the frequency-axis direction in this project.
 The numeric range is -512 to +511 per stored component; it does not establish
 10 effective bits of analog resolution.
 
-## Serial throughput and troubleshooting
+### Serial throughput and troubleshooting
 
 **1 Mbaud is the configured default, not a guarantee of lossless operation on
 every USB bridge or host.** Byte losses were observed during high-rate tests,
@@ -211,7 +314,7 @@ At 115200 baud, the extra pacing is disabled, but 5120 payload bytes alone take
 about 444.4 ms. That rate is also not a universal guarantee against transport
 errors. A hardware reset restores **1,000,000 baud** and **`PACE 3000`**.
 
-## Developer notes
+### Developer notes
 
 The capture mechanism reserves **8192 bytes at `0x3FFE8000`**, followed by
 **64 guard bytes at `0x3FFEA000`**. The `iqStorage` symbol must remain at
@@ -251,9 +354,9 @@ or marker after the binary payload**. Read exactly the announced length.
 microseconds, rather than transfer time. Rejected commands or invalid captures
 return an error instead of a binary block.
 
-## Validation and included files
+### Validation and included files
 
-The detailed [validation report](VALIDATION.md) distinguishes firmware versions
+The detailed [validation report](ESP8266_WebSDR-v1beta/VALIDATION.md) distinguishes firmware versions
 and test conditions. RF measurements were made on v2, with further command,
 frequency/gain, and browser checks on v3. The v4 checks covered the build,
 flashing, startup at 1 Mbaud, command communication, and frontend regression
@@ -262,14 +365,14 @@ at 1 Mbaud. A complete comparison of both boards was not finished.
 
 | File | Purpose |
 | --- | --- |
-| [ESP8266_WebSDR/ESP8266_WebSDR.ino](ESP8266_WebSDR/ESP8266_WebSDR.ino) | Arduino firmware source. |
-| [ESP8266_WebSDR.html](ESP8266_WebSDR.html) | Standalone browser application. |
-| [VALIDATION.md](VALIDATION.md) | Detailed test results and limitations; currently in French. |
-| [validation/firmware_v4_1M.bin](validation/firmware_v4_1M.bin) | Reference compiled v4 firmware for the documented configuration. |
-| [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) | Upstream attribution and bundled license notices. |
-| [SHA256SUMS.txt](SHA256SUMS.txt) | Checksums for the packaged files. |
+| [ESP8266_WebSDR/ESP8266_WebSDR.ino](ESP8266_WebSDR-v1beta/ESP8266_WebSDR/ESP8266_WebSDR.ino) | Arduino firmware source. |
+| [ESP8266_WebSDR.html](ESP8266_WebSDR-v1beta/ESP8266_WebSDR.html) | Standalone browser application. |
+| [VALIDATION.md](ESP8266_WebSDR-v1beta/VALIDATION.md) | Detailed test results and limitations; currently in French. |
+| [validation/firmware_v4_1M.bin](ESP8266_WebSDR-v1beta/validation/firmware_v4_1M.bin) | Reference compiled v4 firmware for the documented configuration. |
+| [THIRD_PARTY_NOTICES.txt](ESP8266_WebSDR-v1beta/THIRD_PARTY_NOTICES.txt) | Upstream attribution and bundled license notices. |
+| [SHA256SUMS.txt](ESP8266_WebSDR-v1beta/SHA256SUMS.txt) | Checksums for the packaged files. |
 
-## Upstream and licenses
+### Upstream and licenses
 
 The web interface is derived from
 [ESPARGOS/esp-web-sdr](https://github.com/ESPARGOS/esp-web-sdr), using upstream
@@ -280,7 +383,7 @@ links remain in the page footer.
 
 ESPARGOS licenses ESP-WebSDR under **GNU GPL version 3 or later**. Bundled
 third-party assets retain their own notices, including the font's SIL Open
-Font License. See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for the
+Font License. See [THIRD_PARTY_NOTICES.txt](ESP8266_WebSDR-v1beta/THIRD_PARTY_NOTICES.txt) for the
 included license text and attribution.
 
-
+</details>
