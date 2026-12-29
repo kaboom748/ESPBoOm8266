@@ -1,0 +1,3728 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; connect-src ws: wss: https://esm.sh/@espressif/esptool-js@0.8.3/es2022/esptool-js.bundle.mjs; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>WebSDR V8.5 · ESPBoOm8266</title>
+    <link rel="icon" type="image/png" sizes="194x194" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMIAAADCCAYAAAAb4R0xAAAACXBIWXMAAC9dAAAvXQFfhGY8AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAACY9JREFUeJzt3euLXAcdxvHvOXPZuexlZnY32U2yu0matElrE+OFljYFxVKlSRViUcGqCJGKIBXxhYK+6jtBWn3hpSCIVahCDLQIokaktmgakSaxiTG3Tcxm425mZ3czOzs7l3N8oUJtWpWZk/mdM/N8/oHztMx3Z845mTPOPUcP+oj0ONd6gEgYKAQRFIIIoBBEAIUgAigEEUAhiAAQtx4QJr7n4602rGeEmtsXx4k71jMC11Mh+A2f6rklapfL1GYq1K6UqV2r4C3X8apN/LpnPTESEuvSZHYXyO2bom9zv/WcQDjdfme5fnWFlT9eZ+VEkdU/L+JV9Rc/SLkPTjH6qe04sWh/yu7KdwSv2qD88hxLv77C6ulF6zldbfH5S/grDdZ//i7rKW3pqhCaC2ssHJ5m6Vcz+svfQUtHZsjsGWZg75j1lJZ1RQiNhSqlQ9Ms/vKKPucbWTh0USFY8Rs+i7+4TPHH5/BWm9ZzetraxRvU56skRlPWU1oS2RAqJ0vMfe8UtSsr1lPkX6rnlhVCp/gNn+vPnqX0/DR09fWu6PGWa9YTWhapEOpzq8x+4wTVM0vWU+RNeI3onp9FJoTKq0Wufv1VvIrOBSR4kQhh6cgMc985hd/QZyG5NUIfQvG58xSfO289Q7pcqO+Llw5PKwLpiNCGcOPFa8w/e9Z6hvSIUIZQOV7k2rdOgqdzAumM0IXQXKwx+/RJnRhLR4UrBM9n9qmTNEvRvTEj0RSqEBYOT1M5XrSeIT0oNCHU56sUf3rBeob0qNCEMPfMafw13TUWG6EIoXxsnpVj89YzpIfZh+DD9R/pfoHYMg+hfHSO2qWy9QzpceYhFA9dtJ4gYhtC5cQCa2f13YJu4UT4uV+mISz/Zsby8BKw2EDCekLLzELw6x7lV+asDi+3QHJiwHpCy8xCKB+d07fNukis0EffZNZ6RsvsQviD3g26SX7/JLjRPUkwC6FyqmR1aAlY6vYhco9MWc9oi8lXNetXV2gurFkcWgKWumOIDV9+O27C/Ep8W0xCqLymB/NGXWJ9mtwjk+Q+MNkVv5dgEkL1/LLFYd+Sm42TfecIqdsGcfsTxFKhf6aBGacvRmJThuRYxnpKoMw+GoXF0Ps2MvLp24n1R/cauLTPJoTZisVhb1L48BZGPrHdeoaEQMfPcPy6R71of6Lcf996Rh5TBPJPHQ+huVgzfzqFm4qz7vGdEP1zPAlIx0PwQvAttIH3jBMfSlrPkBDp/EejEPx8a3ZXwXqChEznPxpV7R8dHh+O5o9ZyK3T+duBDfuPRk4q2ndBJXh6RYigEEQAhSACKAQRQCGIAApBBFAIIoBCEAEUggigEEQAhSACKAQRQCGIAApBBFAIIoBCEAEUggigEEQAhSACKAQRQCGIAApBBFAIIoBCEAEUggigEEQAhSACKAQRQCGIAApBBFAIIoDRr2pau/TE760nRJMDsf4EyY1ZMrsL5N4/QazQZ70qEHpHkP+fD80bdVb/skjxJxe4+PjvKL1wyXpVIBSCtMyre8x//wzXnz1rPaVtCkHatvCzi1SOF61ntEUhSPt8KD53wXpFWxSCBGL1dIlGac16RssUggSmenbJekLLFIIEprlYs57QMoUggfHq9j8m3yqFIIJCEAEUggigEEQAhSACKAQRQCGIAApBBFAIIoBCEAEUggigEEQAhSACKAQRQCGIAApBAuQ4jvWElikECUysP2E9oWUKQQKTHE9bT2iZQpBAxPoTJLcOWM9omUKQQOQensCJRfflFN3lEhrJ8Sz5D222ntEWhSBtSY5n2fjVPbjZaD9YPdrrxYybjTP00CaGH90a+QigR0PIPzJFLJ+0nhE5juviDsZJjmdJbR/CiUf3vsEb9WQIgw9uoG8qulc4JHg6RxBBIYgACkEEUAgigEIQARSCCKAQRACFIAIoBBFAIYgACkEEUAgigEIQARSCCKAQRACFIAIoBBFAIYgACkEEUAgigEIQARSCCKAQRACFIAIoBBFAIYgACkEEUAgigEIQARSCCGARQiLW8UO+kV/1rCdIyHQ8hFif/ZtQ43rVeoKETMdflU7a/rdJVo4XrSdIyHQ8BLfP/qPR8ouzNEs16xkSIp0PIZcE1/a3t/xqk79/9xT4pjMkRDofQsIlPtzX6cPepHx0jvkf/lUxCGB0+TQ5nrE47E1Kh6e59s2TNJf1ManXmZy5JsYycGLB4tA3Wf7tLOVj82T3jJLaNkhsKIGbtD+PCSsnFSOxMUNyLBx/zIJiEkJq6wBLFgd+C95KgxsvzXLjpVnrKZGRGE2R2zdFbt8ETsL+kni7TP4L0nfmLQ4rAarPV5n/wRn+9pVXaBSjf1/G5hxhop/YQMLi0BKw6rllZp78E/5a03pKW2ze0xxI79C7QrdYmy5TeuGS9Yy2mH246793ndWh5RYo/fwyeNG9Fm0aghO3vbEmwWmWaqxdXrGe0TKzENxsnMyeEavDyy1Qu1y2ntAy0+teA3vHLA8vAWuWo3tj0jaE+8dIrEtbTpAA+dE9RbANwYk7FA5stpwgAoTgq5qDD27Su4KYMw/BiTsMf+w26xnS48xDABh87wYyd+sGm9gJRQg4sP6zd+F2wT/ekmgKzSsvsTFDXifOYiQ0IQAUPnobmV0F6xnSg0IVguM6jH9xF7F80nqK9JhQhQAQyyUZ/8Ld+ndI0lGhCwEgs3uYsSfeZv60C+kdoQwBYOCBcdYd3GE9Q3pEaEMAyD08wchj20BvDHKLhToEgMKjW9nwpd1d8QVxCa9IvLr671/Pxq+9Azdr/9xU6U6RCAEgs6vA5qfvI70zZz1FulBkQgCIj6bY9OS7KRzYoitKIeTGI/Vy+g+RW+7EHUY+uZ2JJ99FcrLfeo68jjsY3RuhkQvh39J35Zl66l5GD96Bm9YjGsMgvW3QekLLIhsCgBNzye+fYvO395LfN6krS4ZSWweJj6asZ7SsK1458Xwfo5/ZwZZnHiC/fwonpXeITit8ZKv1hLY49xw9GOGvXL85b7VJ+eVrLB2ZYfX0ovWcrjf00CbWf+5O6xlt6coQXq9+dYXysXkqJxZYfW0Rr9qwntQ9HCgc2MLwx7fhRPwqXteH8Hp+w6d6dona5TK1qxVqV8rUrlXwFut4aw38Rs/8r2hLcjxDevcw+X2TJCey1nMC0VO3ap24Q3pn7i1vyvkNH29N7xj/jdsX78p/It9TIfwvTtwhFtfj6ntRV1w1EmmXQhBBIYgACkEEUAgigEIQARSCCAD/AEB4Jj9XrfgOAAAAAElFTkSuQmCC" />
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAfPAAAHzwGGUVlPAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAdhJREFUWIXtl8tOwkAUhv9pKTLUBKuoiKyMGokoboxPoI/gyqWJaxf6Dj6Aica9D+EbGDdeI15IXBAT8IakAgJt3bBBptMZK5AY/+X0dP7v5MztkKXjdQc9VMAzwnZQuSmiel+CVawBErjaKEVkJQGQHwKUz15QOMiglvsQd/0OMa4jnDLkAd6PcsjvXQO2vwrZZp37XWENVm+LKOxnfJuLiAnwfJiFY9m/YkBUzgIAowTWRx2Vi7e2QEVToMV1kAB/wpbJoyHQ1KAcQOOxzMx+bDsNfXFY2FxUbSWwKhYzMDQV+XVzJkC39Q/QcwDvu6Cp/O4VEJTj7UvoGFydAFHd/xMGME+epMwBwARAkwbCC0OuMR0vgV1lb+uuAXip4wBE41sIrwE6a4AE5HiD4zrovORd4Kb4VhrqQFAKQER/fw38A0gDqFRlBlbv3jsC0LYLAvEwiELgfHuQPu6cIpjQued621xDIcQ256C4JMUEUHUNNGWgfP7aMu40HHw+mMLmAIBsCZXLV+5TjplOdG1SKlOeHIv/tGe6hKYHMLIxA6KIv4B/KteTMLKSgDZKfbdmSr/G/U48u+Nmc/p5V0KjWJMy12IUkWUfzSkAQCGgSQM06d5g+tEXPRp44fhZufwAAAAASUVORK5CYII=" />
+    <link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAPnAAAD5wHDtfxxAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAARBJREFUOI1jND+Z8p8BCfz/+Zfh54MvDP9+/GFAB0wcLAwc6vwoYizInE97nzG8mn0Dq2YYUJxhy8AqwYlpwM/bHxleTr3K8P/ff6wa4eDfP+wu+HziFVyzYIA8A5sUN4ZeRjZmBlYJLuwG/Hn3Ey4oHKHMwMSB4jucgIkoVXgAVmu+nHjNwMSKaTYjJzMDt5EIYQNeTLiM00aFGTYMbEjhQLoX/qPGElYXSBToYvcCGxMDmwRq7GA1gMdCdABigUWIHS74dsVdnAmJz06CgYGJEdMAHnMxhvfrHzD8//ef4f2Ghzht5FTjY2BFMhzuBQ41fgaxHC3CfmdC9TWKan4naQY+awm82Rk5JzIwMDAAAOvARg+iPTXRAAAAAElFTkSuQmCC" />
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#101821;--input:#0a111a;--border:#263544;--text:#ecf2f8;--sub:#a5b5c6;--accent:#61e5cd;--violet:#c395ff;--yellow:#ffda64;--green:#67eca1;--warn:#ffbb75;--bad:#ff949b;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);font:14px/1.42 "Segoe UI",system-ui,sans-serif}
+body,h1,h2,h3,p,fieldset{margin:0}
+button,select,input,summary{font:inherit;color:inherit}
+button,select,input:not([type=range],[type=checkbox]){background:var(--input);border:1px solid #324355;border-radius:6px;min-height:33px;padding:5px 9px;min-width:0}
+button,select,summary,input[type=checkbox],input[type=range]{cursor:pointer}
+button{display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap;font-weight:600;transition:background .12s,border-color .12s}
+button:hover:enabled,select:hover:enabled,input:hover:enabled{border-color:#708ca4;background:#1c2936}
+button:active:enabled{transform:translateY(1px)}
+button.active,button[aria-pressed=true]{color:var(--accent);background:#17352f;border-color:#346762}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{background:var(--accent);color:#082720;border-color:transparent}
+button.primary:hover:enabled{background:#9ef1e1}
+button.danger{color:var(--bad)}
+button:disabled,select:disabled,fieldset:disabled,input:disabled{opacity:.5;cursor:default}
+fieldset:disabled :disabled{opacity:1}
+input,select{max-width:100%;accent-color:var(--accent)}
+input[type=number],input[type=text],input[type=password]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;height:18px}
+input[type=checkbox]{margin:0;width:15px;height:15px;flex:none}
+input[aria-invalid=true]{border-color:var(--bad)!important}
+select{padding-right:4px}
+small,.hint{font-size:12px;line-height:1.5;color:var(--sub)}
+b,output,strong{font-weight:600}
+h1{font-size:22px;letter-spacing:-.7px;line-height:1.2}
+h2{font-size:15px;font-weight:600}
+h3,.cap{font-size:11px;font-weight:700;letter-spacing:1.25px;text-transform:uppercase;color:var(--sub)}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+.row,.wrap,.line,.check,.actions,.tools,header,.brand{display:flex;align-items:center;gap:9px}
+.wrap,.actions,.tools{flex-wrap:wrap}
+.line{justify-content:space-between;min-width:0}
+.grow{flex:1;min-width:0}
+.stack{display:grid;gap:11px;min-width:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mono,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.accent{color:var(--accent)}
+.warn{color:var(--warn)}
+.bad{color:var(--bad)}
+.light{width:7px;height:7px;display:inline-block;background:#7f92a7;border-radius:50%;flex:none}
+.light.on{background:var(--accent);box-shadow:0 0 8px #61e5cd66}
+.light.demo{background:var(--yellow)}
+.panel,dialog{background:var(--panel);border:1px solid var(--border);border-radius:11px;overflow:hidden}
+#app{max-width:2080px;margin:0 auto;padding:0 clamp(12px,1.6vw,30px) 14px}
+header{min-height:72px;gap:18px;justify-content:space-between;flex-wrap:wrap;padding:12px 0}
+.brand{gap:10px}
+.brand-logo{display:block;width:175px;height:35px;object-fit:contain;background:#11191e}
+.version{background:#183733;color:var(--accent);padding:2px 6px;font:600 13px var(--mono);letter-spacing:0;border-radius:4px;vertical-align:4px}
+.brand h1{font-size:18px;white-space:nowrap}
+#status{flex:1;font-size:13px;color:var(--sub);padding-left:16px;border-left:1px solid var(--border)}
+#run{min-width:106px}
+#transport{min-width:79px}
+#notice{margin:0 0 12px;border:1px solid #664a3d;border-radius:8px;padding:8px 12px;color:#ffd1a0;background:#2a211d}
+#dismiss{min-height:24px;padding:0 6px;background:transparent}
+main{display:grid;grid-template-columns:289px minmax(0,1fr);gap:14px;align-items:stretch}
+aside{display:flex;flex-direction:column;align-self:start}
+.block{padding:15px;display:grid;gap:12px;min-width:0}
+.block+.block{border-top:1px solid var(--border)}
+.field{display:grid;gap:4px;font-size:13px;color:var(--sub);min-width:0}
+.field input,.field select{color:var(--text);font-size:14px;width:100%}
+#gain{margin:3px 0 -4px}
+#rangeVal{color:var(--accent);font-family:var(--mono)}
+.center{border-left:3px solid var(--color);padding-left:10px;display:grid;gap:4px}
+.center .line{font-size:12px}
+.center b{color:var(--color);font-size:12px}
+.center input{width:100%;font-size:16px;letter-spacing:.25px;font-weight:600}
+.center select{width:78px;flex:0 0 78px}
+#shiftBar{gap:6px}
+#shiftBar button{flex:none;padding-inline:7px}
+#centers{gap:12px}
+#invalid{font-size:12px;line-height:1.4}
+#audioJump,#backTop,#preset,#clear,#fit{min-height:25px;padding:3px 7px;font-size:12px}
+.check{font-size:13px;gap:6px}
+#compControl{display:grid;gap:2px}
+#compControl label{cursor:pointer}
+#compCurve{width:56px;height:17px;stroke:var(--sub);margin-left:auto}
+#rfComp:checked ~ svg{stroke:var(--accent)}
+#compControl:has(input:disabled) label{color:var(--sub);cursor:default}
+#compHelp{line-height:1.35}
+#compNote{font-weight:600}
+.dial{display:grid;grid-template-columns:62px minmax(0,1fr) 52px;align-items:center;gap:7px;font-size:13px}
+.dial output{font-size:12px;text-align:right}
+#visual{display:flex;flex-direction:column;min-width:0}
+#charts{flex:1;display:flex;flex-direction:column}
+.heading,.actions{padding:11px 15px;gap:12px}
+.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+#rangeText{font-size:clamp(15px,1.4vw,20px);line-height:1.35;letter-spacing:.15px}
+#zoom{color:var(--accent);font:14px var(--mono);text-align:center;min-width:46px}
+.tools{gap:6px}
+.tools button,.actions button{padding:5px 9px;min-height:30px;font-size:13px}
+.plot{position:relative;min-width:0;background:#070e16;overflow:hidden}
+#upper{height:clamp(224px,32vh,500px);flex:1.17 0 auto}
+#lower{height:clamp(185px,26vh,420px);flex:1 0 auto}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+canvas:active{cursor:grabbing}
+#empty{position:absolute;inset:24px 0 25px 40px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#empty>div{max-width:95%;padding:15px 24px;background:#101c29f5;box-shadow:0 12px 26px #0004;border:1px solid #364b60;border-radius:10px;text-align:center;pointer-events:auto}
+#empty h2{font-size:17px}
+#empty p{margin:4px 0 12px}
+#empty .wrap{justify-content:center}
+.legend{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:7px 15px;gap:7px;flex-wrap:wrap}
+#palette{width:94px;height:8px;border-radius:2px;background:linear-gradient(90deg,#111a2b,#774597,#c395ff,#fff)}
+#meter{padding:9px 15px;background:#101b27;border-top:1px solid var(--border);gap:16px;min-height:44px;flex-wrap:wrap;font-size:13px}
+#meter output{font-size:14px}
+#marker{color:var(--accent)}
+.actions{border-top:1px solid var(--border);justify-content:space-between;padding:9px 14px}
+#stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:12px;padding:10px 0;row-gap:9px}
+#stats div{display:grid;gap:3px;text-align:center;border-right:1px solid var(--border)}
+#stats div:last-child{border:0}
+#stats output{font-size:15px}
+#details{margin-top:12px}
+summary{padding:11px 15px;color:var(--sub);font-size:13px;font-weight:600}
+summary:hover{color:var(--text)}
+.detailGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:4px 15px 15px;color:var(--sub);font-size:13px}
+.detailGrid h3{margin-bottom:5px}
+.detailGrid p{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}
+#tuningHistory{border-top:1px solid var(--border);padding:12px 15px 15px}
+#tuningHistory h3{margin-bottom:7px}
+#recent{display:grid;gap:5px}
+#recent button{font-size:12px;white-space:normal;justify-content:space-between;text-align:left;overflow-wrap:anywhere}
+footer{color:#90a4b9;font-size:12px;padding-top:10px;display:flex;gap:9px;justify-content:space-between;flex-wrap:wrap}
+dialog{padding:0;width:min(820px,96vw);max-width:96vw;max-height:94dvh;color:var(--text);overflow:auto;box-shadow:0 20px 90px #0008}
+dialog::backdrop{background:#010408bd;backdrop-filter:blur(4px)}
+dialog .heading{position:sticky;top:0;background:var(--panel);z-index:2}
+dialog h2{font-size:18px}
+.dialogBody{padding:17px;display:grid;grid-template-columns:1fr 1.25fr;gap:18px;align-items:start}
+fieldset{padding:0;border:0;min-width:0}
+fieldset+fieldset,.section{padding-top:14px;border-top:1px solid var(--border)}
+#netMsg{font-size:13px;padding:10px 16px;background:var(--input);border-bottom:1px solid var(--border);white-space:pre-wrap;overflow-wrap:anywhere}
+#netInfo,#profileHint{white-space:pre-line;overflow-wrap:anywhere}
+#network .dialogBody>*{min-width:0}
+#accessPoints{width:100%;min-width:0}
+#credentials .line{align-items:end}
+#netActions button{font-size:13px}
+#accessPoints{width:100%}
+@media(max-width:1180px){
+  #status{order:3;flex-basis:100%;padding:0;border:0}
+  header{gap:9px}
+  main{grid-template-columns:264px minmax(0,1fr);gap:10px}
+  .block{padding:12px}
+  .heading,.actions{gap:7px}
+}
+@media(min-width:876px) and (max-height:900px){
+  .block{padding:10px 13px;gap:8px}
+  #centers{gap:8px}
+  .center{gap:2px}
+  header{min-height:62px;padding:8px 0}
+  .heading,.actions,#meter,.legend{padding:7px 12px}
+  #upper{height:clamp(195px,30vh,300px)}
+  #lower{height:clamp(172px,23vh,225px)}
+}
+@media(max-width:875px){
+  main{grid-template-columns:minmax(0,1fr)}
+  aside{order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .block+.block{border-top:none}
+  .block:nth-child(2){grid-row:span 2;border-left:1px solid var(--border)}
+  #upper{height:280px}#lower{height:204px}
+  .detailGrid{grid-template-columns:1fr}
+  #stats{grid-template-columns:repeat(3,1fr)}
+  #stats div:nth-child(3){border:0}
+}
+@media(max-width:850px){.brand-logo{height:28px;width:140px}}
+@media(max-width:690px){
+  header{align-items:flex-start}header .wrap{width:100%;gap:6px}
+  header button{font-size:13px;padding:5px 7px}
+  .brand h1{font-size:16px}
+
+  #status{font-size:12px}
+  #app{padding:0 8px 10px}
+  .dialogBody{grid-template-columns:minmax(0,1fr)}
+  #empty>div{padding:11px 12px}
+  #empty h2{font-size:15px}
+  #empty p{font-size:12px}
+  #empty .wrap{gap:4px}
+  #empty button{padding:4px 7px;font-size:13px}
+  .legend,.heading,#meter,.actions{padding:8px 10px;gap:7px}
+  #meter output,.actions button{font-size:12px}
+  #stats output{font-size:13px}
+}
+@media(max-width:560px){
+  aside{display:flex;align-items:stretch}
+  .block+.block{border-left:0;border-top:1px solid var(--border)}
+  #run{min-width:85px}
+  .legend #palette{width:50px}
+}
+
+#radioControls{gap:9px}
+#radioControls .radio-level{display:grid;grid-template-columns:55px 1fr 42px;align-items:center;gap:8px;font-size:13px}
+#radioControls .radio-level output{text-align:right;font-size:12px}
+#radioEnable,#radioRecenter{font-size:12px;padding:4px 8px;min-height:27px}
+#radioOptions{display:grid;gap:8px}
+#radioStats{gap:6px;align-items:baseline;font-size:12px}
+#radioStats output{color:#a8ddfc}
+#radioStatus{font-size:12px;line-height:1.4;color:var(--sub);overflow-wrap:anywhere}
+#radioStatus[data-tone="playing"]{color:var(--accent)}
+#radioStatus[data-tone="warning"]{color:var(--warn)}
+#radioControls .field input{padding-inline:6px}
+#radioControls .blue{color:#84d6ff}
+
+#splitter{touch-action:none;display:grid;place-items:center;cursor:row-resize;background:#0c1621;min-height:12px;border-block:1px solid var(--border)}
+#splitter:before{content:"";height:3px;width:66px;border-radius:3px;background:#516a7c}
+#splitter:hover:before,#splitter:focus-visible:before{background:var(--accent)}
+#meas{padding:6px 14px;background:#0c151d;display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--sub);font:12px/1.4 var(--mono);border-top:1px solid var(--border)}
+#meas strong{color:#e1eaf5;font-weight:500}
+#apInfo{color:#f5d478}
+#apInfo:before{content:"";display:inline-block;width:16px;height:10px;vertical-align:-1px;background:repeating-linear-gradient(135deg,#facc15a0 0 1px,transparent 1px 4px);margin-right:6px}
+#upper,#lower{height:auto;min-height:135px;flex:var(--share,1) 1 0}
+#upper{min-height:167px}
+#visual{height:max(696px,calc(100dvh - 104px))}
+#charts{min-height:0}
+#chartHelp{flex:1 1 190px}
+#meas .warn{color:var(--warn)}
+#quickTune{padding:4px;font-size:12px;min-height:26px}
+#captureFpsValue{color:var(--accent)}
+#windowStats{margin:8px 0;color:var(--accent)}
+#app aside{scrollbar-width:thin;scrollbar-color:#36505d var(--panel)}
+@media(min-width:876px){
+ main{align-items:start}
+ aside.panel{overflow:auto;max-height:max(696px,calc(100dvh - 104px))}
+ .block{gap:8px;padding:12px}
+}
+@media(max-width:1180px){#visual{height:max(760px,calc(100dvh - 125px))}}
+@media(max-width:875px){#visual{height:850px}#meas{font-size:11px;gap:3px 10px;padding:5px 10px}}
+@media(max-width:560px){#visual{height:930px}.actions .tools{gap:4px}.actions button{padding-inline:7px}#meter{gap:6px 12px}}
+@media(max-width:365px){#visual{height:1050px}}
+#advanced{border-block:1px solid var(--border);padding:8px 0}
+#advanced summary,#pins summary{padding:2px 0;color:var(--accent);font-size:13px;cursor:pointer}
+#advanced>div,#pins>div{margin-top:10px}
+#advanced small,#pins small{display:block;line-height:1.45}
+#agcState,#coverage{color:var(--accent)}
+#gpioReport{font:12px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#markerExtra{display:block;line-height:1.55}
+#captureHint:empty,#agcState:empty,#markerExtra:empty{display:none}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="i-usb" viewBox="0 0 24 24"><circle cx="12" cy="20" r="2"/><path d="M12 18V3m-3 3 3-4 3 4m-3 11-6-5V9m6 5 6-4V7"/><circle cx="6" cy="8" r="1.3"/><path d="M17 5h2v2h-2z"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8q10-9 20 0M5 12q7-6 14 0M8 16q4-3 8 0"/><circle cx="12" cy="20" r="1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</defs></svg>
+<div id="app">
+<header>
+  <div class="brand">
+    <img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNTAiIGhlaWdodD0iNzAiIHZpZXdCb3g9IjAgMCAzNTAgNzAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbGxlZGJ5PSJ0aXRsZSI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+RVNQQm9PbTgyNjY8L3RpdGxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzaWduYWwiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2E3ZmZiZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzM3ZTg3OSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzNmQ4YmIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzIDApIHNrZXdYKC04KSI+CiAgICA8dGV4dCB4PSIzIiB5PSI0NiIgdGV4dExlbmd0aD0iMzE5IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iNDMiIGZvbnQtd2VpZ2h0PSI5MDAiIGxldHRlci1zcGFjaW5nPSItMS43Ij48dHNwYW4gZmlsbD0iI2VkZmZmMyI+RVNQPC90c3Bhbj48dHNwYW4gZmlsbD0idXJsKCNzaWduYWwpIj5Cb09tPC90c3Bhbj48dHNwYW4gZmlsbD0iIzZhZWJhZSIgZm9udC1zaXplPSIzMSIgbGV0dGVyLXNwYWNpbmc9IjAiPjgyNjY8L3RzcGFuPjwvdGV4dD4KICAgIDxwYXRoIGQ9Ik00IDU3aDc4bDctNiA4IDEyIDktMTcgOSAxMWgyMDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzaWduYWwpIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTTI4NiA5aDI5bS0yMiA2aDI5IiBmaWxsPSJub25lIiBzdHJva2U9IiMzN2U4NzkiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iLjU1Ii8+CiAgPC9nPgo8L3N2Zz4K" alt="ESPBoOm8266" width="175" height="35" />
+    <h1>WebSDR <span class="version">V8.5</span></h1>
+  </div>
+  <div class="row" id="status" role="status"><i class="light" id="light"></i><span id="state">Disconnected</span></div>
+  <div class="wrap">
+    <button id="endDemo" hidden>Exit demo</button>
+    <button id="usb"><svg><use href="#i-usb"/></svg><span id="usbLabel">Open USB</span></button>
+    <button id="wifi"><svg><use href="#i-wifi"/></svg>Network</button>
+    <select id="transport" aria-label="Capture transport" title="Capture transport">
+      <option value="usb">USB</option><option value="wifi">Wi-Fi</option>
+    </select>
+    <button class="primary" id="run" disabled>Start</button>
+  </div>
+</header>
+<div id="notice" class="line" role="alert" hidden><span id="message"></span><button id="dismiss" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+<main>
+  <aside class="panel" aria-label="Settings">
+    <section class="block">
+      <div class="line"><h3>Acquisition</h3><button type="button" id="audioJump" title="Jump to WFM audio controls">WFM audio ↓</button></div>
+      <label class="field">I/Q source
+        <select id="source">
+          <option value="B">BANK0 · 40 MS/s</option>
+          <option value="E">Estimator · 1.6 MS/s · 8-bit</option>
+        </select>
+      </label>
+      <div class="pair">
+        <label class="field">View<select id="mode"><option value="pan">Panorama</option><option value="single">Single</option></select></label>
+        <label class="field">FFT size<select id="fft"><option>256</option><option>512</option><option>1024</option><option selected>2048</option></select></label>
+      </div>
+      <div class="pair">
+        <label class="field" title="I/Q pairs per window. Use a shorter FFT for multiple blocks.">Samples<select id="length"><option value="auto">Match FFT</option><option>256</option><option>512</option><option>1024</option><option selected>2048</option></select></label>
+        <label class="field" title="Compact mode requests only visible bins from compatible boards in single BANK0 mode.">Zoom data<select id="zoomQuality"><option value="full">Full I/Q</option><option value="compact">Compact</option></select></label>
+      </div>
+      <small id="zoomHint" hidden></small>
+      <div class="pair">
+        <label class="field" title="Combine FFT powers within a capture. Max + 50% adds half-block steps for short bursts.">Detector<select id="detector"><option value="mean">Mean</option><option value="max">Maximum</option><option value="overlap">Max + 50%</option></select></label>
+        <label class="field">Processing<select id="processor"><option value="host">Chrome</option><option value="spec">ESP · SPEC</option></select></label>
+      </div>
+      <small id="captureHint" role="status"></small>
+      <details id="advanced">
+        <summary>Format and capture timing</summary>
+        <div class="pair">
+          <label class="field">BANK0 I/Q<select id="bankBits"><option value="10">10-bit</option><option value="8">8-bit</option></select></label>
+          <label class="field">Start phase<select id="phase"><option value="OFF">Off</option><option value="FIXED">Fixed</option><option value="RANDOM">Random</option></select></label>
+        </div>
+        <label class="field" id="phaseField" hidden>Offset within 1 ms · µs<input type="number" id="phaseUs" min="0" max="999" step="1" value="0" required></label>
+        <small>Phase uses the board clock. Each window is captured separately. 8-bit I/Q reduces BANK0 payloads by 20%.</small>
+      </details>
+      <div><div class="line"><label for="gain">RF gain</label><label class="check" title="Adjust gain between captures in Chrome"><input id="autoGain" type="checkbox">Auto</label><output id="rangeVal" for="gain">5 / 29</output></div><input type="range" id="gain" min="0" max="29" value="5" step="1"><small id="agcState"></small></div>
+      <div><div class="line"><label for="captureFps">Capture limit</label><output id="captureFpsValue" for="captureFps">MAX</output></div><input type="range" id="captureFps" min="1" max="61" step="1" value="61" title="Limit captures per second. MAX runs at the available speed."></div>
+    </section>
+    <section class="block">
+      <div class="line"><h3>Centers · MHz</h3><button id="preset" title="Restore default frequencies and ratios">Default</button></div>
+      <div class="row" id="shiftBar">
+        <button id="stepLeft" aria-label="Shift down one step" title="Shift down">−</button>
+        <input id="panCenter" type="number" aria-label="Panorama center frequency in MHz" title="Enter the new center frequency in MHz and press Enter to shift all three windows." step="0.001" min="1708.333" max="3200" style="width:100%;min-width:0" placeholder="Center MHz">
+        <button id="applyCenter" title="Recenter all three windows">Center</button>
+        <button id="stepRight" aria-label="Shift up one step" title="Shift up">+</button>
+      </div>
+      <label class="field" id="chooseWindow" hidden>Active window<select id="singleWindow"><option value="0">1 · Purple</option><option value="1">2 · Yellow</option><option value="2">3 · Green</option></select></label>
+      <div class="pair" id="singleControls" hidden>
+        <label class="field" title="Move the local oscillator away from the selected signal.">Tuning<select id="offsetLO"><option value="zero">Zero IF</option><option value="offset">Offset LO</option></select></label>
+        <label class="field" title="Shift-click uses the other action.">Click action<select id="clickMode"><option value="tune">Tune</option><option value="mark">Marker</option></select></label>
+      </div>
+      <div id="centers" class="stack"></div>
+      <p id="invalid" class="bad" role="alert" hidden></p>
+      <p class="hint" id="tuningNote"></p>
+      <button id="quickTune" hidden>Tune to 2442 MHz</button>
+    </section>
+    <section class="block">
+      <div class="line"><h3>Display</h3><button id="clear" title="Clear the traces and waterfall">Clear</button></div>
+      <div id="compControl">
+        <label class="check" title="Same response curve for all ESP8266 boards. Toggle while paused to compare the same capture.">
+          <input type="checkbox" id="rfComp" aria-describedby="compHelp">ESP8266 compensation
+          <svg id="compCurve" viewBox="0 0 56 17" aria-hidden="true"><path d="M1 14h6l4-11h1l2 3 1 4 2 4h22l2-4 1-4 2-3h1l4 11h6"/></svg>
+        </label>
+        <small id="compHelp">Corrects level loss within each BANK0 window.</small>
+      </div>
+      <div class="pair">
+        <label class="field">Averaging<select id="average"><option value="1">Off</option><option value="2">×2</option><option value="4" selected>×4</option><option value="8">×8</option><option value="16">×16</option><option value="32">×32</option></select></label>
+        <label class="field">Contrast<select id="scale"><option value="auto">Auto</option><option value="manual">Manual</option></select></label>
+      </div>
+      <div class="line">
+        <label class="check" title="Overlay the highest level seen at each frequency"><input type="checkbox" id="hold">Peak hold</label>
+        <label class="check" title="Subtract the mean of each I/Q component before the FFT"><input type="checkbox" id="dc" checked>Remove DC</label>
+      </div>
+      <div class="line">
+        <label class="check" title="Interpolate the central three FFT bins for display"><input id="fillDC" type="checkbox">Fill DC bins</label>
+        <label class="check" title="Hatch the access point channel on both plots"><input id="apOverlay" type="checkbox" checked>AP band</label>
+      </div>
+      <label class="dial">Floor<input id="floor" type="range" min="-140" max="-20" step="1" value="-90"><output id="floorVal">−90 dB</output></label>
+      <label class="dial">Range<input id="span" type="range" min="20" max="130" step="1" value="90"><output id="spanVal">90 dB</output></label>
+    </section>
+
+<section class="block" id="radioControls" aria-labelledby="radioHeading">
+  <div class="line">
+    <h3 id="radioHeading">WFM audio</h3>
+    <button id="radioEnable" type="button" aria-controls="radioOptions" aria-pressed="false" disabled>Enable audio</button>
+  </div>
+  <div id="radioOptions" hidden>
+    <div class="pair">
+      <label class="field">Center · MHz<input id="radioCenter" type="number" step="0.0001" required inputmode="decimal"></label>
+      <label class="field">Width · MHz<input id="radioWidth" type="number" min="0.0001" step="0.0001" required inputmode="decimal"></label>
+    </div>
+    <div class="line"><span id="radioSource" class="blue mono"></span><button id="radioRecenter" type="button" title="Move the listening band to the center of this view">Center in view</button></div>
+    <label class="radio-level">Volume<input id="radioVolume" type="range" min="0" max="100" value="30"><output id="radioVolumeValue" for="radioVolume">30%</output></label>
+    <label class="radio-level">Squelch<input id="radioSquelch" type="range" min="0" max="40" value="8" title="Minimum estimated in-band SNR above the noise floor"><output id="radioSquelchValue" for="radioSquelch">8 dB</output></label>
+    <div class="line" id="radioStats"><span>Level <output id="radioPower">—</output></span><span>SNR <output id="radioSnr">—</output></span></div>
+    <p class="hint">Drag the <span class="blue">blue band</span> or its edges. Alt + wheel adjusts width. Hold Shift to pan through the band.</p>
+  </div>
+  <p id="radioStatus" role="status">Slowed WFM fragments from individual I/Q captures. Reception has gaps.</p>
+  <button type="button" id="backTop">↑ Acquisition</button>
+</section>
+
+  </aside>
+  <div id="visual">
+    <section class="panel" id="charts" aria-label="Frequency analysis">
+      <div class="heading">
+        <div><h2 id="rangeText" class="mono"></h2><small id="resolution"></small></div>
+        <div class="tools">
+          <button id="out" aria-label="Zoom out" title="Zoom out"><svg><use href="#i-minus"/></svg></button>
+          <output id="zoom">×1</output>
+          <button id="in" aria-label="Zoom in" title="Zoom in"><svg><use href="#i-plus"/></svg></button>
+          <button id="resetView" title="Restore the full frequency range"><svg><use href="#i-reset"/></svg>Full</button>
+        </div>
+      </div>
+      <div id="upper" class="plot">
+        <canvas id="spectrum" tabindex="0" aria-label="Spectrum in dBFS. Press plus or minus to zoom, arrow keys to pan and Home to reset the view."></canvas>
+        <div id="empty"><div>
+          <h2 id="emptyTitle">Connect an ESP8266 running V8</h2>
+          <p class="hint" id="emptyText">Use USB in Chrome to pair your board for the first time.</p>
+          <div class="wrap" id="emptyActions"><button id="startUsb" class="primary">Connect via USB</button><button id="demo">Local demo</button></div>
+        </div></div>
+      </div>
+      <div id="meter" class="wrap">
+        <div><small>Latest peak</small><output id="peak">—</output></div>
+        <div class="grow"><small id="markerLabel">Cursor </small><output id="marker">—</output><small id="markerExtra"></small></div>
+        <button id="unpin" hidden>Unpin</button>
+      </div>
+      <div id="meas"><span id="measure"></span><span id="timing"></span><span id="apInfo" hidden></span><span id="compNote" class="accent" hidden>ESP8266 compensation ON</span><span id="frameNote"></span><span id="liveNote" class="accent"></span></div>
+      <div id="splitter" tabindex="0" role="separator" aria-label="Spectrum and waterfall height" aria-orientation="horizontal" aria-valuemin="20" aria-valuemax="80" aria-valuenow="55" title="Drag or use arrow keys to resize · Double-click to reset"></div>
+      <div class="legend line">
+        <div class="row"><h2>Waterfall</h2><small id="rows">0 rows</small></div>
+        <div class="row"><small id="low">−90</small><i id="palette"></i><small id="high">0 dBFS</small></div>
+      </div>
+      <div id="lower" class="plot"><canvas id="waterfall" tabindex="0" aria-label="Waterfall. Newest captures at the top."></canvas></div>
+      <div class="actions">
+        <small id="chartHelp">Scroll to zoom · Drag to pan · Click to set a marker</small>
+        <div class="tools">
+          <button id="png" disabled title="Save the visible spectrum and waterfall"><svg><use href="#i-save"/></svg>PNG</button>
+          <button id="csv" disabled title="Export the latest spectrum across all frequencies">Spectrum CSV</button>
+          <button id="samples" disabled title="Export decoded I and Q samples for each window">I/Q CSV</button>
+          <button id="raw" disabled title="Export raw I/Q data from the latest capture">Raw I/Q</button>
+        </div>
+      </div>
+    </section>
+    <div id="stats" class="panel">
+      <div><small>Frame rate</small><output id="fps">—</output></div>
+      <div><small>Payload rate</small><output id="speed">—</output></div>
+      <div><small>ESP capture</small><output id="acq">—</output></div>
+      <div><small id="latencyLabel">Frame interval</small><output id="latency">—</output></div>
+      <div><small>Estimated clipping</small><output id="clip">—</output></div>
+      <div><small>CRC errors</small><output id="crc">—</output></div>
+    </div>
+  </div>
+</main>
+<details id="details" class="panel">
+  <summary>Diagnostics and measurement limits</summary>
+  <div class="detailGrid">
+    <section><h3>Receiver</h3><p id="hardware"></p>
+      <label class="check"><input type="checkbox" id="useTrim" disabled>Use board calibration</label>
+      <p class="hint" id="trimStatus">No stored calibration.</p>
+      <label class="field">Manual PLL correction · ppm
+        <input type="number" min="-150" max="150" step="0.1" value="0" id="ppm">
+      </label>
+      <p class="hint">Choose the stored trim or a manual value. Set manual to zero for uncorrected tuning. A positive value raises the PLL frequency. This browser remembers your choice per board.</p>
+    </section>
+    <section><h3>Latest capture</h3><p id="coverage"></p><p id="peakRepeat"></p><p id="windowStats"></p><p id="diag"></p></section>
+    <section><h3>Reading the display</h3><p id="limits"></p>
+      <label class="check"><input id="extendedCsv" type="checkbox">Include latest capture, detector, gain and sequence in spectrum CSV</label>
+    </section>
+  </div>
+  <section id="tuningHistory" hidden>
+    <h3>Recent settings for this board</h3>
+    <p class="hint">Click a setting to recall it. A valid capture confirms data transfer. RF quality still depends on the signal.</p>
+    <div id="recent"></div>
+  </section>
+</details>
+<footer><span id="foot">Local I/Q processing · Hann window · Nominal frequencies</span><span>ESP8266 · USB 1,500,000 baud · Local Wi-Fi</span></footer>
+</div>
+<dialog id="network" aria-labelledby="netTitle">
+  <div class="heading"><h2 id="netTitle">Network and device</h2><button id="closeNet" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+  <div id="netMsg" role="status"></div>
+  <div class="dialogBody">
+    <div class="stack">
+      <fieldset id="wireless" class="stack">
+        <h3>Wi-Fi stream</h3>
+        <p class="hint">Open USB to load the pairing key into this tab, or paste a key you previously obtained over USB.</p>
+        <label class="field">Receiver IP, hostname or WebSocket URL<input id="host" type="text" spellcheck="false" placeholder="192.168.1.42" autocomplete="off"></label>
+        <label class="field">Pairing key<input id="key" type="password" maxlength="32" autocomplete="off" spellcheck="false" placeholder="32 hexadecimal characters"></label>
+        <div class="wrap"><button id="wsConnect" class="primary">Open stream</button><button id="copyKey">Copy key</button><button id="showKey" aria-pressed="false">Show</button></div>
+        <p class="hint">WebSocket on port 81 is unencrypted. Use a trusted local network. Closing this page clears the key from memory.</p>
+      </fieldset>
+      <div class="stack section">
+        <div class="line"><h3>Device status</h3><button id="refresh">Refresh</button></div>
+        <p id="netInfo" class="hint"></p>
+        <div class="wrap" id="httpInfo" hidden><a target="_blank" rel="noreferrer noopener" class="accent" id="healthLink">Health</a><a target="_blank" rel="noreferrer noopener" id="resetLink" class="accent">Last reset</a></div>
+      </div>
+      <fieldset id="board" class="stack">
+        <h3>Maintenance · USB</h3>
+        <div class="line" style="align-items:end">
+<label class="field grow">USB delay (µs)<input type="number" min="0" max="5000" step="1" id="pace" value="1500"></label><button id="applyPace">Apply</button>
+        </div>
+        <div class="wrap"><button id="reboot">Restart ESP</button><button class="danger" id="factory">Factory reset</button></div>
+        <details id="pins" hidden>
+          <summary>Accessory GPIO · USB</summary>
+          <div class="stack">
+            <small>Use only unconnected pins or compatible 3.3 V inputs. Outputs can remain active after USB closes. Select High-Z to release a pin.</small>
+            <div class="pair">
+              <label class="field">GPIO<select id="pinNumber"><option>4</option><option>5</option><option>12</option><option>13</option><option>14</option></select></label>
+              <label class="field">Drive<select id="pinState"><option value="Z">High-Z</option><option value="0">Low</option><option value="1">High</option></select></label>
+            </div>
+            <div class="row"><button id="readPins" type="button">Read pins</button><button id="setPin" type="button">Apply to pin</button></div>
+            <output id="gpioReport"></output>
+          </div>
+        </details>
+      </fieldset>
+    </div>
+    <fieldset class="stack" id="credentials">
+      <div class="line"><h3>Wi-Fi setup · USB</h3><button id="scan">Scan for networks</button></div>
+      <select id="accessPoints" aria-label="Nearby networks" hidden></select>
+      <label class="field">2.4 GHz network name (SSID)<input id="ssid" type="text" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="profileHint"></label>
+      <label class="field">Password<input id="password" type="password" autocomplete="new-password" maxlength="64" aria-describedby="profileHint" placeholder="Enter network password"></label>
+      <label class="check"><input type="checkbox" id="openAp">Open network without a password</label>
+      <label class="check"><input type="checkbox" id="auto" checked>Connect automatically at startup</label>
+      <label class="check"><input type="checkbox" id="dhcp" checked>Automatic IP address (DHCP)</label>
+      <div id="static" class="pair" hidden>
+        <label class="field">IPv4 address<input type="text" id="ip" inputmode="decimal" autocomplete="off"></label>
+        <label class="field">Gateway<input type="text" id="gw" inputmode="decimal" autocomplete="off"></label>
+        <label class="field">Subnet mask<input type="text" id="mask" inputmode="decimal" autocomplete="off"></label>
+        <label class="field">DNS<input type="text" id="dns" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <div class="wrap"><button id="saveNet" class="primary">Save to board</button><button id="saveConnect">Save and connect</button></div>
+      <p class="hint" id="profileHint" role="status">Open USB to configure the receiver.</p>
+      <p class="hint">Saving writes one profile to the board’s flash memory. Connect and Reconnect use the saved profile. Applying it closes the Wi-Fi stream.</p>
+      <div class="stack section">
+        <h3>Wi-Fi radio · USB</h3>
+        <div class="wrap" id="netActions"><button id="wifiOn">Connect</button><button id="wifiOff">Disconnect</button><button id="wifiReconnect">Reconnect</button><button class="danger" id="forget">Forget network</button></div>
+        <p class="hint">USB can stay connected during Wi-Fi capture. Close this panel to resume acquisition.</p>
+      </div>
+    </fieldset>
+  </div>
+</dialog>
+<script>
+'use strict';
+// All frequencies are integer kHz up to the final display and FFT grid.
+const $=id=>document.getElementById(id);
+const txt=(id,s)=>{$(id).textContent=s};
+const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+const fmt=(x,d=1)=>Number(x).toFixed(d);
+const mhz=f=>fmt(f/1000,3);
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const now=()=>performance.now();
+const colors=['#c395ff','#ffda64','#67eca1'];
+const frequencies={B:[2412000,2437000,2462000],E:[2436000,2437000,2438000]};
+const enc=new TextEncoder(),dec=new TextDecoder();
+function message(s=''){
+  $('notice').hidden=!s; txt('message',s);
+}
+$('dismiss').onclick=()=>message();
+
+function defaults(){
+
+  return {source:'B',mode:'pan',singleWindow:0,fft:2048,gain:5,dc:true,fillDC:false,apOverlay:true,offsetLO:'zero',clickMode:'tune',length:'2048',zoomQuality:'full',captureFps:61,average:4,hold:false,
+    scale:'auto',floor:-90,span:90,ppm:0,useTrim:true,detector:'mean',processor:'host',
+    bankBits:'10',phase:'OFF',phaseUs:0,autoGain:false,rfComp:false,
+    B:{centers:frequencies.B.slice(),ratios:['auto','auto','auto']},
+    E:{centers:frequencies.E.slice(),ratios:['auto','auto','auto']}};
+}
+let prefs=defaults(),device='',plan=null,configError='',lastTune='',lastFailure='';
+let recent=[];
+let usb=null,wifi=null,net=null,pairedKey='',transport='usb',demo=false;
+let running=false,connecting=false,managing=false,active=null,changing=false;
+let gainTimer,autoFloor=-90,autoSpan=90;
+const storeName=id=>'ESPBoOm8266.v8.'+id;
+function savePrefs(){
+  if(!device || demo || configError) return;
+  try{localStorage.setItem(storeName(device),JSON.stringify(prefs))}catch{}
+}
+let boardTrim=null;
+function effectivePpm(){
+  return prefs.useTrim&&boardTrim!==null?boardTrim:prefs.ppm;
+}
+function trimControls(){
+  const available=boardTrim!==null;
+  $('useTrim').disabled=!available;
+  $('useTrim').checked=available&&prefs.useTrim;
+  $('ppm').disabled=$('useTrim').checked;
+  $('ppm').value=prefs.ppm;
+  const signed=x=>(x>0?'+':'')+x.toFixed(1)+' ppm';
+  txt('trimStatus',(available?'Stored on receiver '+signed(boardTrim):'No stored calibration')+' · Applied '+signed(effectivePpm()));
+}
+$('useTrim').onchange=()=>{
+  prefs.useTrim=$('useTrim').checked&&boardTrim!==null;
+  trimControls();applySettings(true);
+};
+function loadDevice(id){
+  if(!id)return;
+  const v10=net?.id===id?net.calPpm10:null;
+  const updated=Number.isInteger(v10)&&Math.abs(v10)<=1500?v10/10:null;
+  const changed=updated!==boardTrim;
+  boardTrim=updated;
+  if(device===id){trimControls();if(changed)applySettings(true);return}
+  const firstDevice=!device;
+  device=id;lastTune='';lastFailure='';recent=[];
+  let v;
+  try{v=JSON.parse(localStorage.getItem(storeName(id)))}catch{}
+  try{
+    const saved=JSON.parse(localStorage.getItem(storeName(id)+'.tuning'));
+    if(Array.isArray(saved))recent=saved.filter(validHistoryItem).slice(0,8);
+  }catch{}
+  showHistory();
+  const next=firstDevice&&!v?prefs:defaults();
+  if(v&&typeof v==='object'){
+    for(const k of ['source','mode','singleWindow','fft','average','scale','length','offsetLO','clickMode','zoomQuality','detector','processor','bankBits','phase']){
+      if(Array.from($(k).options).some(o=>o.value===String(v[k])))next[k]=v[k];
+    }
+    for(const k of ['gain','floor','span','captureFps','phaseUs']){
+      if(Number.isInteger(v[k])&&v[k]>=+$(k).min&&v[k]<=+$(k).max)next[k]=v[k];
+    }
+    if(Number.isFinite(v.ppm)&&Math.abs(v.ppm)<=150)next.ppm=Math.round(v.ppm*10)/10;
+    next.useTrim=typeof v.useTrim==='boolean'?v.useTrim:next.ppm===0;
+    for(const k of ['hold','dc','fillDC','apOverlay','autoGain','rfComp'])if(typeof v[k]==='boolean')next[k]=v[k];
+    for(const src of ['B','E']){
+      const c=v[src]?.centers,r=v[src]?.ratios;
+      if(Array.isArray(c)&&c.length===3&&c.every(Number.isInteger)&&Array.isArray(r)&&r.length===3&&r.every(x=>['auto','1','5'].includes(x)))next[src]={centers:c.slice(),ratios:r.slice()};
+    }
+  }
+  prefs=next;
+  restoreControls();
+}
+function validHistoryItem(item){
+  return item&&['B','E'].includes(item.src)&&[256,512,1024,2048].includes(item.n)&&
+    Number.isInteger(item.gain)&&item.gain>=0&&item.gain<=29&&
+    (item.singleWindow===undefined||[0,1,2].includes(item.singleWindow))&&
+    Array.isArray(item.windows)&&[1,3].includes(item.windows.length)&&
+    item.windows.every(w=>w&&typeof w==='object'&&(!('tuned' in w)||(Number.isInteger(w.tuned)&&w.tuned>=1708333&&w.tuned<=3200000))&&Number.isInteger(w.target)&&w.target>=1708333&&w.target<=3200000&&
+      ['1','5','auto'].includes(w.mode)&&[1,5].includes(w.ratio))&&
+    typeof item.error==='string'&&/^[a-zA-Z0-9_ ]{0,55}$/.test(item.error);
+}
+function rememberTuning(p,failure){
+  if(!device||demo)return;
+  const item={src:p.src,n:p.n,fft:p.fft,offset:p.offset,gain:p.gain,windows:p.channels,
+    error:failure?failure.code+(failure.window?' '+failure.window:''):''};
+  if(p.channels.length===1)item.singleWindow=+$('singleWindow').value;
+  if(!validHistoryItem(item))return;
+  const key=JSON.stringify(item);
+  if(JSON.stringify(recent[0])===key)return;
+  recent=[item,...recent.filter(r=>JSON.stringify(r)!==key)].slice(0,8);
+  try{localStorage.setItem(storeName(device)+'.tuning',JSON.stringify(recent))}catch{}
+  showHistory();
+}
+function showHistory(){
+  $('tuningHistory').hidden=demo||!recent.length;
+  $('recent').replaceChildren();
+  for(const item of recent){
+    const button=document.createElement('button'),info=document.createElement('span');
+    const simple=item.windows.length===1;
+    // Older entries had no active window index. Recall those in the current one.
+    const indexed=simple&&item.singleWindow!==undefined;
+    button.textContent=(item.src==='B'?'BANK0':'Estimator')+' · '+item.n+' / FFT '+(item.fft||item.n)+' · gain '+item.gain+' · '+
+      (indexed?'Window '+(item.singleWindow+1)+' · ':'')+
+      item.windows.map(c=>{
+        const signal=c.tuned??c.target;
+        return mhz(signal)+' MHz'+(signal!==c.target?' · LO '+mhz(c.target)+' MHz':'')+
+          ' ('+(c.ratio===5?'5/6':'1/1')+')';
+      }).join(' · ');
+    info.textContent=item.error?'Rejected · '+item.error:'Valid capture';
+    info.className=item.error?'warn':'accent';button.append(info);
+    button.onclick=()=>{
+      if(indexed)prefs.singleWindow=item.singleWindow;
+      Object.assign(prefs,{source:item.src,fft:[256,512,1024,2048].includes(item.fft)&&item.fft<=item.n?item.fft:item.n,length:String(item.n),offsetLO:item.offset?'offset':'zero',gain:item.gain,mode:simple?'single':'pan'});
+      item.windows.forEach((w,i)=>{
+        const j=simple?prefs.singleWindow:i;
+        prefs[item.src].centers[j]=w.tuned||w.target;prefs[item.src].ratios[j]=w.mode;
+      });
+      message();restoreControls();
+    };
+    $('recent').append(button);
+  }
+}
+function restoreControls(){
+  trimControls();
+  for(const k of ['detector','processor','bankBits','phase','phaseUs'])$(k).value=prefs[k];
+  $('autoGain').checked=prefs.autoGain;
+  for(const k of ['source','mode','singleWindow','fft','average','gain','scale','floor','span','length','offsetLO','clickMode','captureFps','zoomQuality'])$(k).value=prefs[k];
+  for(const k of ['hold','dc','fillDC','apOverlay'])$(k).checked=prefs[k];
+  $('captureFps').dispatchEvent(new Event('input'));
+  fillCenters();
+  applySettings(true);
+}
+function fillCenters(){
+  const data=prefs[$('source').value];
+  for(let i=0;i<3;i++){
+    $('c'+i).value=(data.centers[i]/1000).toFixed(3);
+    $('r'+i).value=data.ratios[i];
+  }
+}
+function buildPlan(){
+  const src=$('source').value,fft=+$('fft').value,gain=+$('gain').value;
+  const detector=$('detector').value,processor=$('processor').value,autoGain=$('autoGain').checked;
+  const bits=src==='B'?+$('bankBits').value:8,fixed=$('phase').value==='FIXED';
+  $('phaseField').hidden=!fixed;
+  $('gain').disabled=autoGain;
+  $('bankBits').disabled=src!=='B';
+  if(fixed&&!$('phaseUs').validity.valid)throw new Error('Start phase must be an integer from 0 to 999 µs.');
+  const phase=fixed?String($('phaseUs').valueAsNumber):$('phase').value;
+  const width=src==='B'?40000:1600,pan=$('mode').value==='pan';
+  const length=$('length');
+  for(const o of length.options)o.disabled=o.value!=='auto'&&+o.value<fft;
+  if(+length.value<fft)length.value=String(fft);
+  const n=length.value==='auto'?fft:+length.value;
+  const offset=!pan&&$('offsetLO').value==='offset';
+  $('singleControls').hidden=pan;$('quickTune').hidden=pan;
+  $('zoomQuality').disabled=pan||src!=='B'||fft<512||!$('dc').checked||$('fillDC').checked||!!window.v81Audio?.enabled;
+  txt('chartHelp',pan?'Scroll to zoom · Drag to pan · Click to pin a marker':
+    'Drag beyond the edge to retune · '+($('clickMode').value==='tune'?'Click to tune · Shift-click to pin':'Click to pin · Shift-click to tune'));
+  const channels=[],settings=prefs[src],singleWindow=+$('singleWindow').value;
+  $('chooseWindow').hidden=pan;
+  $('shiftBar').hidden=!pan;
+  let problem='';
+  for(let i=0;i<3;i++){
+    const visible=pan||i===singleWindow;
+    const input=$('c'+i),tuned=Math.round(input.valueAsNumber*1000),mode=$('r'+i).value;
+    const ratio=mode==='auto'?(tuned<2300000?5:1):+mode;
+    const pllFor=f=>Math.round(f*(ratio===5?6/5:1)*(1+effectivePpm()/1e6));
+    const shift=width/8;
+    let target=tuned;
+    if(offset&&visible)target=[tuned-shift,tuned+shift].find(f=>f>=1708333&&f<=3200000&&pllFor(f)>=2050000&&pllFor(f)<=3200000)??NaN;
+    const pll=pllFor(target);
+
+    const valid=Number.isFinite(pll)&&input.validity.valid&&pll>=2050000&&pll<=3200000;
+    const spacing=pan&&i?target-channels[i-1].target:0;
+    const badGap=pan&&i>0&&(spacing<=0||spacing>=width);
+    $('ch'+i).hidden=!visible;
+    $('ch'+i).style.setProperty('--color',colors[pan?i:2]);
+    txt('label'+i,pan?'Window '+(i+1):offset?'Signal':'Frequency');
+    txt('pll'+i,valid?'PLL '+mhz(pll)+' · '+(ratio===5?'5/6':'1/1'):'PLL out of range');
+    input.setAttribute('aria-invalid',visible&&(!valid||badGap)?'true':'false');
+    if(!visible)continue;
+    if(!valid)problem||='Enter a frequency in 1 kHz steps. The PLL must stay between 2,050 and 3,200 MHz.';
+    if(badGap)problem||='Enter center frequencies in ascending order, less than '+fmt(width/1000,src==='B'?0:1)+' MHz apart to keep the windows overlapping.';
+    channels.push({target,tuned,ratio,pll,mode});
+  }
+  txt('tuningNote','1 kHz steps · Auto uses 5/6 below 2,300 MHz and 1/1 at or above 2,300 MHz.');
+  if(problem)throw new Error(problem);
+  if(offset)txt('tuningNote','Signal '+mhz(channels[0].tuned)+' MHz · LO '+mhz(channels[0].target)+' MHz · Offset '+fmt((channels[0].target-channels[0].tuned)/1000,3)+' MHz');
+  for(const [k,ch] of channels.entries()){
+    const i=pan?k:singleWindow;
+    settings.centers[i]=ch.tuned;settings.ratios[i]=$('r'+i).value;
+  }
+  if(pan&&document.activeElement!==$('panCenter'))$('panCenter').value=(channels[1].target/1000).toFixed(3);
+  const cmd=['RX',src,n,gain,...channels.flatMap(c=>[c.pll,c.ratio])].join(' ');
+  const low=channels[0].target-width/2,high=channels.at(-1).target+width/2,step=width/fft;
+  const size=Math.round((high-low)/step);
+  const bytes=n*(bits===10?2.5:2)*channels.length;
+  const p={src,n,fft,offset,fill:$('fillDC').checked,gain,width,pan,channels,cmd,low,high,step,size,bytes,dc:$('dc').checked,
+    detector,processor,bits,phase,autoGain,ppm:effectivePpm()};
+  // The captures are successive. Precompute interpolation and taper weights
+  // for incoherent addition of linear powers, including arbitrary kHz offsets.
+  p.map=channels.map(({target})=>{
+    const offset=(target-width/2-low)/step;
+    const start=Math.max(0,Math.ceil(offset-1e-8)),end=Math.min(size,Math.ceil(offset+fft-1e-8));
+    const weight=new Float32Array(size);
+    for(let i=start;i<end;i++){
+      const t=(i-offset)/fft;
+      weight[i]=Math.max(1/fft,1-Math.abs(2*t-1));
+    }
+    return {offset,start,end,weight};
+  });
+  p.hue=new Uint8Array(size);
+  for(let j=0;j<size;j++){
+    const f=low+j*step;
+    let dominant=0,sum=0;
+    for(let k=0;k<channels.length;k++){
+      if(Math.abs(f-channels[k].target)<Math.abs(f-channels[dominant].target))dominant=k;
+      sum+=p.map[k].weight[j];
+    }
+    for(const m of p.map)m.weight[j]/=sum||1;
+    p.hue[j]=pan?dominant:3;
+  }
+  return p;
+}
+function applySettings(force=false){
+  clearTimeout(gainTimer);changing=false;
+  let next;
+  try{next=buildPlan();configError=''}catch(e){configError=e.message}
+  $('invalid').hidden=!configError; txt('invalid',configError);
+  txt('rangeVal',$('gain').value+' / 29');
+  if(next){
+    const changed=!plan||['cmd','dc','fft','fill','offset','bits','detector','phase','processor','autoGain'].some(k=>plan[k]!==next[k]);
+    const geometry=!plan||plan.low!==next.low||plan.high!==next.high||plan.fft!==next.fft||plan.src!==next.src;
+    plan=next;
+    Object.assign(prefs,{detector:next.detector,processor:next.processor,autoGain:next.autoGain,
+      bankBits:$('bankBits').value,phase:$('phase').value,phaseUs:$('phaseUs').validity.valid?+$('phaseUs').value:0});
+    Object.assign(prefs,{source:next.src,mode:next.pan?'pan':'single',singleWindow:+$('singleWindow').value,fft:next.fft,length:$('length').value,offsetLO:$('offsetLO').value,clickMode:$('clickMode').value,zoomQuality:$('zoomQuality').value,fillDC:next.fill,gain:next.gain,dc:next.dc});
+    responseControls();
+    if(changed||force)clearTraces(geometry||force);
+    savePrefs();
+  }
+  updateUI();
+}
+for(let i=0;i<3;i++){
+  const panel=document.createElement('div');
+  panel.className='center';panel.id='ch'+i;
+  panel.innerHTML='<div class="line"><b id="label'+i+'"></b><small id="pll'+i+'" class="mono"></small></div>'+
+    '<div class="row"><input id="c'+i+'" type="number" step="0.001" min="1708.333" max="3200" required aria-label="Center '+(i+1)+' in MHz">'+
+    '<select id="r'+i+'" aria-label="Ratio '+(i+1)+'"><option value="auto">Auto</option><option value="1">1/1</option><option value="5">5/6</option></select></div>';
+  $('centers').append(panel);
+  $('c'+i).oninput=deferSettings;
+  $('c'+i).onchange=$('r'+i).onchange=()=>applySettings();
+}
+function deferSettings(){
+  changing=true;clearTimeout(gainTimer);
+  txt('rangeVal',$('gain').value+' / 29');
+  gainTimer=setTimeout(()=>applySettings(),220);
+}
+$('gain').oninput=deferSettings;
+$('ppm').onchange=()=>{
+  if(!$('ppm').validity.valid||!Number.isFinite($('ppm').valueAsNumber)){
+    $('ppm').value=prefs.ppm;message('Enter a correction from −150 to +150 ppm in 0.1 ppm steps.');return
+  }
+  prefs.ppm=$('ppm').valueAsNumber;if(boardTrim===null)prefs.useTrim=prefs.ppm===0;trimControls();message();applySettings(true);
+};
+for(const id of ['gain','mode','singleWindow','fft','dc','length','offsetLO','clickMode','fillDC','zoomQuality',
+                 'detector','processor','bankBits','phase','phaseUs','autoGain'])$(id).onchange=()=>applySettings();
+$('source').onchange=()=>{fillCenters();applySettings()};
+$('quickTune').onclick=()=>tuneTo(2442000);
+$('apOverlay').onchange=()=>{prefs.apOverlay=$('apOverlay').checked;savePrefs();redraw()};
+$('captureFps').addEventListener('input',()=>{prefs.captureFps=+$('captureFps').value;savePrefs()});
+function shiftPan(direction){
+  const centers=prefs[$('source').value].centers;
+  const shift=direction<0?centers[0]-centers[1]:direction>0?centers[2]-centers[1]:
+      Math.round($('panCenter').valueAsNumber*1000)-centers[1];
+  if(!Number.isFinite(shift)){message('Enter a center frequency in MHz.');return}
+  for(let i=0;i<3;i++)$('c'+i).value=((centers[i]+shift)/1000).toFixed(3);
+  $('panCenter').blur();message();applySettings();
+}
+$('applyCenter').onclick=()=>shiftPan(0);
+$('panCenter').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();shiftPan(0)}};
+$('stepLeft').onclick=()=>shiftPan(-1);
+$('stepRight').onclick=()=>shiftPan(1);
+$('preset').onclick=()=>{
+  const src=$('source').value;
+  prefs[src]=defaults()[src];fillCenters();applySettings(true);
+};
+$('average').onchange=()=>{prefs.average=+$('average').value;rawSpectrum.mean=equalizedSpectrum.mean=null;savePrefs()};
+$('hold').onchange=()=>{prefs.hold=$('hold').checked;rawSpectrum.maxima=equalizedSpectrum.maxima=maxima=null;savePrefs();redraw()};
+$('rfComp').onchange=()=>{
+  if(plan?.src!=='B'){responseControls();return}
+  prefs.rfComp=$('rfComp').checked;
+  for(const row of rows)row.db=prefs.rfComp?row.adjusted:row.raw;
+  waterMap=null;
+  selectSpectrum();responseControls();savePrefs();diagnostics();redraw();
+};
+$('scale').onchange=()=>{prefs.scale=$('scale').value;refreshScale();savePrefs()};
+for(const id of ['floor','span'])$(id).oninput=()=>{
+  prefs.scale=$('scale').value='manual';
+  prefs.floor=+$('floor').value;prefs.span=+$('span').value;
+  refreshScale();savePrefs();
+};
+$('clear').onclick=()=>clearTraces(false);
+
+// Forward FFT, normalized to the coherent gain of a Hann window.
+const kernels=new Map();
+function kernel(n){
+  if(kernels.has(n))return kernels.get(n);
+  const rev=new Uint16Array(n),win=new Float64Array(n);
+  const co=new Float64Array(n/2),si=new Float64Array(n/2);
+  let sum=0;
+  for(let i=0;i<n;i++){
+    rev[i]=(rev[i>>1]>>1)|((i&1)*(n>>1));
+    sum+=win[i]=.5-.5*Math.cos(2*Math.PI*i/(n-1));
+    if(i<n/2){co[i]=Math.cos(2*Math.PI*i/n);si[i]=-Math.sin(2*Math.PI*i/n)}
+  }
+  const k={rev,win,co,si,norm:sum**2};
+  kernels.set(n,k);return k;
+}
+function spectrumPower(iq,n,removeDC){
+  const {rev,win,co,si,norm}=kernel(n);
+  const re=new Float64Array(n),im=new Float64Array(n);
+  let mi=0,mq=0;
+  if(removeDC){
+    for(let i=0;i<n;i++){mi+=iq[i*2];mq+=iq[i*2+1]}
+    mi/=n;mq/=n;
+  }
+  for(let i=0;i<n;i++){
+    const j=rev[i];
+    re[j]=(iq[2*i]-mi)*win[i];im[j]=(iq[2*i+1]-mq)*win[i];
+  }
+  for(let half=1;half<n;half*=2){
+    const stride=n/(2*half);
+    for(let start=0;start<n;start+=2*half){
+      for(let j=0;j<half;j++){
+        const a=start+j,b=a+half,k=j*stride;
+        const tr=re[b]*co[k]-im[b]*si[k],ti=re[b]*si[k]+im[b]*co[k];
+        re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;
+      }
+    }
+  }
+  const p=new Float64Array(n);
+  for(let i=0;i<n;i++){const j=i^(n/2);p[i]=(re[j]**2+im[j]**2)/norm}
+  return p;
+}
+function decodeIQ(bytes,p){
+  const iq=new Float32Array(p.n*2);
+  let clips=0;
+  if(p.src==='E'||p.bits===8){
+    const signed=new Int8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    const bank=p.src==='B',limit=bank?64:128;
+    for(let i=0;i<p.n*2;i+=2){
+      const a=signed[i],b=signed[i+1];
+      iq[i]=a/128;iq[i+1]=(bank?-b:b)/128;
+      if(a<=-limit||a>=limit-1||b<=-limit||b>=limit-1)clips++;
+    }
+  }else{
+    let acc=0,held=0,j=0;
+    for(let i=0;i<p.n*2;i+=2){
+      while(held<20){acc|=bytes[j++]<<held;held+=8}
+      const a=(acc<<22)>>22,b=(acc<<12)>>22;
+      acc>>>=20;held-=20;
+      iq[i]=a/512;iq[i+1]=-b/512;
+      // Observed BANK0 rails in the signed-10 container, as in V6.
+      if(a<=-256||a>=255||b<=-256||b>=255)clips++;
+    }
+  }
+  return {iq,clips};
+}
+function compactAllowed(p){
+  return !!p&&!p.pan&&p.src==='B'&&p.fft>=512&&p.dc&&!p.fill&&!window.v81Audio?.enabled&&
+    !p.autoGain&&p.processor!=='spec'&&p.detector==='mean'&&p.phase==='OFF'&&p.bits===10;
+}
+function compactWindow(p){
+  if(!compactAllowed(p)||$('zoomQuality').value!=='compact')return null;
+  const first=Math.max(0,Math.floor((viewLow-p.low)/p.step)-1);
+  const end=Math.min(p.fft,Math.ceil((viewHigh-p.low)/p.step)+1);
+  return end-first<p.fft&&end>first?{first,count:end-first}:null;
+}
+// Relative BANK0 response at 40 MS/s, shared by all receivers. The knots
+// approximate the median loss of a fixed tone on two ESP8266EX boards.
+// Never infer board clock error from a gain sweep. See VALIDATION.md.
+const bankResponse=[[0,0],[8350,0],[9650,4.3],[10350,9],[11650,12],[12350,12],[15500,0],[20000,0]];
+function bankCorrectionDb(offsetKHz){
+  const x=Math.abs(offsetKHz);
+  for(let i=1;i<bankResponse.length;i++){
+    const [b,db]=bankResponse[i];
+    if(x<=b){
+      const [a,da]=bankResponse[i-1];
+      return da+(db-da)*(x-a)/(b-a);
+    }
+  }
+  return 0;
+}
+const bankTables=new Map();
+function bankPowerTable(fft){
+  if(!bankTables.has(fft)){
+    const factors=Float64Array.from({length:fft},(_,j)=>
+      10**(bankCorrectionDb((j-fft/2)*40000/fft)/10));
+    bankTables.set(fft,factors);
+  }
+  return bankTables.get(fft);
+}
+function compensationActive(){
+  return plan?.src==='B'&&prefs.rfComp;
+}
+function responseControls(){
+  const enabled=compensationActive(),available=plan?.src==='B';
+  $('rfComp').disabled=!available;
+  $('rfComp').checked=!!enabled;
+  $('compNote').hidden=!enabled;
+  txt('compHelp',!available?'Available with BANK0 only.':!enabled?
+    'Corrects level loss within each BANK0 window.':
+    plan.channels.some(c=>c.ratio!==1||c.target<2400000||c.target>2483500)?
+    'Experimental outside 2.4 GHz. Noise can rise by up to 12 dB.':
+    'Up to +12 dB per window. Noise rises too.');
+}
+function analyze(bytes,p,frame={}){
+  const merged=new Float64Array(p.size),clips=[];
+  const factors=p.src==='B'?bankPowerTable(p.fft):null;
+  const corrected=factors?new Float64Array(p.size):null;
+  let headroomUse=0;
+  if(frame.compact){
+    merged.fill(NaN);
+    if(corrected)corrected.fill(NaN);
+    for(let i=0;i<bytes.length;i++){
+      const j=frame.compact.first+i;
+      merged[j]=10**((bytes[i]*.625-140)/10);
+      if(corrected)corrected[j]=merged[j]*factors[j];
+    }
+    return {merged,corrected,clips,headroomUse};
+  }
+  const stride=bytes.length/p.channels.length;
+  for(let k=0;k<p.channels.length;k++){
+    const decoded=decodeIQ(bytes.subarray(k*stride,(k+1)*stride),p);
+    clips.push(decoded.clips);
+    if(p.autoGain){
+      let peak=0;
+      for(const v of decoded.iq)peak=Math.max(peak,Math.abs(v));
+      headroomUse=Math.max(headroomUse,peak*(p.src==='B'?2:1));
+    }
+    const power=new Float64Array(p.fft),hop=p.detector==='overlap'?p.fft/2:p.fft;
+    const blocks=1+(p.n-p.fft)/hop;
+    for(let block=0;block<blocks;block++){
+      const start=block*2*hop;
+      const spec=spectrumPower(decoded.iq.subarray(start,start+p.fft*2),p.fft,p.dc);
+      if(p.detector==='max'||p.detector==='overlap'){
+        for(let j=0;j<p.fft;j++)power[j]=Math.max(power[j],spec[j]);
+      }else for(let j=0;j<p.fft;j++)power[j]+=spec[j]/blocks;
+    }
+    if(p.fill){
+      const mid=p.fft/2;
+      power.fill((power[mid-2]+power[mid+2])/2,mid-1,mid+2);
+    }
+    // Equalize in each window's own FFT grid before interpolation. A bin
+    // in an overlap can have different offsets in the two contributing windows.
+    const {offset,start,end,weight}=p.map[k],strongest=p.detector!=='mean';
+    for(let i=start;i<end;i++){
+      const index=clamp(i-offset,0,p.fft-1),lo=Math.floor(index),hi=Math.min(lo+1,p.fft-1);
+      const a=power[lo],b=power[hi],part=index-lo,value=a+(b-a)*part;
+      if(strongest)merged[i]=Math.max(merged[i],value);
+      else merged[i]+=weight[i]*value;
+      if(corrected){
+        const u=a*factors[lo],v=b*factors[hi],level=u+(v-u)*part;
+        if(strongest)corrected[i]=Math.max(corrected[i],level);
+        else corrected[i]+=weight[i]*level;
+      }
+    }
+  }
+  return {merged,corrected,clips,headroomUse};
+}
+// Only used after explicit selection of the offline demo. Synthesizes the
+// wire payload itself so both formats exercise the normal decoder and FFT.
+function synthesize(p,sequence){
+  const bytes=new Uint8Array(p.bytes),t=sequence/13;
+  const scale=10**((p.gain-5)/30);
+  let j=0;
+  for(const {target} of p.channels){
+    let bits=0,held=0;
+    for(let i=0;i<p.n;i++){
+      const phase=2*Math.PI*i;
+      let a=.037*(Math.random()+Math.random()-1),b=.037*(Math.random()+Math.random()-1);
+      for(let k=0;k<8;k++){
+        const freq=p.low+(p.high-p.low)*(.078+.12*k+(k===2?.026*Math.sin(t):0));
+        const delta=(freq-target)/p.width;
+        if(Math.abs(delta)>=.5)continue;
+        const amp=(.12+.09*Math.sin(k*5+t))*(k%2?.23:1);
+        a+=amp*Math.cos(delta*phase);b+=amp*Math.sin(delta*phase);
+      }
+      if(p.src==='E'){
+        bytes[j++]=clamp(Math.round(a*128*scale),-128,127);
+        bytes[j++]=clamp(Math.round(b*128*scale),-128,127);
+      }else{
+        const x=clamp(Math.round(a*512*scale),-256,255),y=clamp(Math.round(-b*512*scale),-256,255);
+        if(p.bits===8){bytes[j++]=x>>2;bytes[j++]=y>>2;continue}
+        bits|=((x&1023)|((y&1023)<<10))<<held;held+=20;
+        while(held>=8){bytes[j++]=bits&255;bits>>>=8;held-=8}
+      }
+    }
+  }
+  return bytes;
+}
+
+// Rendering keeps the full spectral grid. Pan and zoom are shared between
+// spectrum and waterfall. Each row stores a capture time, not a fixed period.
+const historySize=768;
+const raster=document.createElement('canvas'),rctx=raster.getContext('2d',{alpha:false});
+const palette=[
+  ['#070e16','#231b3a','#683e9d','#c395ff','#f5e5ff'],
+  ['#070e16','#342a1b','#ad7b27','#ffda64','#fff7d4'],
+  ['#070e16','#0c3029','#167e54','#67eca1','#e1fff0'],
+  ['#070e16','#12305a','#17789a','#31d5ad','#ffda64','#ff6b47','#fff8de']
+];
+const lut=palette.map(stops=>{
+  const rgb=stops.map(s=>s.slice(1).match(/../g).map(v=>parseInt(v,16)));
+  return Array.from({length:256},(_,i)=>{
+    const x=(rgb.length-1)*i/255,a=Math.floor(x),b=Math.min(a+1,rgb.length-1);
+    return rgb[a].map((v,j)=>Math.round(v+(rgb[b][j]-v)*(x-a)));
+  });
+});
+let rawSpectrum={},equalizedSpectrum={};
+let maxima=null,trace=null,record=null,rows=[],nextRow=0;
+let waterMap=null,tuneClick=0;
+function apChannel(){
+  return !demo&&net?.online&&Number.isInteger(net.channel)&&net.channel>0&&net.channel<=14?net.channel:0;
+}
+function apCenter(ch){return ch===14?2484000:2407000+5000*ch}
+function apBand(g,ch,top,bottom){
+  if(!prefs.apOverlay||!ch||bottom<=top)return;
+  const f=apCenter(ch),x=g.x(f);
+  const l=Math.max(g.l,g.x(f-10000)),r=Math.min(g.r,g.x(f+10000));
+  if(r<=l)return;
+  const ctx=g.ctx;
+  ctx.save();ctx.beginPath();ctx.rect(l,top,r-l,bottom-top);ctx.clip();
+  ctx.fillStyle='#facc150b';ctx.fillRect(l,top,r-l,bottom-top);
+  ctx.strokeStyle='#fada5240';ctx.lineWidth=1;ctx.beginPath();
+  for(let j=l;j<r+bottom-top;j+=11){ctx.moveTo(j,top);ctx.lineTo(j-bottom+top,bottom)}
+  ctx.stroke();ctx.setLineDash([4,4]);g.line(x,top,x,bottom,'#facc1599');ctx.restore();
+}
+let viewLow=0,viewHigh=1,marker=null,mouse=null,drag=null,scheduled=false;
+let floor=-90,span=90,frames=0,metrics=null,failedCRC=0,busyCount=0,serialResyncs=0;
+let quietFrames=0,lastGainChange=-Infinity,coverage=null;
+const decibels=x=>10*Math.log10(Math.max(1e-14,x));
+const rgba=(hex,alpha)=>hex+alpha;
+function resetMetrics(){
+  metrics={start:now(),count:0,bytes:0};
+  coverage=null;txt('coverage','');
+  for(const k of ['fps','speed','acq','latency','clip'])txt(k,'—');
+  $('clip').className='';
+}
+function clearTraces(reset){
+  clearTimeout(tuneClick);window.v81Audio?.reset();waterMap=null;
+  quietFrames=0;lastGainChange=-Infinity;
+  txt('agcState',plan?.autoGain?'Monitoring the strongest window…':'');
+  rawSpectrum={};equalizedSpectrum={};maxima=trace=record=null;
+  rows=[];frames=0;nextRow=0;
+  marker=mouse=null;
+  autoFloor=-90;autoSpan=90;
+  if(reset){viewLow=plan.low;viewHigh=plan.high}
+  txt('liveNote','');resetMetrics();
+  for(const id of ['png','csv','samples','raw'])$(id).disabled=true;
+  txt('peak','—');txt('peakRepeat','');txt('rows','0 rows');
+  refreshScale();updateUI();
+}
+// Reduce each visible frequency interval to its strongest bin before coloring.
+function rasterLine(row){
+  if(!waterMap)return;
+  const {width,lo,hi}=waterMap;
+  const img=rctx.createImageData(width,1),data=img.data;
+  for(let x=0;x<width;x++){
+    let max=-Infinity,index=lo[x];
+    for(let j=index;j<hi[x];j++)if(row.db[j]>max){max=row.db[j];index=j}
+    const color=Number.isFinite(max)?lut[plan.hue[index]][clamp(Math.round((max-floor)*255/span),0,255)]:[31,38,48];
+    const j=x*4;
+    data[j]=color[0];data[j+1]=color[1];data[j+2]=color[2];data[j+3]=255;
+  }
+  rctx.putImageData(img,0,row.index);
+}
+function prepareRaster(width){
+  width=Math.max(1,Math.round(width));
+  const key=[width,viewLow,viewHigh,floor,span,plan.step,plan.low].join('/');
+  if(waterMap?.key===key)return;
+  const lo=new Uint16Array(width),hi=new Uint16Array(width);
+  const start=(viewLow-plan.low)/plan.step,dx=(viewHigh-viewLow)/(width*plan.step);
+  for(let x=0;x<width;x++){
+    lo[x]=clamp(Math.floor(start+x*dx),0,plan.size-1);
+    hi[x]=clamp(Math.ceil(start+(x+1)*dx),lo[x]+1,plan.size);
+  }
+  waterMap={width,key,lo,hi};raster.width=width;raster.height=historySize;
+  rows.forEach(rasterLine);
+}
+
+function refreshScale(){
+  const lo=prefs.scale==='auto'?autoFloor:prefs.floor;
+  const delta=prefs.scale==='auto'?autoSpan:prefs.span;
+  if(lo!==floor||delta!==span){
+    floor=lo;span=delta;
+    waterMap=null;
+  }
+  $('floor').value=floor;$('span').value=span;
+  txt('floorVal',floor+' dB');txt('spanVal',span+' dB');
+  txt('low',floor);txt('high',floor+span+' dBFS');
+  $('palette').style.background=plan.pan?'linear-gradient(90deg,#141b2b,#825abc,#c395ff,#ffda64,#67eca1,#e1fff0)':'linear-gradient(90deg,'+palette[3].join(',')+')';
+  redraw();
+}
+function setAutoScale(db,peak){
+  if(frames>1&&frames%15)return;
+  const list=[];
+  for(let i=0;i<db.length;i+=Math.max(1,Math.floor(db.length/512)))if(Number.isFinite(db[i]))list.push(db[i]);
+  if(!list.length)return;
+  list.sort((a,b)=>a-b);
+  const lo=clamp(5*Math.floor((list[Math.floor(list.length*.2)]-7)/5),-140,-30);
+  const delta=clamp(5*Math.ceil((peak+7-lo)/5),30,130);
+  if(frames===1||Math.abs(lo-autoFloor)>=10||Math.abs(delta-autoSpan)>=10){
+    autoFloor=lo;autoSpan=delta;
+    if(prefs.scale==='auto')refreshScale();
+  }
+}
+// Software AGC runs between snapshots. Drop gain on overload, increase only
+// after several quiet captures. Received data always keeps the actual gain.
+function gainStep(gain,peak,clipped,quiet){
+  if(clipped||peak>=.97)return Math.max(0,gain-3);
+  if(peak>.84)return Math.max(0,gain-1);
+  if(quiet>=4&&peak>0&&peak<.34)return Math.min(29,gain+(peak<.12?2:1));
+  return gain;
+}
+function adjustGain(p,peak,clips,t){
+  if(!p.autoGain||!running||configError||changing||!Number.isFinite(peak))return;
+  const clipped=clips.some(n=>n>0);
+  quietFrames=peak>0&&peak<.34&&!clipped?quietFrames+1:0;
+  const next=gainStep(p.gain,peak,clipped,quietFrames);
+  txt('agcState','Peak '+fmt(100*peak,0)+'% of rail · Gain '+p.gain+
+    (clipped?' · Clipping':peak===0?' · No signal':''));
+  if(next===p.gain||(!clipped&&t-lastGainChange<280))return;
+  quietFrames=0;lastGainChange=t;
+  $('gain').value=next;txt('rangeVal',next+' / 29');
+  // Preserve timing and waterfall. Restart the averaged trace and peak hold
+  // when the next frame from the new gain arrives.
+  plan=buildPlan();
+}
+// Keep both views of the same observations. Switching while paused preserves
+// the capture, waterfall timestamps, averages, peak hold, marker and zoom.
+function updateSpectrum(state,power,reset,region='full'){
+  const n=power.length,alpha=1/prefs.average;
+  if(reset)state.mean=state.maxima=null;
+  if(!state.mean)state.mean=power.slice();
+  if(prefs.hold&&!state.maxima)state.maxima=new Float32Array(n).fill(-Infinity);
+  if(!state.trace)state.trace=new Float32Array(n);
+  const instant=new Float32Array(n),{mean,trace,maxima}=state;
+  let peak=-1;
+  for(let i=0;i<n;i++){
+    if(!Number.isFinite(power[i])){mean[i]=trace[i]=instant[i]=NaN;continue}
+    mean[i]=Number.isFinite(mean[i])?mean[i]+alpha*(power[i]-mean[i]):power[i];
+    instant[i]=decibels(power[i]);trace[i]=decibels(mean[i]);
+    if(maxima)maxima[i]=Math.max(maxima[i],instant[i]);
+    if(peak<0||instant[i]>instant[peak])peak=i;
+  }
+  state.peak=peak;
+  if(reset||state.region!==region){state.peaks=[];state.region=region}
+  if(peak>=0){
+    state.peaks.push(peak);
+    if(state.peaks.length>12)state.peaks.shift();
+  }
+  return instant;
+}
+function selectSpectrum(){
+  const state=compensationActive()?equalizedSpectrum:rawSpectrum;
+  trace=state.trace??null;maxima=state.maxima??null;
+  if(record&&rows.length&&state.peak>=0){
+    txt('peak',readout(plan.low+state.peak*plan.step,rows[0].db[state.peak]));
+    const recent=state.peaks||[state.peak];
+    const hits=recent.filter(k=>Math.abs(state.peak-k)<=1).length;
+    txt('peakRepeat','Bin spacing '+fmt(plan.step*1000,2)+' Hz · Strongest bin within ±1 bin of the latest peak in '+hits+'/'+recent.length+' captures. Noise and spurs can also produce peaks.');
+  }
+}
+function present(frame,p){
+  const t=now(),{merged,corrected,clips,headroomUse}=analyze(frame.bytes,p,frame);
+  const reset=record&&record.gain!==p.gain;
+  const region=frame.compact?frame.compact.first+'-'+frame.compact.count:'full';
+  const raw=updateSpectrum(rawSpectrum,merged,reset,region);
+  if(rawSpectrum.peak<0)return;
+  const adjusted=corrected?updateSpectrum(equalizedSpectrum,corrected,reset,region):null;
+  // Drive automatic contrast from the unmodified capture for consistent A/B comparisons.
+  frames++;setAutoScale(rawSpectrum.trace,raw[rawSpectrum.peak]);
+  record={...frame,clips,gain:p.gain,bits:p.bits,cmd:frame.command||p.cmd,stamp:new Date(),dsp:now()-t};
+  nextRow=(nextRow+historySize-1)%historySize;
+  rows.unshift({raw,adjusted,db:compensationActive()?adjusted:raw,ap:apChannel(),index:nextRow,t,gain:p.gain});
+  if(rows.length>historySize)rows.pop();
+  selectSpectrum();
+  rasterLine(rows[0]);txt('rows',rows.length+(rows.length===1?' row':' rows'));
+  const clipped=100*clips.reduce((a,b)=>a+b,0)/(p.n*p.channels.length);
+  txt('clip',fmt(clipped,2)+' %');$('clip').className=clipped>0?'warn':'';
+  txt('acq',demo?'—':frame.acquisitionUs+' µs');
+  txt('latencyLabel',frame.live?'Frame interval':'Round trip');
+  txt('latency',demo||!Number.isFinite(frame.latency)?'—':fmt(frame.latency)+' ms');
+  txt('liveNote',frame.live?'LIVE · '+linkStats.skipped+' skipped':'');
+  metrics.count++;metrics.bytes+=frame.bytes.length;
+  const interval=t-metrics.start;
+  if(interval>=800){
+    txt('fps',fmt(metrics.count*1000/interval)+' /s');
+    txt('speed',demo?'—':fmt(metrics.bytes/interval)+' kB/s');
+    coverage=demo?null:100*metrics.count*p.n/(interval*p.width);
+    txt('coverage',coverage==null?'':'Sampled time per window ≈ '+fmt(coverage,4)+'% · '+fmt(interval/metrics.count,1)+' ms mean revisit');
+    metrics={start:t,count:0,bytes:0};
+  }
+  $('empty').hidden=true;
+  for(const id of ['png','csv'])$(id).disabled=false;
+  $('samples').disabled=$('raw').disabled=!!frame.compact;
+  $('csv').title=frame.compact?'Export the received spectrum bins only':'Export the latest spectrum across all frequencies';
+  window.v81Audio?.ingest(frame,p);
+  adjustGain(p,headroomUse,clips,t);
+  if(frames===1||$('details').open||frames%10===0)diagnostics();
+  redraw();
+}
+function readout(f,db){return fmt(f/1000,plan.step<1?5:3)+' MHz · '+fmt(db)+' dBFS'}
+function redraw(){
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{scheduled=false;if(plan)paint()});
+}
+function niceStep(min){
+  const decade=10**Math.floor(Math.log10(min));
+  return [1,2,2.5,5,10].find(k=>k*decade>=min)*decade;
+}
+function graph(canvas,top,bottom){
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
+  const dw=Math.round(w*dpr),dh=Math.round(h*dpr);
+  if(canvas.width!==dw||canvas.height!==dh){canvas.width=dw;canvas.height=dh}
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const l=51,r=w-12,b=h-bottom,a=top;
+  const x=f=>l+(f-viewLow)/(viewHigh-viewLow)*(r-l);
+  const y=db=>b-(db-floor)/span*(b-a);
+  ctx.font='12px Consolas, monospace';ctx.textBaseline='middle';
+  function line(x1,y1,x2,y2,color){
+    ctx.strokeStyle=color;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  function label(s,x,y,align='center',color='#abbfd2'){
+    ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(s,x,y);
+  }
+  return {ctx,w,h,l,r,a,b,x,y,line,label};
+}
+function axes(g,water){
+  const {ctx,l,r,a,b,x,y,line,label}=g;
+  const dx=niceStep((viewHigh-viewLow)*93/(r-l));
+  for(let f=Math.ceil(viewLow/dx)*dx;f<viewHigh;f+=dx){
+    const px=Math.round(x(f))+.5;
+    line(px,a,px,b,water?'#b4cee019':'#203044');
+    const s=fmt(f/1000,dx>=1000&&dx%1000===0?0:dx>=100&&dx%100===0?1:dx>=10&&dx%10===0?2:dx>=1?3:4);
+    const half=ctx.measureText(s).width/2;
+    if(px>l+half-8&&px<g.w-half-1)label(s,px,b+16);
+  }
+  label('MHz',l-10,b+16,'right');
+  if(!water){
+    const dy=niceStep(span*33/(b-a));
+    for(let d=Math.ceil(floor/dy)*dy;d<=floor+span;d+=dy){
+      const py=Math.round(y(d))+.5;
+      line(l,py,r,py,'#203044');label(String(d),l-9,py,'right');
+    }
+    label('dBFS',l-9,13,'right');
+    for(let i=0;i<plan.channels.length;i++){
+      const c=plan.channels[i],color=colors[plan.pan?i:2];
+      const prev=plan.channels[i-1],next=plan.channels[i+1];
+      const start=Math.max(l,x(prev?(prev.target+c.target)/2:plan.low));
+      const end=Math.min(r,x(next?(next.target+c.target)/2:plan.high));
+      if(end<=start)continue;
+      ctx.fillStyle=rgba(color,'1e');ctx.fillRect(start,3,end-start,20);
+      ctx.fillStyle=color;ctx.fillRect(start,2,end-start,2);
+      const title=mhz(c.target)+' MHz';
+      if(end-start>ctx.measureText(title).width+10)label(title,(start+end)/2,14,'center',color);
+      else if(end-start>22)label((i+1).toString(),(start+end)/2,14,'center',color);
+      if(plan.pan){
+        const p0=Math.max(l,x(c.target-plan.width/2)),p1=Math.min(r,x(c.target+plan.width/2));
+        if(p1>p0)line(p0,24+i*2,p1,24+i*2,rgba(color,'be'));
+      }
+    }
+  }
+  line(l,a,l,b,'#34485b');line(l,b,r,b,'#34485b');
+}
+function drawCurve(g,data,hold){
+  const {ctx,l,r,a,b,x,y}=g;
+  ctx.save();ctx.beginPath();ctx.rect(l,a,r-l,b-a);ctx.clip();
+  ctx.lineWidth=hold?1:1.45;ctx.lineJoin='round';
+  const start=clamp(Math.floor((viewLow-plan.low)/plan.step)-1,0,plan.size-1);
+  const end=clamp(Math.ceil((viewHigh-plan.low)/plan.step)+1,start,plan.size-1);
+  // Peak-preserving reduction per horizontal pixel.
+  const points=[];
+  for(let i=start;i<=end;i++){
+    if(!Number.isFinite(data[i]))continue;
+    const px=x(plan.low+i*plan.step),py=y(data[i]);
+    const last=points.at(-1);
+    if(last&&Math.floor(last.x)===Math.floor(px)){last.y=Math.min(last.y,py);continue}
+    points.push({x:px,y:py,hue:plan.hue[i]});
+  }
+  for(let j=0;j<points.length;){
+    let k=j+1;
+    while(k<points.length&&points[k].hue===points[j].hue)k++;
+    const color=hold?'#f0f6ff':colors[Math.min(2,points[j].hue)];
+    ctx.beginPath();ctx.moveTo(points[j].x,points[j].y);
+    const last=Math.min(k,points.length-1);
+    for(let i=j+1;i<=last;i++)ctx.lineTo(points[i].x,points[i].y);
+    ctx.strokeStyle=rgba(color,hold?'9f':'ff');ctx.stroke();
+    if(!hold){
+      ctx.lineTo(points[last].x,b);ctx.lineTo(points[j].x,b);ctx.closePath();
+      const grad=ctx.createLinearGradient(0,a,0,b);
+      grad.addColorStop(0,rgba(color,'45'));grad.addColorStop(1,rgba(color,'08'));ctx.fillStyle=grad;ctx.fill();
+    }
+    j=k;
+  }
+  ctx.restore();
+}
+function drawRows(g){
+  if(!rows.length)return;
+  const {ctx,l,r,a,b,label}=g;
+  prepareRaster(r-l);
+  const first=0,width=waterMap.width;
+
+  const count=Math.min(rows.length,Math.floor(b-a));
+  const top=Math.min(count,historySize-nextRow);
+  ctx.imageSmoothingEnabled=false;
+  ctx.drawImage(raster,first,nextRow,width,top,l,a,r-l,top);
+  if(count>top)ctx.drawImage(raster,first,0,width,count-top,l,a+top,r-l,count-top);
+  for(let i=0;i<count;){
+    let j=i+1;
+    while(j<count&&rows[j].ap===rows[i].ap)j++;
+    apBand(g,rows[i].ap,a+i,a+j);i=j;
+  }
+  for(let j=0;j<count;j+=44){
+    const age=(rows[0].t-rows[j].t)/1000;
+    label(j?'−'+fmt(age,age<10?1:0)+'s':'0 s',l-7,a+j+7,'right');
+  }
+}
+function displayMeasurements(gridStep){
+  const p=plan,ch=apChannel();
+  const duration=p.n*1000/p.width;
+  txt('measure','Center '+mhz((viewLow+viewHigh)/2)+' MHz · RBW '+fmt(1.44*p.step,3)+' kHz · Ref '+(floor+span)+' dBFS · '+fmt(gridStep,1)+' dB/div');
+  const count=1+(p.n/p.fft-1)*(p.detector==='overlap'?2:1);
+  txt('timing',(p.pan?'3 × ':'')+fmt(duration,1)+' µs · '+count+' FFT'+(count>1?'s':'')+' per window · '+
+    (p.detector==='mean'?'Mean':p.detector==='max'?'Maximum':'Max · 50% overlap')+(p.pan?' · Sequential':''));
+  $('apInfo').hidden=!ch||!prefs.apOverlay;
+  if(ch)txt('apInfo','AP '+ch+' · '+mhz(apCenter(ch))+' MHz · 20 MHz guide'+(apCenter(ch)-10000>viewHigh||apCenter(ch)+10000<viewLow?' · Off screen':''));
+  txt('frameNote',record?.compact?(record.spec?'SPEC':'Compact')+' · '+record.bytes.length+' bins · DSP '+record.processUs+' µs':
+    (record?record.bits+'-bit · ':'')+(record?.windows?.length?'CRC '+record.windows.length+'/'+p.channels.length+' · #'+record.seq:record&&!demo?'Frame CRC · #'+record.seq:''));
+  const want=$('zoomQuality').value==='compact'&&p.processor==='host';
+  $('zoomHint').hidden=!want;
+  if(want)txt('zoomHint',record?.compact?'Compact preview · 0.625 dB steps. Select Full I/Q for raw exports.':
+    !compactAllowed(p)?'Compact uses Single BANK0, 10-bit, mean, DC removal, FFT ≥ 512, manual gain and phase off. Disable audio and DC fill.':
+    !compactWindow(p)?'Zoom in to request fewer bins.':'Full I/Q until compact data is available.');
+}
+function updateSplit(percent){
+  const split=clamp(Math.round(percent),20,80);
+  $('upper').style.setProperty('--share',split);
+  $('lower').style.setProperty('--share',100-split);
+  $('splitter').setAttribute('aria-valuenow',split);
+  redraw();
+}
+{
+  const bar=$('splitter');
+  let dragSplit=null;
+  const save=()=>{try{localStorage.setItem('ESPBoOm8266.v8.split',bar.getAttribute('aria-valuenow'))}catch{}};
+  let initial=55;
+  try{initial=Number(localStorage.getItem('ESPBoOm8266.v8.split'))||55}catch{}
+  updateSplit(initial);
+  bar.onpointerdown=e=>{
+    if(e.button!==0)return;
+    bar.setPointerCapture(e.pointerId);
+    dragSplit={id:e.pointerId,y:e.clientY,h:$('upper').clientHeight,total:$('upper').clientHeight+$('lower').clientHeight};
+    e.preventDefault();
+  };
+  bar.onpointermove=e=>{if(dragSplit?.id===e.pointerId)updateSplit(100*(dragSplit.h+e.clientY-dragSplit.y)/dragSplit.total)};
+  bar.onpointerup=bar.onpointercancel=()=>{dragSplit=null;save()};
+  bar.ondblclick=()=>{updateSplit(55);save()};
+  bar.onkeydown=e=>{
+    if(!['ArrowUp','ArrowDown','Home'].includes(e.key))return;
+    e.preventDefault();updateSplit(e.key==='Home'?55:+bar.getAttribute('aria-valuenow')+(e.key==='ArrowUp'?-5:5));save();
+  };
+}
+function tuneTo(kHz,keep=false){
+  if(!plan||plan.pan||!Number.isFinite(kHz)||configError)return;
+  const c=$('c'+$('singleWindow').value),old=c.value,low=viewLow,width=viewHigh-viewLow;
+  const f=Math.round(kHz);
+  c.value=(f/1000).toFixed(3);
+  applySettings();
+  if(configError){
+    const why=configError;c.value=old;applySettings();message(why);return;
+  }
+  message();
+  if(width<plan.width)setView(keep?low+f-Math.round(Number(old)*1000):f-width/2,width);
+}
+
+function paint(){
+  if($('spectrum').clientWidth<100)return;
+  const g=graph($('spectrum'),37,28),w=graph($('waterfall'),0,28);
+  axes(g,false);
+  apBand(g,apChannel(),g.a,g.b);
+  if(plan.offset){
+    const x=g.x(plan.channels[0].tuned);
+    if(x>=g.l&&x<=g.r)g.line(x,g.a,x,g.b,'#55eacead');
+  }
+  if(maxima)drawCurve(g,maxima,true);
+  if(trace)drawCurve(g,trace,false);
+  window.v81Audio?.draw(g);
+  drawRows(w);axes(w,true);
+  const range=viewHigh-viewLow,zoom=(plan.high-plan.low)/range;
+  txt('rangeText',mhz(viewLow)+' – '+mhz(viewHigh)+' MHz');
+  txt('resolution','Span '+fmt(range/1000,3)+' MHz · FFT bin width '+fmt(plan.step,3)+' kHz · '+plan.size+' points');
+  displayMeasurements(niceStep(span*33/(g.b-g.a)));
+  txt('zoom','×'+fmt(zoom,zoom<10&&zoom%1>.01?1:0));
+  $('out').disabled=zoom<=1.00001;$('in').disabled=range<=plan.step*16.001;
+  const f=marker??mouse?.f;
+  $('unpin').hidden=marker===null;
+  txt('markerLabel',marker===null?'Cursor ':'Marker ');
+  txt('marker','—');
+  txt('markerExtra','');
+  if(f!=null&&trace){
+    const i=clamp(Math.round((f-plan.low)/plan.step),0,plan.size-1);
+    const freq=plan.low+i*plan.step;
+    const row=marker===null&&mouse?.water?rows[mouse.index]:null;
+    const db=(row?.db||trace)[i];
+    if(Number.isFinite(db))txt('markerExtra',row?'Gain '+row.gain:
+      'Latest '+fmt(rows[0].db[i])+' dBFS · Gain '+record.gain+(Number.isFinite(maxima?.[i])?' · Held '+fmt(maxima[i])+' dBFS':''));
+    if(compensationActive()&&Number.isFinite(db)){
+      const before=(row?.raw||rawSpectrum.trace)[i];
+      const delta=Math.max(0,db-before);
+      const edge=plan.channels.every(c=>Math.abs(freq-c.target)>12500);
+      if(Number.isFinite(delta))$('markerExtra').textContent+=' · Correction +'+fmt(delta,1)+' dB'+(edge?' · Outer band':'');
+    }
+    txt('marker',(Number.isFinite(db)?readout(freq,db):mhz(freq)+' MHz · Not received')+(row?' · −'+fmt((rows[0].t-row.t)/1000,2)+' s':''));
+    if(freq>=viewLow&&freq<=viewHigh){
+      for(const v of [g,w]){
+        v.ctx.setLineDash([4,3]);v.line(v.x(freq),v.a,v.x(freq),v.b,'#dceeffb3');v.ctx.setLineDash([]);
+      }
+      const y=g.y(trace[i]);
+      g.ctx.fillStyle='#f4ffff';g.ctx.beginPath();g.ctx.arc(g.x(freq),clamp(y,g.a,g.b),3.5,0,Math.PI*2);g.ctx.fill();
+      if(row)w.line(w.l,mouse.index,w.r,mouse.index,'#dceeffb3');
+    }
+  }
+}
+function setView(start,width){
+  width=clamp(width,plan.step*16,plan.high-plan.low);
+  viewLow=clamp(start,plan.low,plan.high-width);viewHigh=viewLow+width;redraw();
+}
+function zoomBy(k,focus=(viewLow+viewHigh)/2){
+  const width=viewHigh-viewLow,newWidth=clamp(width/k,plan.step*16,plan.high-plan.low);
+  setView(focus-(focus-viewLow)*newWidth/width,newWidth);
+}
+$('in').onclick=()=>zoomBy(2);
+$('out').onclick=()=>zoomBy(.5);
+$('resetView').onclick=()=>setView(plan.low,plan.high-plan.low);
+$('unpin').onclick=()=>{marker=null;redraw()};
+for(const canvas of [$('spectrum'),$('waterfall')]){
+  function loc(event){
+    const rect=canvas.getBoundingClientRect(),width=rect.width-63;
+    const unit=clamp((event.clientX-rect.left-51)/width,0,1);
+    return {unit,f:viewLow+unit*(viewHigh-viewLow),water:canvas.id==='waterfall',index:Math.floor(event.clientY-rect.top)};
+  }
+  canvas.onpointermove=e=>{
+    mouse=loc(e);
+    if(drag&&drag.id===e.pointerId){
+      const dx=mouse.unit-drag.unit;
+      if(Math.abs(e.clientX-drag.x)>3)drag.moved=true;
+      if(drag.moved){drag.intended=drag.low-dx*drag.width;setView(drag.intended,drag.width)}
+    }
+    redraw();
+  };
+  canvas.onpointerleave=()=>{mouse=null;redraw()};
+  canvas.onpointerdown=e=>{
+    if(e.button!==0||drag)return;
+    clearTimeout(tuneClick);
+    canvas.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,x:e.clientX,unit:loc(e).unit,width:viewHigh-viewLow,low:viewLow,moved:false};
+  };
+  canvas.onpointerup=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.moved&&trace){
+      const f=loc(e).f;
+      if(!plan.pan&&($('clickMode').value==='tune')!==e.shiftKey){
+        const original=plan;
+        tuneClick=setTimeout(()=>{if(original===plan)tuneTo(f)},255);
+      }else marker=f;
+    }else if(drag.moved&&!plan.pan){
+      const over=drag.intended-viewLow;
+      if(Math.abs(over)>=.5)tuneTo(plan.channels[0].tuned+over,true);
+    }
+    drag=null;redraw();
+  };
+  canvas.onpointercancel=()=>{drag=null};
+  canvas.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.35:1/1.35,loc(e).f)};
+  canvas.ondblclick=()=>{clearTimeout(tuneClick);marker=null;$('resetView').click()};
+  canvas.onkeydown=e=>{
+    if(e.key==='+'||e.key==='=')zoomBy(2);
+    else if(e.key==='-')zoomBy(.5);
+    else if(e.key==='Home')$('resetView').click();
+    else if(e.key==='Escape')$('unpin').click();
+    else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      const d=viewHigh-viewLow;setView(viewLow+(e.key==='ArrowLeft'?-.1:.1)*d,d);
+    }else return;
+    e.preventDefault();
+  };
+}
+for(const id of ['visual','upper','lower'])new ResizeObserver(redraw).observe($(id));
+function download(data,type,suffix,stamp=record.stamp,simulated=demo){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([data],{type}));
+  a.download=(simulated?'simulation-':'')+'WebSDR-V8-'+stamp.toISOString().replace(/[:.]/g,'-')+'-'+suffix;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$('png').onclick=()=>{
+  if(!record)return;
+  paint();
+  const snap=document.createElement('canvas'),ctx=snap.getContext('2d');
+  const upper=$('spectrum'),lower=$('waterfall'),dpr=window.devicePixelRatio||1;
+  const stamp=record.stamp,simulated=demo,w=upper.clientWidth,h=upper.clientHeight;
+  snap.width=upper.width;snap.height=Math.round((h+lower.clientHeight+107)*dpr);
+  ctx.scale(dpr,dpr);ctx.fillStyle='#070e16';ctx.fillRect(0,0,w,snap.height);
+  ctx.fillStyle='#101b27';ctx.fillRect(0,0,w,64);ctx.fillRect(0,h+64,w,42);
+  ctx.drawImage(upper,0,64,w,h);ctx.drawImage(lower,0,h+106,w,lower.clientHeight);
+  ctx.fillStyle='#ecf2f8';ctx.font='bold 16px Consolas, monospace';
+  const compensated=compensationActive();
+  ctx.fillText((simulated?'SIMULATION · ':'')+'WebSDR V8.5 · '+$('rangeText').textContent+' · PLL '+plan.ppm.toFixed(1)+' ppm'+(compensated?' · ESP8266 compensation ON':''),14,23,w-28);
+  ctx.font='13px Consolas, monospace';ctx.fillStyle='#a5b5c6';
+  ctx.fillText(stamp.toISOString()+' · '+record.cmd+' · '+plan.detector+' · dBFS',14,46,w-28);
+  ctx.fillText('Waterfall · '+floor+' to '+(floor+span)+' dBFS · Peak '+$('peak').textContent,14,h+90,w-28);
+  snap.toBlob(blob=>{
+    if(blob)download(blob,'image/png',compensated?'ESP8266-compensated-spectrum.png':'spectrum.png',stamp,simulated);
+    else message('Could not create the PNG file.');
+  },'image/png');
+};
+$('csv').onclick=()=>{
+  if(!record)return;
+  const extended=$('extendedCsv').checked;
+  const compensated=compensationActive();
+  const lines=['frequency_Hz;spectrum_dBFS;peak_dBFS;dominant_window'+(extended?';capture_dBFS;detector;gain;sequence':'')+
+    (extended&&compensated?';uncorrected_dBFS;correction_dB':'')];
+  for(let i=0;i<plan.size;i++)if(Number.isFinite(trace[i])){
+    const row=[fmt((plan.low+i*plan.step)*1000,3),fmt(trace[i],4),Number.isFinite(maxima?.[i])?fmt(maxima[i],4):'',plan.pan?plan.hue[i]+1:1];
+    if(extended)row.push(fmt(rows[0].db[i],4),plan.detector,record.gain,record.seq);
+    if(extended&&compensated)row.push(fmt(rawSpectrum.trace[i],4),fmt(trace[i]-rawSpectrum.trace[i],4));
+    lines.push(row.join(';'));
+  }
+  download(lines.join('\r\n'),'text/csv;charset=utf-8',compensated?'ESP8266-compensated-spectrum.csv':'spectrum.csv');
+};
+$('samples').onclick=()=>{
+  if(!record||record.compact)return;
+  const lines=['sequence;source;window;center_kHz;PLL_kHz;ratio;gain;samples_per_second;index;I;Q'];
+  const stride=record.bytes.length/plan.channels.length,scale=record.bits===10?512:128;
+  for(const [k,ch] of plan.channels.entries()){
+    const bytes=record.bytes.subarray(k*stride,(k+1)*stride);
+    const {iq}=decodeIQ(bytes,{...plan,bits:record.bits});
+    const start=[record.seq,plan.src,k+1,ch.target,ch.pll,ch.ratio===1?'1/1':'5/6',record.gain,plan.width*1000].join(';')+';';
+    for(let i=0;i<plan.n;i++)lines.push(start+i+';'+iq[2*i]*scale+';'+iq[2*i+1]*scale);
+  }
+  download(lines.join('\r\n'),'text/csv;charset=utf-8','IQ.csv');
+};
+$('raw').onclick=()=>{
+  if(!record||record.compact)return;
+  download(record.bytes,'application/octet-stream',record.cmd.replaceAll(' ','_')+'.bin');
+};
+
+// One in-flight request. A line can span many messages, and one message
+// can contain both the DATA line and part or all of the exact binary body.
+const crcTable=Uint32Array.from({length:256},(_,i)=>{
+  let c=i;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);return c>>>0;
+});
+function crc32(bytes){
+  let c=0xffffffff;
+  for(const b of bytes)c=(c>>>8)^crcTable[(c^b)&255];
+  return (c^0xffffffff)>>>0;
+}
+const explanations={
+  stale:'Duplicate or out-of-order capture. Pause and reconnect the receiver.',
+  busy:'The radio is busy. Wait for Wi-Fi to connect, then resume capture.',
+  memory:'The board is low on memory. Reduce the FFT size or switch to Single view.',
+  AP_channel_1_11:'The access point must use a channel from 1 to 11.',
+  physical_pll_target_not_verified:'The PLL could not confirm this tuning. No samples accepted. Choose another frequency or ratio and resume.',
+  auth:'Pairing key rejected. Reload the key over USB.',
+  storage:'Board storage is unavailable. Check the flash size.',
+  radio_fault:'Invalid radio state. Restart the board over USB.',
+  restore:'The radio could not return to its initial state. Restart the board.',
+  recovering:'Wi-Fi is still recovering.',
+  config:'The board rejected the settings. Check the addresses and credentials.',
+  wifi_config:'Save a valid network before connecting.',
+  scan:'Network scan failed.',usb_only:'This command requires a USB connection.'
+};
+class DeviceError extends Error{
+  constructor(line){
+    const [,code,n]=/^ERR ([a-zA-Z_0-9]{1,50})(?: ([0-3]))?$/.exec(line)||[];
+    const safe=code&&!/[a-f\d]{32}/i.test(code)?code:'response';
+    super((explanations[safe]||'The board rejected the command.')+' ('+safe+(+n?', window '+n:'')+')');
+    this.code=safe;this.window=+n||0;
+  }
+}
+// The Wi-Fi address is deliberately separate from the in-memory device key.
+// Bare hosts use the board's port. Explicit ws/wss URLs can use a proxy.
+function receiverURL(value){
+  const text=String(value).trim();
+  const error=()=>{throw new Error('Enter a trusted board address, host name or ws:// or wss:// URL without credentials, query or fragment.')};
+  if(!text || /[\s\\?#@]/.test(text))error();
+  const explicit=/^wss?:\/\//i.test(text);
+  if(!explicit && /\/|:\/\//.test(text))error();
+  let url;
+  try{url=new URL(explicit?text:'ws://'+text)}catch{error()}
+  if(!['ws:','wss:'].includes(url.protocol)||url.username||url.password||!url.hostname||
+     url.hostname==='0.0.0.0'||url.hostname==='[::]'||url.port==='0')error();
+  if(!explicit&&!/:\d+$/.test(text))url.port='81';
+  if(url.pathname==='/')url.pathname='/ws';
+  return url.href;
+}
+const linkStats={};
+function resetLinkCounters(){
+  Object.assign(linkStats,{retries:0,reconnects:0,sequenceErrors:0,windowCrcErrors:0,
+    statusRetries:0,endToEndCrcErrors:0,compactFallbacks:0,replayRequests:0,recovered:0,skipped:0,headerErrors:0,maxGap:0,pauses:0,lastReason:''});
+}
+resetLinkCounters();
+function packetNumber(word){
+  if(!/^\d{1,10}$/.test(word)||+word>0xffffffff)throw new Error('Invalid unsigned value in the capture header.');
+  return +word;
+}
+function packetCrc(word){
+  if(!/^[a-f\d]{8}$/i.test(word))throw new Error('Invalid capture CRC field.');
+  return parseInt(word,16);
+}
+// Check the length and *each* physical setting against this request before
+// accepting data. A legacy V8 DATA packet carries only the overall checksum.
+function decodeFrameHeader(line,command,p){
+  const words=line.split(' '),type=words.shift();
+  const at=i=>packetNumber(words[i]);
+  const fail=()=>{throw new Error('Invalid capture header or window metadata.')};
+  const frame={compact:null,processUs:0,windows:[],bytes:null,command,bits:p.bits,spec:command.startsWith('SPEC ')};
+  if(command.startsWith('ZCAP ')||frame.spec){
+    if(type!=='ZDATA1'||words.length!==9)fail();
+    const [n,fft,first,count]=[at(0),at(1),at(2),at(3)];
+    const args=command.split(' ');
+    if(n!==p.n||fft!==(p.fft||p.n)||first!==(frame.spec?0:+args[5])||count!==(frame.spec?fft:+args[6])||
+       !count||first+count>fft||at(8)>n)fail();
+    frame.seq=at(4);frame.length=count;frame.crc=packetCrc(words[5]);
+    frame.acquisitionUs=at(6);frame.processUs=at(7);
+    frame.compact={first,count};frame.clipsCount=at(8);
+    frame.windows.push({pll:null,ratio:null,captureCycles:null,borrowCycles:null,
+      captureUs:frame.acquisitionUs,borrowUs:null,crc:frame.crc,crcOK:false});
+  }else{
+    const detailed=/^RX[23] /.test(command);
+    if(detailed){
+      if(type!=='DATA2'||words.length!==5+5*p.channels.length||at(4)!==p.channels.length)fail();
+      for(let i=0;i<p.channels.length;i++){
+        const k=5+5*i,pll=at(k),ratio=at(k+1),captureCycles=at(k+2),borrowCycles=at(k+3);
+        if(Math.abs(pll-p.channels[i].pll)>2 || ratio!==p.channels[i].ratio)fail();
+        frame.windows.push({pll,ratio,captureCycles,borrowCycles,
+          captureUs:captureCycles/160,borrowUs:borrowCycles/160,crc:packetCrc(words[k+4]),crcOK:false});
+      }
+    }else if(type!=='DATA'||words.length!==4)fail();
+    frame.seq=at(0);frame.length=at(1);frame.crc=packetCrc(words[2]);frame.acquisitionUs=at(3);
+    if(frame.length!==p.bytes)fail();
+  }
+  if(!frame.length || frame.length>15360)fail();
+  return frame;
+}
+function verifyPacket(frame,bytes){
+  frame.bytes=bytes;
+  frame.crcOK=crc32(bytes)===frame.crc;
+  if(!frame.crcOK)linkStats.endToEndCrcErrors++;
+  const stride=frame.windows.length?bytes.length/frame.windows.length:0;
+  for(const [i,w] of frame.windows.entries()){
+    w.crcOK=frame.compact?frame.crcOK:crc32(bytes.subarray(i*stride,(i+1)*stride))===w.crc;
+    if(!w.crcOK)linkStats.windowCrcErrors++;
+  }
+  frame.ok=frame.crcOK&&frame.windows.every(w=>w.crcOK);
+}
+// Advance only after a valid checksum. Sequence numbers are shared by both
+// transports and all RX modes. Gaps are legal, including the uint32 rollover.
+let seqDevice='',seqBoot=null,lastSeq=null;
+function validateSequence(link,frame){
+  const info=link.info;
+  if(!info)throw new Error('Read board status before acquiring samples.');
+  const boot=Number.isInteger(info.boot)?info.boot:link.legacyEpoch;
+  if(seqDevice!==info.id||seqBoot!==boot){seqDevice=info.id;seqBoot=boot;lastSeq=null}
+  if(lastSeq!==null){
+    const diff=(frame.seq-lastSeq)>>>0;
+    if(diff===0||diff>=0x80000000){
+      linkStats.sequenceErrors++;
+      throw new DeviceError('ERR stale');
+    }
+  }
+  lastSeq=frame.seq;
+}
+
+// LIVE sends one capture plan and keeps only the most recent complete frame.
+// The marker includes a per-stream generation. On a serial byte loss we can
+// find the next header even if part of it was read as the previous payload.
+let liveNumber=10000+Math.floor(Math.random()*80000);
+class LiveFrames {
+  constructor(link,command,p,period){
+    this.link=link;this.command=command;this.p=p;this.period=period;
+    this.tag=liveNumber=liveNumber%999999+1;
+    this.prefix='@'+this.tag+' ';
+    this.lastProgress=now();this.lastFrame=null;this.previous=null;
+    this.pending=null;this.latest=null;this.badCRC=false;
+    this.done=new Promise(resolve=>{this.finish=resolve});
+  }
+  async start(){
+    this.keep=setInterval(()=>{
+      if(this.link.closed||this.stopping)return;
+      if(now()-this.lastProgress>Math.max(3300,this.period/1000+2600)){
+        this.link.fail(this.link.kind==='usb'&&this.badCRC?
+          'No valid USB frames. Reopen USB and increase the USB delay in Network.':
+          'LIVE stream stalled. Check the receiver link.');return;
+      }
+      this.link.send('TICK '+this.tag).catch(e=>this.link.fail(e.message));
+    },680);
+    await this.link.send('LIVE '+this.tag+' '+this.period+' '+this.command);
+  }
+  async next(){
+    if(this.stopping||this.link.stream!==this)return null;
+    if(!this.latest)await new Promise(resolve=>{this.wake=resolve});
+    const item=this.latest;this.latest=null;
+    if(item instanceof Error)throw item;
+    return item;
+  }
+  deliver(item){
+    if(this.stopping)return;
+    if(this.latest?.ok)linkStats.skipped++;
+    this.latest=item;
+    if(this.wake){this.wake();this.wake=null}
+  }
+  consume(){
+    const l=this.link;
+    while(l.stream===this&&l.length){
+      if(this.stopping){
+        // Match the entire stop marker, ignoring any incomplete final frame.
+        const end=this.prefix+'END\n';
+        const bytes=l.buffer.subarray(0,l.length);
+        for(let i=bytes.indexOf(64);i>=0&&i+end.length<=bytes.length;i=bytes.indexOf(64,i+1)){
+          if(dec.decode(bytes.subarray(i,i+end.length))===end){l.take(i+end.length);this.close();return}
+        }
+        if(l.length>end.length)l.take(l.length-end.length);
+        return;
+      }
+      if(!this.pending){
+        const data=l.buffer.subarray(0,l.length),i=data.indexOf(64);
+        if(i<0){l.length=0;return}
+        if(i){l.take(i);continue}
+        if(l.length<this.prefix.length)return;
+        if(dec.decode(data.subarray(0,this.prefix.length))!==this.prefix){l.take(1);continue}
+        const end=data.indexOf(10);
+        if(end<0&&l.length<=1400)return;
+        if(end<0||end>1400){l.take(1);linkStats.headerErrors++;continue}
+        const line=dec.decode(l.take(end+1)).slice(this.prefix.length).trim();
+        if(line.startsWith('NET ')){
+          try{
+            const info=JSON.parse(line.slice(4));
+            if(info.id===l.info.id&&info.boot===l.info.boot){
+              l.info=info;l.infoAt=now();
+              if(l===selected()){net=info;diagnostics()}
+            }
+          }catch{linkStats.headerErrors++}
+          continue;
+        }
+        if(line==='END'){this.close();return}
+        if(line.startsWith('ERR ')){
+          // A busy receiver is responding, but has not delivered a frame.
+          this.lastProgress=now();this.deliver(new DeviceError(line));continue;
+        }
+        try{this.pending=decodeFrameHeader(line,this.command,this.p)}
+        catch{linkStats.headerErrors++;continue}
+      }
+      const f=this.pending;
+      if(l.length<f.length)return;
+      const bytes=l.buffer.slice(0,f.length);
+      this.pending=null;verifyPacket(f,bytes);
+      if(!f.ok){
+        failedCRC++;txt('crc',failedCRC);$('crc').className='warn';
+        this.badCRC=true;linkStats.lastReason='Incomplete LIVE frame skipped.';
+        // A short read can have consumed the start of the next marker.
+        // Re-scan the original buffer instead of swallowing that marker.
+        continue;
+      }
+      l.take(f.length);
+      const t=now();f.live=true;f.latency=null;
+      if(this.previous!==null){
+        const step=(f.seq-this.previous)>>>0;
+        if(!step||step>=0x80000000){linkStats.sequenceErrors++;continue}
+        if(step>1)linkStats.skipped+=step-1;
+        f.latency=t-this.lastFrame;
+        linkStats.maxGap=Math.max(linkStats.maxGap,f.latency);
+        if(f.latency>Math.max(250,this.period/1000+150))linkStats.pauses++;
+      }
+      // Neither repeated nor corrupt data can keep a frozen stream alive.
+      this.previous=f.seq;this.lastProgress=this.lastFrame=t;this.badCRC=false;
+      this.deliver(f);
+    }
+  }
+  stop(){
+    if(this.stopping||this.link.stream!==this)return this.done;
+    this.stopping=true;clearInterval(this.keep);
+    this.latest=null;this.pending=null;
+    this.timeout=setTimeout(()=>{
+      if(this.link.stream===this)this.link.fail('LIVE stop timed out. Reopen the receiver.');
+    },3300);
+    this.link.send('STOP '+this.tag).catch(e=>this.link.fail(e.message));
+    return this.done;
+  }
+  close(){
+    clearInterval(this.keep);clearTimeout(this.timeout);
+    if(this.link.stream===this)this.link.stream=null;
+    this.latest=null;this.pending=null;this.wake?.();this.wake=null;this.finish();
+  }
+}
+class Link{
+  constructor(kind){
+    this.kind=kind;this.buffer=new Uint8Array(65536);this.length=0;
+    this.closed=false;this.wake=null;this.busy=false;
+    this.info=null;this.infoAt=0;this.legacyEpoch=Symbol();
+  }
+  feed(data){
+    if(this.closed)return;
+    if(this.length+data.length>this.buffer.length){this.fail('Receive buffer full.');return}
+    this.buffer.set(data,this.length);this.length+=data.length;
+    if(this.stream){this.stream.consume();return}
+    this.wake?.();
+  }
+  take(n){
+    const out=this.buffer.slice(0,n);
+    this.buffer.copyWithin(0,n,this.length);this.length-=n;return out;
+  }
+  async waitForBytes(until){
+    if(this.closed)throw new Error('Connection interrupted.');
+    const ms=until-now();
+    if(ms<=0)throw new Error('Response timed out.');
+    await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>{this.wake=null;reject(new Error('Response timed out.'))},ms);
+      this.wake=()=>{clearTimeout(timeout);this.wake=null;resolve()};
+    });
+  }
+  async line(until){
+    for(;;){
+      const n=this.buffer.subarray(0,this.length).indexOf(10);
+      if(n>=0)return dec.decode(this.take(n+1)).trim();
+      if(this.length>8192)throw new Error('Header too long.');
+      await this.waitForBytes(until);
+    }
+  }
+  async send(s){
+    if(this.closed)throw new Error('Connection interrupted.');
+    const data=enc.encode(s+'\n');
+    if(this.kind==='wifi'){this.socket.send(data);return}
+    let timer;
+    try{
+      await Promise.race([this.writer.write(data),new Promise((_,reject)=>{
+        timer=setTimeout(()=>reject(new Error('USB write timed out.')),2000);
+      })]);
+    }finally{clearTimeout(timer)}
+  }
+  async request(command,expected,limit=3000){
+    if(this.busy)throw new Error('A command is already in progress.');
+    this.busy=true;
+    try{
+      const push=this.info?.live&&expected?.bytes&&/^(RX3|ZCAP|SPEC) /.test(command);
+      const period=Math.round(captureInterval()*1000);
+      if(this.stream&&(!push||this.stream.stopping||this.stream.command!==command||this.stream.period!==period)){
+        await this.stream.stop();
+      }
+      if(this.closed)throw new Error('Connection interrupted.');
+      if(push){
+        if(!this.stream){
+          this.length=0;
+          const session=this.stream=new LiveFrames(this,command,expected,period);
+          await session.start();
+        }
+        return this.stream?await this.stream.next():null;
+      }
+      const start=now(),until=start+limit;
+      await this.send(command);
+      const line=await this.line(until);
+      if(line.startsWith('ERR '))throw new DeviceError(line);
+      if(!expected){
+        if(line!=='OK '+command.split(' ')[0])throw new Error('Invalid V8 acknowledgment.');
+        return;
+      }
+      if(typeof expected==='string'){
+        if(!line.startsWith(expected+' '))throw new Error('Unexpected V8 response.');
+        return line.slice(expected.length+1);
+      }
+      const frame=decodeFrameHeader(line,command,expected);
+      const retry=this.kind==='usb'&&this.info?.replay&&frame.windows.length>0;
+      const receive=async deadline=>{
+        while(this.length<frame.length)await this.waitForBytes(retry?Math.min(deadline,now()+450):deadline);
+        verifyPacket(frame,this.take(frame.length));
+      };
+      try{await receive(until)}
+      catch(e){if(!retry||this.closed)throw e}
+      if(retry&&!frame.ok){
+        // The ESP retains this binary payload until the next command.
+        // Verify its identity before accepting a retransmission.
+        linkStats.replayRequests++;
+        this.length=0;
+        await this.send('REPLAY '+frame.seq);
+        const r=(await this.line(now()+1800)).split(' ');
+        if(r.length!==4||r[0]!=='REPLAY'||packetNumber(r[1])!==frame.seq||
+           packetNumber(r[2])!==frame.length||packetCrc(r[3])!==frame.crc)
+          throw new Error('USB capture no longer available.');
+        await receive(now()+limit);
+        if(frame.ok){frame.recovered=true;linkStats.recovered++}
+      }
+      frame.latency=now()-start;
+      return frame;
+    }catch(e){
+      // If recovery fails, discard the partial block.
+      // Retry an RX only after a fresh boundary, never replay a SET or reset.
+      if(!(e instanceof DeviceError)&&this.kind==='usb'&&expected?.bytes&&!this.closed){
+        try{
+          await sleep(110);this.length=0;
+          await this.send('SYNC');
+          const deadline=now()+2500;
+          while(now()<deadline){
+            if((await this.line(deadline)).endsWith('OK SYNC')){
+              serialResyncs++;
+              throw new DeviceError('ERR resynchronized');
+            }
+          }
+        }catch(syncError){if(syncError instanceof DeviceError)throw syncError}
+      }
+      if(!(e instanceof DeviceError))this.fail(e.message);
+      throw e;
+    }finally{this.busy=false}
+  }
+  async openSerial(port){
+    this.port=port;
+    await port.open({baudRate:1500000,dataBits:8,parity:'none',stopBits:1,flowControl:'none',bufferSize:65536});
+    try{await port.setSignals({dataTerminalReady:false,requestToSend:false})}catch{}
+    this.reader=port.readable.getReader();this.writer=port.writable.getWriter();
+    this.readTask=(async()=>{
+      try{
+        while(!this.closed){
+          const {value,done}=await this.reader.read();
+          if(done)break;
+          if(value)this.feed(value);
+        }
+      }catch{}
+      if(!this.closed)this.fail('USB connection interrupted.');
+    })();
+    await sleep(700);
+    for(let attempt=0;attempt<4;attempt++){
+      this.length=0;
+      await this.send('SYNC');
+      const until=now()+950;
+      try{
+        while(now()<until){
+          if((await this.line(until)).endsWith('OK SYNC'))return;
+        }
+      }catch(e){if(this.closed)throw e}
+    }
+    throw new Error('No SYNC response at 1,500,000 baud. Check the port and V8 firmware.');
+  }
+  async openSocket(host,key){
+    this.endpoint=receiverURL(host);
+    const socket=this.socket=new WebSocket(this.endpoint);
+    socket.binaryType='arraybuffer';
+    socket.onmessage=({data})=>this.feed(typeof data==='string'?enc.encode(data):new Uint8Array(data));
+    await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('The Wi-Fi server is not responding.')),5500);
+      socket.onopen=()=>{clearTimeout(timer);resolve()};
+      socket.onerror=()=>{clearTimeout(timer);reject(new Error('Could not reach the board. Check the address and local network permissions in Chrome.'))};
+      socket.onclose=()=>{clearTimeout(timer);reject(new Error('Wi-Fi connection interrupted.'));this.fail('The board closed the Wi-Fi stream.')};
+    });
+    if(this.closed)throw new Error('Wi-Fi connection interrupted.');
+    await this.request('AUTH '+key);
+  }
+  fail(reason,retry=true){
+    if(this.closed)return;
+    const current=this===usb||this===wifi;
+    if(this===usb)usb=null;
+    if(this===wifi)wifi=null;
+    this.close();
+    if(!current)return;
+    if(retry&&this.kind==='wifi'&&startReconnect(this))return;
+    if(transport===this.kind&&!demo)running=false;
+    if(!usb&&!wifi)net=null;
+    if($('network').open)netMessage(reason,true);else message(reason);
+    updateUI();
+  }
+  async close(){
+    if(this.closed)return;
+    this.closed=true;this.wake?.();
+    this.stream?.close();
+    try{this.socket?.close()}catch{}
+    try{await this.reader?.cancel()}catch{}
+    try{await this.readTask;this.reader?.releaseLock()}catch{}
+    try{this.writer?.releaseLock()}catch{}
+    try{await this.port?.close()}catch{}
+  }
+}
+async function getNet(link){
+  let value;
+  for(let attempt=0;attempt<3;attempt++){
+    const raw=await link.request('NET?','NET');
+    try{value=JSON.parse(raw);break}
+    catch{
+      if(link.kind!=='usb'||attempt===2)throw new Error('Incomplete status response. Check the connection and refresh.');
+      linkStats.statusRetries++;
+      await sleep(30);
+    }
+  }
+  if(value.version!==8||!/^[a-fA-F0-9]{6}$/.test(value.id))throw new Error('Incompatible WebSDR protocol.');
+  link.info=value;link.infoAt=now();
+  return value;
+}
+async function getKey(link){
+  const s=await link.request('KEY?','KEY');
+  if(!/^[a-f0-9]{32}$/i.test(s))throw new Error('Invalid V8 key.');
+  return s;
+}
+// A recovery belongs to one previously authenticated Wi-Fi link. It never
+// owns active, so a pending TCP connection cannot delay a user action.
+let recovery=null;
+function cancelReconnect(){
+  const old=recovery;
+  if(!old)return;
+  recovery=null;
+  net=wifi?.info||usb?.info||null;
+  clearTimeout(old.timer);
+  old.candidate?.close();
+}
+function recoveryWanted(r){
+  return !!r&&recovery===r&&running&&!demo&&!connecting&&!managing&&!$('network').open&&
+    transport==='wifi'&&!wifi&&device===r.id;
+}
+function startReconnect(old){
+  if(!old.endpoint||!old.info||!pairedKey||old.info.id!==device||
+     !running||transport!=='wifi'||demo||managing||connecting||$('network').open)return false;
+  cancelReconnect();
+  const r=recovery={endpoint:old.endpoint,id:old.info.id,attempt:0,timer:0,candidate:null};
+  waitForReconnect(r);
+  return true;
+}
+function waitForReconnect(r){
+  if(!recoveryWanted(r))return;
+  const delay=[80,200,500,1000,2000,4000][Math.min(r.attempt,5)];
+  r.timer=setTimeout(()=>reconnectSocket(r),delay);
+  updateUI();
+}
+async function reconnectSocket(r){
+  if(!recoveryWanted(r))return;
+  r.attempt++;linkStats.retries++;
+  const candidate=r.candidate=new Link('wifi');
+  let finalReason='';
+  try{
+    await candidate.openSocket(r.endpoint,pairedKey);
+    if(!recoveryWanted(r))return;
+    const info=await getNet(candidate);
+    if(!recoveryWanted(r))return;
+    if(info.id!==r.id)finalReason='The receiver at this address has changed. Check the board and pair it again.';
+    else if(info.fault)finalReason=explanations.radio_fault;
+    else if(!info.online)throw new Error('Receiver offline.');
+    else{
+      wifi=candidate;net=info;recovery=null;r.candidate=null;
+      linkStats.reconnects++;
+      resetMetrics();message();updateUI();
+      return;
+    }
+  }catch(error){
+    if(error instanceof DeviceError&&error.code==='auth')finalReason=explanations.auth;
+    if(error.message==='Incompatible WebSDR protocol.')finalReason=error.message;
+  }finally{
+    if(wifi!==candidate)candidate.close();
+    r.candidate=null;
+  }
+  if(!recoveryWanted(r))return;
+  if(finalReason){
+    cancelReconnect();running=false;
+    linkStats.lastReason=finalReason;
+    message(finalReason);updateUI();
+  }else waitForReconnect(r);
+}
+const selected=()=>transport==='usb'?usb:wifi;
+const available=()=>demo||!!selected()||!!recovery;
+const canCapture=()=>running&&!recovery&&(demo||!!selected())&&!connecting&&!changing&&!configError&&!$('network').open&&!managing;
+const stillCurrent=(p,link)=>canCapture()&&plan===p&&selected()===link;
+let loopTimer=0,lastCaptureStart=-Infinity;
+function captureInterval(){
+  const fps=Number($('captureFps').value);
+  return fps>=1&&fps<=60?1000/fps:0;
+}
+function refreshRateLimit(){
+  const interval=captureInterval();
+  txt('captureFpsValue',interval?Math.round(1000/interval)+' /s':'MAX');
+  schedule();
+}
+$('captureFps').oninput=refreshRateLimit;
+txt('captureFpsValue',captureInterval()?$('captureFps').value+' /s':'MAX');
+function schedule(){
+  clearTimeout(loopTimer);
+  for(const l of [usb,wifi]){
+    if(l?.stream&&(!canCapture()||l!==selected()||l.stream.period!==Math.round(1000*captureInterval())))l.stream.stop();
+  }
+  if(recovery){
+    if(!recoveryWanted(recovery))cancelReconnect();
+    else{
+      txt('state','Reconnecting Wi-Fi · attempt '+(recovery.attempt+(recovery.candidate?0:1)));
+      return;
+    }
+  }
+  if(canCapture()&&!active){
+    const interval=!demo&&selected()?.info?.live?0:Math.max(demo?74:0,captureInterval());
+    const delay=Math.max(0,Math.ceil(lastCaptureStart+interval-now()));
+    loopTimer=setTimeout(pump,delay);
+  }
+}
+function pump(){
+  if(!canCapture()||active)return;
+  const snapshot=plan,link=selected();
+  active=capture(snapshot,link).catch(e=>{
+    if(!recovery&&plan===snapshot&&selected()===link){
+      running=false;message(e.message);updateUI();
+    }
+  }).finally(()=>{active=null;schedule()});
+}
+// A status read is a normal serialized transaction. Never interleave it with
+// a payload or send it to a second, potentially disconnected interface.
+async function updateCaptureStatus(link){
+  if(link.stream||link.info&&now()-link.infoAt<5000)return;
+  const info=await getNet(link);
+  if(link!==selected())return;
+  if(info.id!==device||info.fault){
+    const reason=info.fault?explanations.radio_fault:'The board changed. Connect again to confirm its identity.';
+    link.fail(reason,false);
+    throw new Error(reason);
+  }
+  net=info;
+  diagnostics();
+}
+function chooseCompact(p,link){
+  if(!link.info?.zcap||p.src!=='B'||p.pan||p.channels.length!==1||p.dc===false||
+     ![512,1024,2048].includes(p.fft||p.n)||p.n<(p.fft||p.n)||
+     typeof compactWindow!=='function')return null;
+  const w=compactWindow(p);
+  if(!w||!Number.isInteger(w.first)||!Number.isInteger(w.count)||
+      w.first<0||w.count<1||w.first+w.count>(p.fft||p.n))return null;
+  return w;
+}
+function specReason(p,info){
+  if(p.processor!=='spec')return '';
+  if(p.pan||p.src!=='B')return 'Select Single and BANK0.';
+  if(p.autoGain||window.v81Audio?.enabled)return 'Turn off auto gain and WFM audio.';
+  if(p.detector==='overlap')return 'Select Mean or Maximum.';
+  if(!p.dc||p.fill)return 'Enable Remove DC and disable Fill DC bins.';
+  if(demo||!info?.spec)return 'Connect V8.2 or newer firmware.';
+  return '';
+}
+function captureHint(p,info){
+  if(!p)return;
+  const notes=[],spec=p.processor==='spec',reason=specReason(p,info);
+  if(spec)notes.push(reason?'Chrome active. For SPEC, '+reason[0].toLowerCase()+reason.slice(1):
+    'SPEC · Full spectrum only. Select Chrome for I/Q exports.');
+  if(p.detector!=='mean'&&p.fft===p.n)notes.push('One FFT per window. Choose a shorter FFT for burst detection.');
+  if(info&&!info.rx3&&(p.phase!=='OFF'||(p.src==='B'&&p.bits===8)))notes.push('Older firmware. Using native precision and default phase.');
+  if(demo&&p.phase!=='OFF')notes.push('Timing requires a live receiver.');
+  txt('captureHint',notes.join(' '));
+}
+async function readCapture(p,link){
+  const w=chooseCompact(p,link),ch=p.channels[0];
+  if(p.processor==='spec'&&!specReason(p,link.info)){
+    const cmd=['SPEC',p.n,p.gain,ch.pll,ch.ratio,p.fft,p.detector.toUpperCase(),p.phase].join(' ');
+    if(link.rejectedSpec!==cmd){
+      try{
+        const frame=await link.request(cmd,p,4800);
+        link.rejectedSpec='';return frame;
+      }catch(e){
+        if(!(e instanceof DeviceError)||!['memory','arguments','unsupported','command'].includes(e.code))throw e;
+        link.rejectedSpec=cmd;linkStats.lastReason='SPEC unavailable. Using Chrome for FFTs.';
+        if(!stillCurrent(p,link))return null;
+      }
+    }
+    txt('captureHint',linkStats.lastReason);
+  }else link.rejectedSpec='';
+  if(w){
+    const z=['ZCAP',p.n,p.gain,ch.pll,ch.ratio,w.first,w.count,p.fft||p.n].join(' ');
+    if(link.rejectedZ!==z){
+      try{
+        const frame=await link.request(z,p,4800);
+        link.rejectedZ='';
+        return frame;
+      }catch(error){
+        if(!(error instanceof DeviceError)||!['memory','arguments','unsupported','command'].includes(error.code))throw error;
+        link.rejectedZ=z;linkStats.compactFallbacks++;
+        linkStats.lastReason='Compact zoom unavailable. Using full I/Q.';
+        if(!stillCurrent(p,link))return null;
+      }
+    }
+  }else link.rejectedZ='';
+  if(link.info.rx3){
+    const cmd=p.cmd.replace(/^RX /,'RX3 ')+' '+p.bits+' '+p.phase;
+    return link.request(cmd,p,4800);
+  }
+  const raw=link.info.rx2?p.cmd.replace(/^RX /,'RX2 '):p.cmd;
+  const fallback=p.src==='B'&&p.bits===8?{...p,bytes:2.5*p.n*p.channels.length,bits:10}:p;
+  return link.request(raw,fallback,4800);
+}
+async function capture(p,link){
+  if(demo){lastCaptureStart=now();present({bytes:synthesize(p,frames+1),seq:frames+1,ok:true,windows:[],compact:null},p);return}
+  let corrupt=0,stale=0;
+  for(let attempt=0;attempt<=8&&stillCurrent(p,link);attempt++){
+    try{
+      await updateCaptureStatus(link);
+      if(!stillCurrent(p,link))return;
+      // Use actual request start times, so slow links need no added delay.
+      const left=link.info?.live?0:lastCaptureStart+captureInterval()-now();
+      if(left>0){
+        await sleep(Math.ceil(left));
+        if(!stillCurrent(p,link))return;
+      }
+      lastCaptureStart=now();
+      const frame=await readCapture(p,link);
+      if(!frame||!stillCurrent(p,link))return;
+      if(!frame.ok){
+        failedCRC++;txt('crc',failedCRC);$('crc').className='warn';
+        const bad=frame.windows.flatMap((w,i)=>w.crcOK?[]:[i+1]);
+        linkStats.lastReason=bad.length?'CRC mismatch in window '+bad.join(', '):'Payload CRC mismatch.';
+        if(++corrupt>=3||attempt===8)throw new Error('Repeated CRC errors. Check the connection and USB delay.');
+        continue;
+      }
+      validateSequence(link,frame);
+      if(frame.spec){
+        if(specReason(p,link.info))return;
+      }else if(frame.compact){
+        // A user can zoom or pan during a binary transfer without changing p.
+        const w=chooseCompact(p,link);
+        if(!w||w.first!==frame.compact.first||w.count!==frame.compact.count)return;
+      }
+      if(lastTune!==frame.command||recent[0]?.error){
+        if(!p.autoGain||!lastTune||recent[0]?.error||lastTune.split(' ').slice(4).join(' ')!==frame.command.split(' ').slice(4).join(' '))rememberTuning(p);
+        lastTune=frame.command;diagnostics();
+      }
+      present(frame,frame.bits===p.bits?p:{...p,bits:frame.bits,bytes:frame.length});return;
+    }catch(e){
+      if(!stillCurrent(p,link))return;
+      if(e instanceof DeviceError){
+        if(e.code==='stale'){
+          linkStats.lastReason=explanations.stale;
+          if(++stale<3&&attempt<8)continue;
+          throw new Error(explanations.stale);
+        }
+        if(e.code==='resynchronized'){
+          if(attempt<2)continue;
+          throw new Error('USB frames interrupted. Increase the USB delay to 3,000 µs in Network.');
+        }
+        if(/busy|recovering|home_pll_not_stable|rx_gate_not_idle|rx_session_gate_acquire_failed/.test(e.code)){
+          busyCount++;
+          // A second link can refuse a LIVE start. Reissue it after backoff.
+          if(e.code==='busy'&&link.stream&&link.stream.previous===null)await link.stream.stop();
+          if(attempt<8){
+            txt('state','Radio busy · Retry '+(attempt+1)+'/8');
+            await sleep(Math.min(1200,110*2**attempt));
+            if(stillCurrent(p,link))updateUI();
+            continue;
+          }
+        }
+        lastFailure=p.cmd+' · '+e.message;rememberTuning(p,e);
+      }
+      throw e;
+    }
+  }
+}
+
+async function openUSB(){
+  cancelReconnect();
+  if(connecting||managing)return;
+  connecting=true;message();updateUI();
+  let candidate;
+  try{
+    if(usb){
+      await active;
+      const old=usb;usb=null;
+      if(transport==='usb'){running=false;if(wifi)transport='wifi'}
+      await old?.close();
+      if(!wifi)net=null;
+      return;
+    }
+    if(!navigator.serial)throw new Error('Web Serial is unavailable. Open this file locally in Chrome on a computer.');
+    const port=await navigator.serial.requestPort();
+    await active;
+    candidate=new Link('usb');
+    await candidate.openSerial(port);
+    const status=await getNet(candidate);
+    if(wifi&&device!==status.id)throw new Error('The Wi-Fi stream is using a different board. Close the stream before switching boards.');
+    let key='';
+    try{key=await getKey(candidate)}catch(e){if(e.code!=='storage')throw e;message(e.message)}
+    demo=false;net=status;usb=candidate;candidate=null;
+    pairedKey=key;$('key').value='';
+    if(!wifi){transport='usb';loadDevice(net.id);startSession()}
+    else loadDevice(net.id);
+    if(net.online)$('host').value=wifi?.endpoint||net.ip;
+    else $('host').value='';
+  }catch(e){
+    await candidate?.close();
+    if(e.name!=='NotFoundError')message('USB · '+e.message);
+  }finally{connecting=false;updateUI()}
+}
+function startSession(){
+  cancelReconnect();
+  // An explicit new session can recover from a damaged sequence header.
+  // Keep the ordering check across automatic retries and plan changes.
+  seqDevice='';seqBoot=lastSeq=null;
+  resetLinkCounters();
+  failedCRC=busyCount=serialResyncs=0;
+  txt('crc',demo?'—':'0');$('crc').className='';
+  clearTraces(true);running=true;
+}
+$('startUsb').onclick=$('usb').onclick=openUSB;
+$('demo').onclick=()=>{
+  if(usb||wifi||connecting)return;
+  demo=true;boardTrim=null;trimControls();applySettings(true);message();startSession();updateUI();
+};
+$('endDemo').onclick=()=>{running=false;demo=false;clearTraces(true);updateUI()};
+$('run').onclick=()=>{
+  if(!available())return;
+  running=!running;
+  if(running){message();resetMetrics()}
+  updateUI();
+};
+$('transport').onchange=()=>{
+  const requested=$('transport').value;
+  if(requested==='wifi'&&!wifi){$('transport').value=transport;openNetwork();return}
+  if(requested==='usb'&&!usb){$('transport').value=transport;openUSB();return}
+  transport=requested;demo=false;message();startSession();updateUI();
+};
+function updateUI(){
+  const hasLink=available(),busy=connecting||managing;
+  const noSerial=!navigator.serial;
+  $('run').disabled=busy||!hasLink||!!configError;
+  txt('run',running&&hasLink?'Ⅱ  Pause':trace?'Resume':'Start');
+  $('usb').disabled=$('startUsb').disabled=busy||noSerial;
+  $('wifi').disabled=busy;
+  $('transport').value=transport;$('transport').disabled=busy||demo;
+  $('endDemo').hidden=!demo;
+  $('tuningHistory').hidden=demo||!recent.length;
+  $('demo').disabled=busy||!!configError;
+  txt('usbLabel',usb?'Close USB':'Open USB');
+  $('usb').classList.toggle('active',!!usb);
+  $('wifi').classList.toggle('active',!!wifi);
+  $('light').className='light'+(demo?' demo':hasLink?' on':'');
+  let title=demo?'Local demo':hasLink?'ESP '+device+' · '+(transport==='usb'?'USB':'Wi-Fi'):'Disconnected';
+  if(hasLink)title+=' · '+(configError?'Invalid settings':!running||$('network').open?'Paused':!demo&&selected()?.info?.live?'LIVE':'Capturing');
+  txt('state',connecting?'Connecting via USB…':title);
+  $('empty').hidden=!!trace;
+  $('emptyActions').hidden=hasLink||connecting;
+  txt('emptyTitle',connecting?'Opening USB port…':hasLink?(running?'Waiting for data…':'Capture paused'):'Connect an ESP8266 running V8');
+  txt('emptyText',configError?'Check the frequencies.':hasLink?'Data will appear after the first valid capture.':noSerial?'To use Web Serial, open this file in Chrome on a computer.':'Use USB in Chrome to pair your board for the first time.');
+  $('foot').textContent=demo?'Local demo · Data generated in the browser':'Hann window · Nominal frequencies · Snapshots with gaps';
+  if($('network').open)networkControls();
+  window.v81Audio?.refresh();
+  $('zoomQuality').disabled=!compactAllowed(plan);
+  captureHint(plan,selected()?.info);
+  diagnostics();redraw();schedule();
+}
+function diagnostics(){
+  const links=[usb?'USB 1.5 Mbaud':'',wifi?'WebSocket':''].filter(Boolean).join(' + ');
+  txt('hardware',demo?'Chrome is simulating I/Q signals. No hardware data is being used.':net?
+    'ESP '+net.id+' · V8.'+(net.minor||0)+' · '+links+'\n'+(net.online?'Wi-Fi · Channel '+net.channel+' · '+net.rssi+' dBm':'Wi-Fi offline')+
+    '\nFree memory '+net.heap+' bytes · USB delay '+net.pace+' µs\nStatus at the last board query.':'No active connection.');
+  txt('diag',(record?'Sequence '+record.seq+' · '+record.bytes.length+' bytes · FFT '+fmt(record.dsp,2)+' ms\n'+
+    'Clipping per window '+record.clips.map(n=>fmt(n*100/plan.n,2)+' %').join(' · ')+'\n':'')+
+    'Busy responses '+busyCount+' · USB resyncs '+serialResyncs+'\nLast capture with a valid CRC\n'+(lastTune||'—')+'\nLast rejection\n'+(lastFailure||'—'));
+  const timing=(record?.windows||[]).map((w,i)=>'W'+(i+1)+' · CRC '+(w.crcOK?'OK':'failed')+
+    (Number.isInteger(w.pll)?' · PLL readback '+mhz(w.pll)+' MHz · '+(w.ratio===5?'5/6':'1/1'):'')+
+    ' · '+fmt(w.captureUs,2)+' µs'+(w.borrowUs!=null?' · Radio '+fmt(w.borrowUs,1)+' µs':''));
+  txt('windowStats',timing.join('\n'));
+  $('diag').textContent+='\nReconnections '+linkStats.reconnects+' · Status retries '+linkStats.statusRetries+' · Stale frames '+linkStats.sequenceErrors+
+    '\nLIVE skipped '+linkStats.skipped+' · Invalid headers '+linkStats.headerErrors+
+    '\nLongest frame interval '+fmt(linkStats.maxGap,1)+' ms · Long gaps '+linkStats.pauses+
+    (net?.live?'\nTCP MSS '+net.mss+' bytes · TCP probes '+net.tcpProbes+
+      (Number.isInteger(net.tcpWaitMs)?'\nPeak TCP wait '+net.tcpWaitMs+' ms · Queue retries '+net.tcpQueued:''):
+      '\nUSB replays '+linkStats.replayRequests+' · Recovered '+linkStats.recovered)+
+    '\nWindow CRC errors '+linkStats.windowCrcErrors+' · Compact fallbacks '+linkStats.compactFallbacks+
+    (net?.rx2?'\nBoard retries '+net.retries+' · Failed captures '+net.failures+' · Send errors '+net.sendErrors:'')+
+    (linkStats.lastReason?'\nLast transport event · '+linkStats.lastReason:'');
+  txt('limits',(!plan?'':(plan.pan?'The three windows are captured in sequence. '+(plan.detector==='mean'?'Overlaps use tapered power blending. ':'Overlaps use the strongest power. '):'')+
+    (plan.src==='B'?((record?.bits??plan.bits)===8&&!record?.compact?'BANK0 A−jB. Reference level 128. Estimated rails −64 and +63. ':'BANK0 A−jB. Reference level 512. Estimated rails −256 and +255. '):'Estimator I+jQ. Reference level 128. '))+
+    (compensationActive()?'The shared BANK0 curve adjusts displayed levels by up to +12 dB before blending. It can boost noise. Tested near 2.412 GHz on two boards. Frequency, PPM and raw I/Q are unchanged. ':'')+
+    'Levels are relative to full scale (dBFS) and have no dBm calibration. Successful tuning does not guarantee RF sensitivity or accuracy. Exponential averaging uses linear power. The waterfall shows individual captures. White shows peak hold.');
+}
+$('details').ontoggle=diagnostics;
+
+// Wi-Fi credentials are sent over USB only. Neither passwords nor pairing
+// keys are included in preferences, diagnostics, exports or URLs.
+const b64=s=>btoa(String.fromCharCode(...enc.encode(s)));
+function from64(s){
+  try{return dec.decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}catch{return ''}
+}
+function ipv4(s){return s.split('.').length===4&&s.split('.').every(x=>/^(0|[1-9]\d{0,2})$/.test(x)&&+x<256)}
+function netMessage(s,error=false){
+  txt('netMsg',s);$('netMsg').className=error?'bad':'accent';
+}
+// ssid64 describes the flash profile, even when the radio is still on a
+// different network. Older firmware does not report the active SSID.
+let profileName='',pendingProfile=null,networkEpoch=0;
+const staticFields=['ip','gw','mask','dns'];
+function profileAddress(k){
+  const value=net?.[k==='ip'?'static':k];
+  if(value&&(value!=='0.0.0.0'||net?.dhcp===false))return value;
+  return k==='mask'?'255.255.255.0':'';
+}
+function sameSavedName(){
+  return !!net?.ssid64&&b64($('ssid').value)===net.ssid64;
+}
+function profileChanged(readback=false){
+  if(!usb||!net)return false;
+  return b64($('ssid').value)!==(net.ssid64||'')||!!$('password').value||
+    ((typeof net.openAp==='boolean'||!readback)&&$('openAp').checked!==!!net.openAp)||
+    $('auto').checked!==(net.ssid64?!!net.auto:true)||$('dhcp').checked!==(net.dhcp??true)||
+    (!$('dhcp').checked&&staticFields.some(k=>$(k).value.trim()!==profileAddress(k)));
+}
+function updateProfileHint(){
+  const keep=sameSavedName()&&net?.openAp!==true;
+  $('password').placeholder=keep?'Keep saved password':'Enter network password';
+  const dirty=profileChanged();
+  $('profileHint').classList.toggle('warn',dirty);
+  txt('profileHint',!usb?'Open USB to configure the receiver.':
+      dirty?'Unsaved changes. Choose Save and connect to apply them now.':
+      !net?.ssid64?'No network saved. Enter an SSID or scan for nearby networks.':
+      pendingProfile===net.id?'Settings saved. Connect or reconnect to apply them.':
+      $('openAp').checked?'The saved network is open.':'Leave the password blank to keep the saved setting for this network.');
+}
+function wifiReason(code){
+  switch(code){
+    case 201:return 'Network not found (201). Check the SSID, 2.4 GHz coverage and access point.';
+    case 202:return 'Authentication failed (202). Check the saved password and access point security settings.';
+    case 203:return 'Association failed (203). Check access point availability and device limits.';
+    case 204:return 'Wi-Fi handshake timed out (204). Check the password, security settings and signal strength.';
+    case 0:case 8:case undefined:return '';
+    default:return 'Wi-Fi reason '+code+'.';
+  }
+}
+function networkStatus(){
+  if(!net)return 'Open USB to set up Wi-Fi or connect to a previously paired board.';
+  const actual=net.online&&from64(net.activeSsid64||''),saved=from64(net.ssid64||'');
+  const status=net.online?'Connected'+(actual?' to “'+actual+'”':'')+' · '+net.ip+' · '+net.rssi+' dBm · Channel '+net.channel:
+    net.connecting?'Connecting…':'Wi-Fi offline';
+  const lines=['ESP '+net.id+' · '+status,saved?'Saved network · “'+saved+'”':'No saved network'];
+  if(!net.online&&saved&&wifiReason(net.reason))lines.push('Last attempt · '+wifiReason(net.reason));
+  if(net.online&&actual&&actual!==saved)lines.push('The active network differs from the saved profile.');
+  lines.push((net.fault?'Radio fault':net.online&&(net.channel<1||net.channel>11)?'Capture requires channel 1 to 11':net.ready===false?'Radio starting':'Radio ready')+
+    ' · '+(net.saved===false?'Storage unavailable':net.heap+' bytes free'));
+  return lines.join('\n');
+}
+function networkControls(){
+  $('pins').hidden=!usb?.info?.gpio;
+  $('wireless').disabled=managing;
+  $('credentials').disabled=$('board').disabled=!usb||managing;
+  $('closeNet').disabled=managing;
+  $('refresh').disabled=managing||!(usb||wifi);
+  $('copyKey').disabled=$('showKey').disabled=!usb||!pairedKey;
+  if(!usb){
+    $('password').value='';
+    if($('key').type==='text')hideKey();
+  }
+  $('host').disabled=!!wifi;$('key').readOnly=!!wifi||$('key').type==='text';
+  $('key').placeholder=pairedKey?'Key available in memory':'32 hexadecimal characters';
+  $('password').disabled=$('openAp').checked;
+  $('static').hidden=$('dhcp').checked;
+  txt('wsConnect',wifi?'Close stream':'Open stream');
+  updateProfileHint();txt('netInfo',networkStatus());
+  $('httpInfo').hidden=!(net?.online&&net?.rx2&&ipv4(net.ip));
+  if(!$('httpInfo').hidden){
+    $('healthLink').href='http://'+net.ip+'/health';
+    $('resetLink').href='http://'+net.ip+'/reset';
+  }else{
+    $('healthLink').removeAttribute('href');$('resetLink').removeAttribute('href');
+  }
+}
+function populateNet(){
+  txt('gpioReport','');$('pinState').value='Z';
+  $('password').value='';$('openAp').checked=!!net?.ssid64&&net.openAp===true;
+  $('accessPoints').hidden=true;$('accessPoints').replaceChildren();
+  profileName=$('ssid').value=from64(net?.ssid64||'');
+  $('auto').checked=net?.ssid64?net.auto:true;$('dhcp').checked=net?.dhcp??true;
+  for(const k of staticFields)$(k).value=profileAddress(k);
+  $('pace').value=net?.pace??1500;
+  if(net?.online)$('host').value=wifi?.endpoint||net.ip;
+  else if(usb)$('host').value='';
+  networkControls();
+}
+async function refreshNet(){
+  const link=usb||wifi;
+  if(link){
+    const info=await getNet(link);
+    if(link!==(usb||wifi)||info.id!==device)throw new Error('Receiver changed. Reopen the connection.');
+    net=info;
+    if(net.online)$('host').value=wifi?.endpoint||net.ip;
+    else if(usb)$('host').value='';
+    $('pace').value=net.pace;
+  }
+  networkControls();
+}
+async function manage(title,fn){
+  if(managing)return;
+  const epoch=networkEpoch;
+  managing=true;networkControls();netMessage(title);
+  try{
+    await active;
+    if(epoch!==networkEpoch||!$('network').open)return;
+    const result=await fn();
+    if(epoch===networkEpoch)netMessage(result||'Done.');
+  }catch(e){if(epoch===networkEpoch)netMessage(e.message,true)}
+  finally{managing=false;updateUI()}
+}
+// Never continue a multi-command operation on a closed or replacement link.
+function profileSession(){
+  const link=usb,epoch=networkEpoch;
+  return ()=>{
+    if(epoch!==networkEpoch||!$('network').open||!link||link!==usb||link.closed)
+      throw new Error('USB unavailable. Reopen the receiver and check the saved settings.');
+    if(link.info?.id!==device)throw new Error('Receiver changed. Reopen USB to confirm the board.');
+    return link;
+  };
+}
+async function openNetwork(){
+  cancelReconnect();
+  if(connecting||managing||$('network').open)return;
+  ++networkEpoch;
+  $('network').showModal();populateNet();updateUI();
+  if(!usb&&!wifi){netMessage('Enter the board address and key to open a Wi-Fi stream.');return}
+  await manage('Reading settings…',async()=>{
+    await refreshNet();populateNet();
+    return usb?'Capture paused. You can change network settings over USB.':'Capture paused. Connect via USB to change network settings.';
+  });
+}
+$('wifi').onclick=openNetwork;
+async function readPins(){
+  const states=await usb.request('GPIO?','GPIO');
+  txt('gpioReport',states);return 'Pin drive settings refreshed.';
+}
+$('readPins').onclick=()=>manage('Reading GPIO…',readPins);
+$('pinNumber').onchange=()=>{$('pinState').value='Z'};
+$('setPin').onclick=()=>{
+  const pin=$('pinNumber').value,state=$('pinState').value;
+  if(state!=='Z'&&!confirm('Drive GPIO '+pin+' '+(state==='1'?'high':'low')+'? Check accessory wiring first.'))return;
+  manage('Changing GPIO…',async()=>{
+    const ack=await usb.request('GPIO '+pin+' '+state,'OK GPIO');
+    if(ack!==pin+' '+state)throw new Error('Unexpected GPIO response.');
+    await readPins();return 'GPIO '+pin+' set to '+state+'.';
+  });
+};
+function allowNetworkClose(){
+  return !managing&&(!profileChanged()||confirm('Discard unsaved Wi-Fi changes?'));
+}
+$('closeNet').onclick=()=>{if(allowNetworkClose())$('network').close()};
+$('network').oncancel=e=>{if(!allowNetworkClose())e.preventDefault()};
+$('network').onclose=()=>{
+  ++networkEpoch;
+  $('password').value='';hideKey();profileName=$('ssid').value='';
+  $('accessPoints').replaceChildren();
+  if(running)resetMetrics();
+  updateUI();
+};
+$('refresh').onclick=()=>manage('Checking board status…',async()=>{
+  const dirty=profileChanged();
+  await refreshNet();
+  if(!dirty)populateNet();
+  return dirty?'Status updated. Unsaved edits kept.':'Status updated.';
+});
+function hideKey(){
+  $('key').type='password';$('key').value='';$('key').readOnly=!!wifi;
+  $('showKey').setAttribute('aria-pressed','false');txt('showKey','Show');
+}
+$('showKey').onclick=()=>{
+  if(!usb||!pairedKey)return;
+  if($('key').type==='text'){hideKey();return}
+  $('key').type='text';$('key').value=pairedKey;$('key').readOnly=true;
+  $('showKey').setAttribute('aria-pressed','true');txt('showKey','Hide');
+};
+$('copyKey').onclick=async()=>{
+  if(!usb||!pairedKey)return;
+  try{await navigator.clipboard.writeText(pairedKey);netMessage('Key copied. Keep it private.')}
+  catch{netMessage('Clipboard unavailable. Show the key to copy it manually.')}
+};
+async function closeWiFi(){
+  cancelReconnect();
+  if(!wifi)return;
+  const old=wifi;wifi=null;
+  if(transport==='wifi'){transport='usb';running=!!usb&&running}
+  await old.close();
+  if(!usb){net=null;populateNet()}
+}
+$('wsConnect').onclick=()=>manage(wifi?'Closing stream…':'Pairing with the board…',async()=>{
+  if(wifi){await closeWiFi();return usb?'Stream closed. Switched back to USB.':'Wi-Fi stream closed.'}
+  const key=$('key').value.trim()||pairedKey,host=$('host').value.trim();
+  receiverURL(host);
+  if(!/^[a-f0-9]{32}$/i.test(key))throw new Error('Enter the 32-character key obtained over USB.');
+  if(usb&&pairedKey&&key.toLowerCase()!==pairedKey.toLowerCase())throw new Error('Use the key from the board connected via USB.');
+  const candidate=new Link('wifi');
+  try{
+    await candidate.openSocket(host,key);
+    const info=await getNet(candidate);
+    if(usb&&info.id!==device)throw new Error('The Wi-Fi and USB connections are on different boards.');
+    net=info;pairedKey=key;hideKey();
+    demo=false;wifi=candidate;transport='wifi';loadDevice(info.id);message();startSession();
+    return 'Board paired. Close this panel to start Wi-Fi capture.';
+  }catch(e){await candidate.close();throw e}
+});
+$('openAp').onchange=()=>{if($('openAp').checked)$('password').value='';networkControls()};
+$('dhcp').onchange=networkControls;
+function changeProfileName(){
+  const name=$('ssid').value;
+  if(name===profileName)return;
+  profileName=name;
+  const cleared=!!$('password').value;
+  $('password').value='';
+  $('openAp').checked=sameSavedName()&&net.openAp===true;
+  networkControls();
+  if(cleared)netMessage('The network name changed. Enter the password for the selected network.');
+}
+$('ssid').oninput=()=>{$('accessPoints').value='';changeProfileName()};
+$('ssid').onchange=changeProfileName;
+for(const id of ['password','auto',...staticFields])$(id).oninput=updateProfileHint;
+$('scan').onclick=()=>manage('Scanning for nearby networks…',async()=>{
+  const aps=JSON.parse(await usb.request('AP?','APS',12000));
+  const select=$('accessPoints');
+  select.replaceChildren(new Option('Select a network…',''));
+  let hits=0;
+  for(const ap of aps){
+    const name=from64(ap.ssid64);
+    if(name){
+      select.add(new Option(name+' · '+ap.rssi+' dBm · Channel '+ap.ch,ap.ssid64));
+      hits++;
+    }
+  }
+  // A live association and a fresh beacon scan are separate observations.
+  const seen=new Set(aps.map(ap=>ap.ssid64));
+  for(const [id,label] of [[net?.online&&net.activeSsid64,'Connected'],[net?.ssid64,'Saved']]){
+    if(!id||seen.has(id)||!from64(id))continue;
+    select.add(new Option(from64(id)+' · '+label+' · Not seen in this scan',id));
+    seen.add(id);
+  }
+  select.hidden=select.options.length<2;
+  if(select.hidden)return 'No networks found. Enter the SSID manually.';
+  return hits?'Select a network on a channel from 1 to 11.':'No networks detected. Only previously known networks are listed.';
+});
+$('accessPoints').onchange=()=>{
+  if(!$('accessPoints').value)return;
+  $('ssid').value=from64($('accessPoints').value);
+  changeProfileName();
+};
+function prepareConfig(){
+  const ssid=$('ssid').value,password=$('password').value,open=$('openAp').checked;
+  if(!ssid||enc.encode(ssid).length>32||ssid.includes('\0'))throw new Error('The SSID must contain 1 to 32 UTF-8 bytes.');
+  if(!open){
+    const count=enc.encode(password).length;
+    if(!count&&(!sameSavedName()||net.openAp===true))throw new Error('Enter a password or select “Open network without a password”.');
+    if(count&&(count<8||count>63&&!/^[a-f0-9]{64}$/i.test(password)||password.includes('\0')))throw new Error('The password must contain 8 to 63 bytes or 64 hexadecimal characters.');
+  }
+  const args=['SET',b64(ssid),open?'.':password?b64(password):'-',$('auto').checked?1:0];
+  if($('dhcp').checked)args.push('DHCP');
+  else{
+    const values=staticFields.map(k=>$(k).value.trim());
+    if(!values.every(ipv4))throw new Error('Check all four IPv4 addresses for static IP mode.');
+    // Match the firmware's contiguous subnet, host and gateway checks.
+    const [ip,gw,mask]=values.map(s=>s.split('.').reduce((n,v)=>n*256+Number(v),0));
+    const hosts=~mask>>>0,first=ip>>>24;
+    if(!mask||hosts<3||(hosts&(hosts+1)))throw new Error('Use a contiguous subnet mask with room for at least two hosts.');
+    const host=v=>(v&hosts)!==0&&(v&hosts)!==hosts;
+    if(!first||first===127||first>=224||!host(ip))throw new Error('Enter a usable receiver address in this subnet.');
+    if(gw&&(!host(gw)||gw===ip||(gw&mask)!==(ip&mask)))throw new Error('Choose a different gateway address in the same subnet, or 0.0.0.0 for none.');
+    args.push('STATIC',...values);
+  }
+  return args.join(' ');
+}
+async function saveProfile(current){
+  current();
+  const config=prepareConfig();
+  await current().request(config);
+  $('password').value='';
+  current();pendingProfile=device;
+  await refreshNet();current();
+  if(!net.ssid64||net.saved===false||profileChanged(true))
+    throw new Error('Saved settings could not be verified. Refresh the profile and check your changes.');
+  populateNet();
+  return 'Settings saved. Click Connect or Reconnect to apply them.';
+}
+$('saveNet').onclick=()=>manage('Saving settings…',()=>saveProfile(profileSession()));
+$('saveConnect').onclick=()=>manage('Saving settings…',async()=>{
+  const current=profileSession();
+  await saveProfile(current);current();
+  netMessage('Settings saved. Connecting…');
+  return updateRadio('wifiOn',current);
+});
+$('applyPace').onclick=()=>manage('Applying USB delay…',async()=>{
+  const pace=$('pace').valueAsNumber;
+  if(!Number.isInteger(pace)||pace<0||pace>5000)throw new Error('Enter a whole number from 0 to 5,000 µs.');
+  await usb.request('PACE '+pace);await refreshNet();
+  return 'USB delay set to '+pace+' µs until the next restart.';
+});
+async function updateRadio(action,current){
+  current();
+  if(action!=='wifiOff'){
+    if(profileChanged())throw new Error('Unsaved Wi-Fi changes. Choose Save and connect or Save to board first.');
+    if(!net?.ssid64)throw new Error('No network saved. Enter the SSID and choose Save and connect.');
+  }
+  await closeWiFi();
+  if(action!=='wifiOn'){
+    await current().request('WIFI OFF');
+    await sleep(270);current();
+    if(action==='wifiOff'){
+      await refreshNet();current();
+      if(net.online||net.connecting)throw new Error('Disconnect still pending. Refresh to check the radio.');
+      return net.ssid64?'Wi-Fi disconnected. The network is still saved.':'Wi-Fi disconnected. No network saved.';
+    }
+  }
+  await current().request('WIFI ON');
+  const started=now();
+  for(let n=0;n<45;n++){
+    await sleep(650);current();await refreshNet();current();
+    if(net.online){
+      if(net.activeSsid64&&net.activeSsid64!==net.ssid64)
+        throw new Error('The active network differs from the saved profile. Reconnect to apply the saved settings.');
+      pendingProfile=null;
+      return 'Board connected at '+net.ip+'. Click Open stream to capture over Wi-Fi.';
+    }
+    if(net.connecting===false&&n>1)break;
+    netMessage('Connecting to the access point… '+Math.round((now()-started)/1000)+' s');
+  }
+  if(net.connecting)throw new Error('Connection still pending. Use Refresh to check the receiver.');
+  throw new Error('Could not connect. '+(wifiReason(net.reason)||'Check the SSID, saved password and access point.'));
+}
+for(const action of ['wifiOn','wifiOff','wifiReconnect']){
+  $(action).onclick=()=>manage('Updating Wi-Fi connection…',()=>updateRadio(action,profileSession()));
+}
+$('forget').onclick=()=>{
+  if(!confirm('Forget the saved network and password, discard edits and disconnect Wi-Fi? The pairing key will be kept.'))return;
+  manage('Removing network…',async()=>{
+    const current=profileSession();
+    await closeWiFi();await current().request('FORGET');
+    pendingProfile=null;$('host').value='';$('password').value='';hideKey();
+    current();await refreshNet();current();populateNet();
+    if(net.ssid64||net.online||net.connecting)throw new Error('Network removal could not be verified. Refresh the board status.');
+    return 'Network removed. The pairing key is unchanged.';
+  });
+};
+for(const action of ['reboot','factory']){
+  $(action).onclick=()=>{
+    const reset=action==='factory';
+    if(!confirm(reset?'Erase network settings and PLL calibration, replace the pairing key and restart the board?':'Restart the board, discard unsaved changes and close all connections?'))return;
+    manage('Restarting board…',async()=>{
+      const current=profileSession();
+      await closeWiFi();running=false;
+      const old=current();
+      await old.request(reset?'FACTORY':'REBOOT');
+      if(old===usb)usb=null;
+      net=null;pendingProfile=null;
+      if(reset){pairedKey='';$('host').value=''}
+      hideKey();
+      await old?.close();populateNet();
+      return 'Board restarted. Close this panel and reopen the USB port.';
+    });
+  };
+}
+$('audioJump').onclick=()=>{
+  $('radioControls').scrollIntoView({block:'nearest'});
+  $('radioEnable').focus({preventScroll:true});
+};
+$('backTop').onclick=()=>{
+  $('source').closest('section').scrollIntoView({block:'nearest'});
+  $('source').focus({preventScroll:true});
+};
+restoreControls();
+</script>
+<script>
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   WFM snapshot path adapted from ESPBoOm8266 V7, embedded WebSDR V4.
+   All audio uses accepted I/Q samples from one window at a time. */
+(()=>{
+  'use strict';
+  const ui=id=>document.getElementById(id);
+  const canvas=ui('spectrum');
+  const idle='Slowed WFM fragments from individual I/Q captures. Reception has gaps.';
+  const TAU = 2 * Math.PI;
+  const OUTPUT_RATE = 48000;
+  const MAX_SAMPLES = 16384;
+  const MAX_AUDIO_SECONDS = 0.25;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const db = x => 10 * Math.log10(Math.max(1e-14, x));
+
+  function fft(re, im, inverse) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        [re[i], re[j]] = [re[j], re[i]];
+        [im[i], im[j]] = [im[j], im[i]];
+      }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const angle = (inverse ? TAU : -TAU) / len;
+      const wr = Math.cos(angle), wi = Math.sin(angle);
+      for (let i = 0; i < n; i += len) {
+        let ar = 1, ai = 0;
+        for (let j = 0; j < len / 2; j++) {
+          const p = i + j, q = p + len / 2;
+          const tr = ar * re[q] - ai * im[q], ti = ar * im[q] + ai * re[q];
+          re[q] = re[p] - tr; im[q] = im[p] - ti;
+          re[p] += tr; im[p] += ti;
+          const nr = ar * wr - ai * wi;
+          ai = ar * wi + ai * wr; ar = nr;
+        }
+      }
+    }
+    if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+
+  function frequencyOfBin(k, n, rate) { return (k < n / 2 ? k : k - n) * rate / n; }
+  function median(values) {
+    if (!values.length) return 1e-14;
+    values.sort((a, b) => a - b);
+    return values[Math.floor(values.length / 2)];
+  }
+
+  function analyse(iq, rate) {
+    const n = iq.length / 2;
+    let meanI = 0, meanQ = 0;
+    for (let i = 0; i < n; i++) { meanI += iq[2 * i]; meanQ += iq[2 * i + 1]; }
+    meanI /= n; meanQ /= n;
+    const re = new Float64Array(n), im = new Float64Array(n);
+    let sumW2 = 0, totalPower = 0;
+    for (let i = 0; i < n; i++) {
+      const w = 0.5 - 0.5 * Math.cos(TAU * i / (n - 1));
+      const a = iq[2 * i] - meanI, b = iq[2 * i + 1] - meanQ;
+      sumW2 += w * w;
+      re[i] = a * w; im[i] = b * w; totalPower += a * a + b * b;
+    }
+    fft(re, im, false);
+    const power = Float64Array.from(re, (v, i) => (v * v + im[i] * im[i]) / (n * sumW2));
+    return { n, power, totalPower: totalPower / n, binHz: rate / n };
+  }
+
+  function bandStatistics(a, rate, lo, hi) {
+    const noise = [];
+    let power = 0, bins = 0, peak = -1, peakPower = -1;
+    for (let k = 0; k < a.n; k++) {
+      const f = frequencyOfBin(k, a.n, rate);
+      if (Math.abs(f) < a.binHz) continue; // Receiver DC is not an identified RF emitter.
+      if (f >= lo && f <= hi) {
+        power += a.power[k]; bins++;
+        if (a.power[k] > peakPower) { peak = k; peakPower = a.power[k]; }
+      } else if (f < lo - 2 * a.binHz || f > hi + 2 * a.binHz) noise.push(a.power[k]);
+    }
+    // For white complex Gaussian noise a periodogram's median is ln(2) times
+    // its mean. This is a robust estimate, not an RF calibration.
+    // With a nearly full-width filter, use all non-DC bins for the reference.
+    if (noise.length < 8) {
+      noise.length = 0;
+      for (let k = 1; k < a.n; k++) noise.push(a.power[k]);
+    }
+    const noisePerBin = Math.max(1e-14, median(noise) / Math.LN2);
+    const noisePower = noisePerBin * Math.max(1, bins);
+    return { power, bins, peak, noisePerBin, noisePower, powerDb: db(power), noiseDb: db(noisePower), snrDb: db(Math.max(0, power - noisePower) / noisePower) };
+  }
+
+  function filteredBaseband(iq, rate, centerOffset, lo, hi) {
+    const n = iq.length / 2, re = new Float64Array(n), im = new Float64Array(n);
+    for (let i = 0; i < n; i++) { re[i] = iq[2 * i]; im[i] = iq[2 * i + 1]; }
+    fft(re, im, false);
+    let retained = 0;
+    for (let k = 0; k < n; k++) {
+      const f = frequencyOfBin(k, n, rate);
+      if (f < lo || f > hi) { re[k] = 0; im[k] = 0; }
+      else retained++;
+    }
+    fft(re, im, true);
+    const step = -TAU * centerOffset / rate, cr = Math.cos(step), ci = Math.sin(step);
+    let pr = 1, pi = 0;
+    for (let i = 0; i < n; i++) {
+      const r = re[i] * pr - im[i] * pi;
+      im[i] = re[i] * pi + im[i] * pr; re[i] = r;
+      const nr = pr * cr - pi * ci; pi = pr * ci + pi * cr; pr = nr;
+    }
+    return { re, im, retained };
+  }
+
+  function resampleAudio(values, sourceRate, stretch) {
+    const effectiveRate = sourceRate / stretch;
+    const count = Math.min(Math.floor(values.length / effectiveRate * OUTPUT_RATE), MAX_AUDIO_SECONDS * OUTPUT_RATE);
+    if (count < 8) return null;
+    const ratio = effectiveRate / OUTPUT_RATE;
+    const cutoff = Math.min(0.45, 0.45 / Math.max(1, ratio));
+    const half = Math.min(256, Math.ceil(16 * Math.max(1, ratio)));
+    const out = new Float32Array(count);
+    let maximum = 0;
+    for (let i = 0; i < count; i++) {
+      const pos = i * ratio, start = Math.floor(pos) - half + 1, end = Math.floor(pos) + half;
+      let value = 0, norm = 0;
+      for (let j = start; j <= end; j++) {
+        const d = j - pos;
+        const t = TAU * cutoff * d;
+        const weight = (Math.abs(t) < 1e-10 ? 2 * cutoff : Math.sin(t) / (Math.PI * d)) * (0.5 + 0.5 * Math.cos(Math.PI * d / half));
+        norm += weight;
+        if (j >= 0 && j < values.length) value += values[j] * weight;
+      }
+      value /= norm || 1;
+      out[i] = value; maximum = Math.max(maximum, Math.abs(value));
+    }
+    const gain = maximum > 0.95 ? 0.95 / maximum : 1;
+    const fade = Math.max(1, Math.min(Math.floor(count / 8), Math.round(OUTPUT_RATE * 0.0015)));
+    for (let i = 0; i < count; i++) {
+      const envelope = Math.min(1, i / fade, (count - 1 - i) / fade);
+      out[i] *= gain * Math.max(0, envelope);
+    }
+    return out;
+  }
+
+  // Quadrature discriminator. A constant carrier offset contributes only DC.
+  function wfm(baseband,rate,widthHz){
+    const {re,im}=baseband, values=new Float64Array(re.length);
+    let mean=0;
+    for(let i=1;i<re.length;i++){
+      if(re[i]**2+im[i]**2<=1e-18||re[i-1]**2+im[i-1]**2<=1e-18)continue;
+      const cross=im[i]*re[i-1]-re[i]*im[i-1];
+      const dot=re[i]*re[i-1]+im[i]*im[i-1];
+      values[i]=Math.atan2(cross,dot)*rate/(Math.PI*widthHz);
+      mean+=values[i];
+    }
+    mean/=values.length;
+    for(let i=0;i<values.length;i++)values[i]-=mean;
+    return values;
+  }
+
+  const settings={mode:'wfm',centerHz:0,widthHz:0,volume:30,squelchDb:8};
+  const sources=new Set();
+  const MAX_VOICES=2, MIN_INTERVAL=40, TTL=250;
+  let audio=null,bus=null,enabled=false,starting=false,epoch=0,geometry='';
+  let queued=null,timer=0,watchdog=0,lastStart=-Infinity;
+  let dragBand=null,plot=null,suppressUntil=0,processed=0,skipped=0,sourceInfo=null;
+  const write=(id,value)=>{if(ui(id).textContent!==value)ui(id).textContent=value};
+  const roundHz=n=>100*Math.round(n/100);
+  const asMHz=hz=>(hz/1e6).toFixed(4).replace(/(\.\d{3})0$/,'$1');
+  const rateFor=p=>p.width*1000;
+  const canRun=()=>!demo&&running&&canCapture()&&!document.hidden;
+  function status(text,tone=''){
+    const node=ui('radioStatus');
+    if(node.dataset.tone!==tone)node.dataset.tone=tone;
+    write('radioStatus',text);
+  }
+  function clearLevel(){
+    write('radioPower','—');write('radioSnr','—');sourceInfo=null;
+  }
+  function stopVoices(){
+    for(const voice of sources){
+      try{voice.stop()}catch{}
+      voice.disconnect();
+    }
+    sources.clear();
+  }
+  function invalidate(){
+    clearTimeout(timer);timer=0;queued=null;
+    clearTimeout(watchdog);watchdog=0;
+    stopVoices();clearLevel();
+  }
+  function geometryKey(p){
+    return p.src+' '+p.width+' '+p.channels.map(c=>c.target).join(' ');
+  }
+  function windowAt(p,centerHz=settings.centerHz,widthHz=settings.widthHz){
+    const margin=(rateFor(p)-widthHz)/2;
+    let nearest=-1,distance=Infinity;
+    for(const [k,c] of p.channels.entries()){
+      const d=Math.abs(c.target*1000-centerHz);
+      if(d<=margin&&d<distance){distance=d;nearest=k}
+    }
+    return nearest;
+  }
+  function syncFields(){
+    ui('radioCenter').value=asMHz(settings.centerHz);
+    ui('radioCenter').min=asMHz(plan.low*1000);
+    ui('radioCenter').max=asMHz(plan.high*1000);
+    ui('radioWidth').max=asMHz(rateFor(plan));
+    ui('radioWidth').value=asMHz(settings.widthHz);
+    const index=windowAt(plan);
+    write('radioSource',index<0?'Outside I/Q':(plan.src==='B'?'BANK0':'Estimator')+
+      (plan.channels.length>1?' · W'+(index+1):''));
+  }
+  function selectBand(centerHz,widthHz){
+    settings.widthHz=clamp(roundHz(widthHz),100,rateFor(plan));
+    settings.centerHz=clamp(roundHz(centerHz),plan.low*1000,plan.high*1000);
+    invalidate();syncFields();
+    if(windowAt(plan)<0)status('Fit the blue band inside a single capture window.','warning');
+    else status('Waiting for a fresh I/Q capture.');
+    redraw();
+  }
+  function centerInView(){
+    const middle=(viewLow+viewHigh)*500,rate=rateFor(plan);
+    const width=Math.max(100,Math.min(settings.widthHz||rate/2,rate/2,roundHz((viewHigh-viewLow)*500)));
+    const nearest=plan.channels.reduce((a,b)=>Math.abs(a.target*1000-middle)<Math.abs(b.target*1000-middle)?a:b);
+    const radius=(rate-width)/2,base=nearest.target*1000;
+    selectBand(clamp(middle,base-radius,base+radius),width);
+  }
+  function matchPlan(p){
+    const next=geometryKey(p);
+    if(next===geometry)return;
+    const differentSource=geometry.split(' ')[0]!==p.src;
+    geometry=next;
+    if(differentSource||windowAt(p)<0){
+      settings.widthHz=rateFor(p)/2;
+      // A retune clears audio before the view bounds are reset. The previous
+      // viewport can be far outside the new panorama.
+      if(viewLow<p.low||viewHigh>p.high){
+        const middle=p.channels[Math.floor(p.channels.length/2)];
+        selectBand(middle.target*1000,settings.widthHz);
+      }else centerInView();
+    }else syncFields();
+  }
+  function updateGain(){
+    write('radioVolumeValue',settings.volume+'%');
+    if(bus&&audio&&audio.state!=='closed')
+      bus.gain.setTargetAtTime(.35*(settings.volume/100)**2,audio.currentTime,.012);
+  }
+  function preferRaw(){
+    if(ui('processor').value==='spec'){
+      ui('processor').value='host';
+      ui('processor').dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    const quality=ui('zoomQuality');
+    if(quality&&quality.value==='compact'){
+      quality.value='full';
+      quality.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+  }
+  function closeAudio(){
+    ++epoch;enabled=starting=false;
+    invalidate();clearGesture();
+    const old=audio;audio=bus=null;
+    if(old&&old.state!=='closed')old.close().catch(()=>{});
+    redraw();
+  }
+  function refresh(){
+    ui('zoomQuality').disabled=!compactAllowed(plan)||enabled;
+    // Browser permission is requested only by the explicit Enable button.
+    const online=typeof available==='function'?available():running;
+    if((demo||!online)&&(enabled||starting))closeAudio();
+    const ready=canRun();
+    ui('radioEnable').disabled=starting||(!enabled&&!ready);
+    ui('radioEnable').setAttribute('aria-pressed',String(enabled));
+    write('radioEnable',enabled?'Disable audio':starting?'Starting…':'Enable audio');
+    ui('radioOptions').hidden=!enabled;
+    if(!enabled){
+      status(demo?'Audio is unavailable for simulated data.':idle);
+      return;
+    }
+    if(!ready){
+      invalidate();clearGesture();status('Playback paused. Waiting for live I/Q data.');return;
+    }
+    matchPlan(plan);
+    if(!sourceInfo&&!queued)status(windowAt(plan)<0?'Fit the band inside one capture window.':'Waiting for a fresh I/Q capture.');
+  }
+  function reset(){
+    invalidate();clearGesture();refresh();
+  }
+  async function toggle(){
+    if(enabled){closeAudio();refresh();return}
+    if(starting||!canRun())return;
+    const token=++epoch;
+    starting=true;refresh();
+    try{
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)throw new Error('Web Audio is unavailable in this browser.');
+      const context=audio=new Audio({latencyHint:'interactive'});
+      bus=context.createGain();bus.gain.value=.35*(settings.volume/100)**2;
+      bus.connect(context.destination);
+      await context.resume();
+      if(token!==epoch)return;
+      if(!canRun()){closeAudio();refresh();return}
+      enabled=true;starting=false;
+      preferRaw();matchPlan(plan);
+      if(settings.centerHz<viewLow*1000||settings.centerHz>viewHigh*1000)centerInView();
+      refresh();redraw();
+    }catch{
+      if(token!==epoch)return;
+      closeAudio();refresh();status('Web Audio could not start. Check sound permissions.','warning');
+    }
+  }
+  function play(samples){
+    if(!enabled||!canRun()||audio?.state!=='running'||sources.size>=MAX_VOICES)return false;
+    const buffer=audio.createBuffer(1,samples.length,OUTPUT_RATE);
+    buffer.copyToChannel(samples,0);
+    const source=audio.createBufferSource();
+    source.buffer=buffer;source.connect(bus);
+    source.onended=()=>{sources.delete(source);source.disconnect()};
+    sources.add(source);
+    source.start();return true;
+  }
+  function processWindow(item){
+    const {p,bytes,index,seq}=item;
+    const n=p.n,rate=rateFor(p),binHz=rate/n;
+    if(!Number.isInteger(n)||n<32||n>MAX_SAMPLES||(n&(n-1))||!(rate>0))throw Error('Invalid I/Q profile');
+    const {iq}=decodeIQ(bytes,p);
+    const offset=settings.centerHz-p.channels[index].target*1000;
+    const half=settings.widthHz/2,lo=offset-half,hi=offset+half;
+    if(lo< -rate/2||hi>rate/2)throw Error('Outside capture');
+    if(settings.widthHz<2*binHz){
+      stopVoices();clearLevel();status('Too narrow for this capture. Use at least '+(Math.ceil(2*binHz/100)/10).toFixed(1)+' kHz.','warning');return;
+    }
+    const a=analyse(iq,rate),s=bandStatistics(a,rate,lo,hi);
+    sourceInfo={windowIndex:index,sequence:seq,rate,n,powerDb:s.powerDb,noiseDb:s.noiseDb,snrDb:s.snrDb};
+    write('radioPower',s.powerDb.toFixed(1)+' dBFS');
+    write('radioSnr',s.snrDb<=-100?'—':s.snrDb.toFixed(1)+' dB');
+    if(!(a.totalPower>1e-14)||s.peak<0||s.snrDb<settings.squelchDb){
+      stopVoices();status('Squelch closed. Waiting for a stronger signal.');return;
+    }
+    if(sources.size>=MAX_VOICES){skipped++;return}
+    const baseband=filteredBaseband(iq,rate,offset,lo,hi);
+    if(baseband.retained<2){stopVoices();status('Widen the band to cover at least two FFT bins.','warning');return}
+    // BANK0 at 40 MS/s uses V7's ×2000; the 1.6 MS/s estimator uses ×80.
+    // Preserve the same effective playback rate without joining windows.
+    const stretch=clamp(rate/20000,1,MAX_AUDIO_SECONDS*rate/n);
+    const samples=resampleAudio(wfm(baseband,rate,settings.widthHz),rate,stretch);
+    if(!samples){stopVoices();status('This capture is too short for playback.','warning');return}
+    if(!play(samples)){skipped++;status('Playback suspended. Disable and enable audio to resume.');return}
+    processed++;
+    status('WFM · slowed ×'+Math.round(stretch)+' · '+(samples.length*1000/OUTPUT_RATE).toFixed(1)+' ms fragments with gaps.','playing');
+  }
+  function consume(){
+    timer=0;
+    const item=queued;queued=null;
+    if(!item||!enabled||!canRun()||item.owner!==plan||performance.now()-item.time>TTL)return;
+    lastStart=performance.now();
+    try{processWindow(item)}
+    catch{invalidate();status('Could not process this I/Q fragment.','warning')}
+  }
+  function ingest(frame,p){
+    if(!enabled)return;
+    if(!canRun()){refresh();return}
+    if(frame?.compact){
+      invalidate();status('Audio needs full I/Q. Waiting for a full capture.','warning');return;
+    }
+    // Older receivers can answer an 8-bit request in their native 10-bit
+    // format. Its effective plan shares the current capture's channel list.
+    if(!frame||frame.ok===false||!p||p.channels!==plan.channels||!frame.bytes)return;
+    matchPlan(p);
+    const index=windowAt(p);
+    if(index<0){invalidate();status('Fit the blue band inside a single capture window.','warning');return}
+    const stride=p.n*(p.src==='B'&&p.bits===10?2.5:2);
+    if(frame.bytes.length!==stride*p.channels.length){
+      invalidate();status('Incomplete I/Q frame. Playback stopped.','warning');return;
+    }
+    if(queued)skipped++;
+    const time=performance.now();
+    queued={owner:plan,p,index,time,seq:frame.seq,bytes:frame.bytes.subarray(index*stride,(index+1)*stride)};
+    if(!timer)timer=setTimeout(consume,Math.max(0,MIN_INTERVAL-time+lastStart));
+    clearTimeout(watchdog);
+    watchdog=setTimeout(()=>{
+      invalidate();
+      if(enabled)status('Waiting for a fresh I/Q capture.');
+    },TTL);
+  }
+
+  function draw(g){
+    if(!enabled||!plan||!g||!(viewHigh>viewLow))return;
+    const {ctx,l,r,a,b,x}=g;
+    if(r<=l||b<=a)return;
+    plot={l,r,a,b};
+    const low=x((settings.centerHz-settings.widthHz/2)/1000);
+    const high=x((settings.centerHz+settings.widthHz/2)/1000);
+    const mid=(low+high)/2;
+    if(low>=r||high<=l)return;
+    const color=windowAt(plan)>=0?'#70d5ff':'#ffbb75';
+    ctx.save();ctx.beginPath();ctx.rect(l,a,r-l,b-a);ctx.clip();
+    ctx.fillStyle=color+'20';ctx.fillRect(low,a,high-low,b-a);
+    ctx.strokeStyle=color;ctx.lineWidth=1;ctx.setLineDash([]);
+    ctx.beginPath();
+    for(const edge of [low,high]){
+      ctx.moveTo(edge,a);ctx.lineTo(edge,b);
+    }
+    ctx.stroke();ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(mid,a);ctx.lineTo(mid,b);ctx.stroke();
+    ctx.fillStyle=color;
+    for(const edge of [low,high])ctx.fillRect(edge-3,(a+b)/2-11,6,22);
+    ctx.beginPath();ctx.moveTo(mid-5,a);ctx.lineTo(mid+5,a);ctx.lineTo(mid,a+7);ctx.fill();
+    ctx.restore();
+  }
+  function graphPosition(e){
+    const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+    const hzPerPixel=1000*(viewHigh-viewLow)/(plot.r-plot.l);
+    return {hz:viewLow*1000+(x-plot.l)*hzPerPixel,hzPerPixel,inside:x>=plot.l&&x<=plot.r&&y>=plot.a&&y<=plot.b};
+  }
+  function hit(e){
+    if(!enabled||!plot||e.shiftKey)return '';
+    const {hz,hzPerPixel,inside}=graphPosition(e);
+    if(!inside)return '';
+    const half=settings.widthHz/2,offset=Math.abs(hz-settings.centerHz);
+    const radius=(e.pointerType==='touch'?15:9)*hzPerPixel;
+    if(half>radius*1.4&&Math.abs(offset-half)<=radius)return 'edge';
+    return offset<=Math.max(half,radius)?'center':'';
+  }
+  function consumeEvent(e){e.preventDefault();e.stopImmediatePropagation()}
+  function clearGesture(){
+    const last=dragBand;dragBand=null;
+    if(last&&canvas.hasPointerCapture(last.id))canvas.releasePointerCapture(last.id);
+    canvas.style.cursor='';
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    suppressUntil=0;
+    if(e.button!==0||!e.isPrimary||dragBand)return;
+    const mode=hit(e);
+    if(!mode)return;
+    consumeEvent(e);
+    dragBand={id:e.pointerId,mode,start:graphPosition(e).hz,center:settings.centerHz,width:settings.widthHz};
+    canvas.setPointerCapture(e.pointerId);
+    canvas.style.cursor=mode==='edge'?'ew-resize':'grabbing';
+  },true);
+  canvas.addEventListener('pointermove',e=>{
+    if(!dragBand){
+      const mode=hit(e);
+      canvas.style.cursor=mode==='edge'?'ew-resize':mode?'grab':'';
+      return;
+    }
+    if(e.pointerId!==dragBand.id)return;
+    consumeEvent(e);
+    const hz=graphPosition(e).hz;
+    if(dragBand.mode==='edge')selectBand(dragBand.center,2*Math.abs(hz-dragBand.center));
+    else selectBand(dragBand.center+hz-dragBand.start,dragBand.width);
+  },true);
+  for(const name of ['pointerup','pointercancel','lostpointercapture']){
+    canvas.addEventListener(name,e=>{
+      if(!dragBand||e.pointerId!==dragBand.id)return;
+      consumeEvent(e);suppressUntil=performance.now()+450;clearGesture();
+    },true);
+  }
+  for(const name of ['click','dblclick']){
+    canvas.addEventListener(name,e=>{
+      if(enabled&&performance.now()<suppressUntil)consumeEvent(e);
+    },true);
+  }
+  canvas.addEventListener('wheel',e=>{
+    if(!enabled||!e.altKey||!e.deltaY)return;
+    consumeEvent(e);
+    selectBand(settings.centerHz,settings.widthHz*(e.deltaY<0?.8:1.25));
+  },{capture:true,passive:false});
+  window.addEventListener('blur',clearGesture);
+  document.addEventListener('visibilitychange',refresh);
+  window.addEventListener('pagehide',()=>{closeAudio();refresh()});
+  window.addEventListener('pageshow',refresh);
+
+  ui('radioEnable').onclick=toggle;
+  ui('radioRecenter').onclick=centerInView;
+  ui('radioVolume').oninput=()=>{settings.volume=+ui('radioVolume').value;updateGain()};
+  ui('radioSquelch').oninput=()=>{
+    settings.squelchDb=+ui('radioSquelch').value;
+    write('radioSquelchValue',settings.squelchDb+' dB');
+    invalidate();status('Waiting for a fresh I/Q capture.');
+  };
+  for(const id of ['radioCenter','radioWidth']){
+    const field=ui(id);
+    field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();field.blur()}};
+    field.onchange=()=>{
+      if(!field.validity.valid||!Number.isFinite(field.valueAsNumber)){syncFields();return}
+      selectBand(ui('radioCenter').valueAsNumber*1e6,ui('radioWidth').valueAsNumber*1e6);
+    };
+  }
+  ui('zoomQuality')?.addEventListener('change',e=>{
+    if(enabled&&e.target.value==='compact')e.target.value='full';
+  },true);
+  window.v81Audio=Object.freeze({
+    ingest,draw,refresh,reset,
+    get enabled(){return enabled},
+    get settings(){return {...settings,frequencyMHz:settings.centerHz/1e6,bandwidthHz:settings.widthHz}},
+    get sourceInfo(){return sourceInfo&&{...sourceInfo}},
+    get processed(){return processed},
+    get skipped(){return skipped},
+    get status(){return ui('radioStatus').textContent}
+  });
+  refresh();
+})();
+</script>
+<style>
+#openPresets{font-size:12px;min-height:25px;padding:3px 7px;color:var(--accent)}
+#presetCatalog{width:min(738px,96vw);padding:0;overscroll-behavior:contain}
+#presetCatalog[open]{display:flex;flex-direction:column;max-height:92dvh}
+#presetCatalog .heading{flex:none}
+#presetCatalog .pcTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,auto);gap:10px;padding:12px 15px 8px}
+#presetCatalog .pcTools input{width:100%;font:14px "Segoe UI",system-ui,sans-serif}
+#pcGroups{display:flex;flex-wrap:wrap;gap:5px;padding:2px 15px 10px}
+#pcGroups button{font-size:12px;padding:4px 8px;min-height:29px}
+#pcCount{padding:0 15px 7px;display:flex;align-items:center;gap:8px}
+#pcCount::after{content:"";height:1px;background:var(--border);flex:1}
+#pcList{overflow-y:auto;overscroll-behavior:contain;min-height:92px;height:min(46dvh,395px);padding:2px 14px 10px;scrollbar-color:#415568 var(--panel)}
+#pcList .pcGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px}
+#pcList button{display:grid;grid-template-columns:1fr auto;gap:3px 10px;white-space:normal;text-align:left;min-width:0;padding:9px 11px;scroll-margin:6px}
+#pcList button:hover{border-color:var(--accent)}
+#pcList b{font-size:13px}
+#pcList span{color:var(--accent);font:600 14px var(--mono);white-space:nowrap}
+#pcList small{grid-column:1/-1;line-height:1.3;font-weight:400}
+#pcList .pcEmpty{padding:20px 8px;text-align:center;color:var(--sub)}
+#pcStatus{padding:10px 15px 13px;border-top:1px solid var(--border);flex:none}
+#pcStatus p{font-size:13px;margin-bottom:3px}
+#pcStatus small{display:block}
+@media(max-width:635px){
+  #pcList .pcGrid{grid-template-columns:minmax(0,1fr)}
+  #presetCatalog .pcTools{grid-template-columns:minmax(0,1fr);gap:7px}
+}
+@media(max-height:550px){
+  #presetCatalog[open]{display:block;overflow-y:auto}
+  #pcList{height:44dvh;min-height:130px}
+}
+</style>
+<dialog id="presetCatalog" aria-labelledby="pcTitle">
+  <div class="heading">
+    <h2 id="pcTitle">Frequency presets</h2>
+    <button type="button" id="pcClose" aria-label="Close presets"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="pcTools">
+    <label class="field">Find a frequency
+      <input id="pcQuery" type="search" placeholder="Try BLE 37, Zigbee 15 or 2140" autocomplete="off" spellcheck="false" autofocus>
+    </label>
+    <label class="field">Tune
+      <select id="pcTarget"></select>
+    </label>
+  </div>
+  <div id="pcGroups" role="group" aria-label="Filter by service"></div>
+  <small id="pcCount" role="status"></small>
+  <div id="pcList"><div class="pcGrid"></div></div>
+  <div id="pcStatus">
+    <p id="pcHint" aria-live="polite"></p>
+    <small>Receive-only references. Band centers may fall between carriers. Tuning does not guarantee reception or identify a signal.</small>
+  </div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const el=id=>document.getElementById(id),dialog=el('presetCatalog'),target=el('pcTarget');
+  const query=el('pcQuery'),groups=el('pcGroups'),list=el('pcList'),grid=list.firstElementChild;
+  const open=document.createElement('button');
+  open.type='button';open.id='openPresets';open.textContent='Presets';
+  open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-controls',dialog.id);
+  const actions=document.createElement('div');
+  actions.className='tools';
+  el('preset').before(actions);actions.append(open,el('preset'));
+
+  const rows=[];
+  const normalize=s=>s.toLowerCase().replace(/wi[-‑ ]?fi/g,'wifi').replace(/[,]/g,'.')
+    .replace(/(\d)([kmg]hz)\b/g,'$1 $2').replace(/[^a-z0-9.]+/g,' ').trim();
+  function add(family,title,mhz,detail,tags=''){
+    const khz=Math.round(mhz*1000),freq=(khz/1000).toFixed(3);
+    rows.push({family,title,khz,detail,freq,search:normalize([family,title,detail,tags,freq+' MHz',khz+' kHz',(khz/1e6).toFixed(6)+' GHz'].join(' '))});
+  }
+  // Nominal receive centers only. Channel 14 has a nonuniform step.
+  for(let n=1;n<=14;n++)add('Wi-Fi','Wi-Fi '+n,n===14?2484:2407+5*n,'2.4 GHz · Channel '+n,'wlan 802.11 ch'+n);
+  for(const [n,f] of [[37,2402],[38,2426],[39,2480]])add('BLE','BLE '+n,f,'Primary advertising · Channel '+n,'bluetooth low energy adv ch'+n);
+  for(let n=0;n<37;n++)add('BLE','BLE '+n,2404+2*n+(n>=11?2:0),'Data · Channel '+n,'bluetooth low energy ch'+n);
+  for(let n=11;n<=26;n++)add('Zigbee','Zigbee '+n,2405+5*(n-11),'Thread · IEEE 802.15.4 · Channel '+n,'ch'+n);
+  // Band edges in MHz. Midpoints here are not EARFCN/NR-ARFCN assignments.
+  // Reference plans: 3GPP TS 36.101 and TS 38.101-1.
+  const bands=[
+    [1,2110,2170],[2,1930,1990],[3,1805,1880],[4,2110,2155],[7,2620,2690],
+    [25,1930,1995],[66,2110,2200],[38,2570,2620],[39,1880,1920],[40,2300,2400],[41,2496,2690]
+  ];
+  for(const family of ['LTE','5G NR']){
+    for(const [n,lo,hi] of bands){
+      if(family==='5G NR'&&[4,39].includes(n))continue;
+      const name=family==='LTE'?'LTE B'+n:'5G NR n'+n;
+      const mode=n>=38&&n<=41?'TDD':'Downlink';
+      add(family,name,(lo+hi)/2,mode+' · '+lo+'–'+hi+' MHz','cellular band '+n+(family==='LTE'?' 4G':' FR1'));
+    }
+  }
+  for(let k=0;k<10;k++)add('DECT','DECT '+k,1897.344-1.728*k,'Europe · Carrier '+k,'cordless');
+  add('Other','Bluetooth Classic',2441,'Band center · 2402–2480 MHz','br edr');
+  add('Other','2.4 GHz ISM',2450,'Band center · 2400–2500 MHz','microwave');
+  add('Other','Amateur 13 cm',2305,'Reference · 2300–2310 MHz','ham');
+  add('Other','Globalstar',2491.75,'Downlink · 2483.5–2500 MHz','satellite');
+
+  const isPan=()=>el('mode').value==='pan';
+  const hint=(text,warning=false)=>{
+    el('pcHint').textContent=text;
+    el('pcHint').className=warning?'warn':'';
+  };
+  function targetHint(){
+    if(!isPan())hint('Select a preset to tune the active window. The LO setting is preserved.');
+    else if(target.value==='all')hint('Select a preset to shift all three windows together and keep their spacing.');
+    else hint('Only this window moves. It must stay in order and overlap its neighbors.');
+  }
+  function apply(row){
+    const pan=isPan(),all=pan&&target.value==='all';
+    const index=pan?(all?1:Number(target.value)):Number(el('singleWindow').value);
+    const fields=[0,1,2].map(i=>el('c'+i)),before=fields.map(f=>f.value);
+    const old=fields.map(f=>Math.round(f.valueAsNumber*1000));
+    if(all&&!old.every(Number.isFinite)){
+      hint('Enter all three centers first, or close this panel and choose Default.',true);return;
+    }
+    const requested=all?old.map(f=>f+row.khz-old[1]):old.map((f,i)=>i===index?row.khz:f);
+    if(pan){
+      const width=el('source').value==='B'?40000:1600;
+      if(requested.some((f,i)=>!Number.isFinite(f)||(i>0&&(f<=requested[i-1]||f-requested[i-1]>=width)))){
+        hint(all?'Correct the spacing or choose Default before moving the panorama.':
+          'That window would break the overlap. Choose Panorama center to shift all three together.',true);
+        return;
+      }
+    }
+    for(let i=0;i<3;i++)if(all||i===index)fields[i].value=(requested[i]/1000).toFixed(3);
+    // The ordinary planner owns ratio selection, ppm, LO offset and all
+    // hardware limits. Do not silently relax manual ratios or switch source.
+    applySettings();
+    if(configError){
+      const reason=configError;
+      fields.forEach((f,i)=>{f.value=before[i]});
+      applySettings();
+      hint(reason+' Check the selected ratio and PLL correction.',true);
+      return;
+    }
+    message();dialog.close();
+  }
+  let group='All';
+  function render(){
+    const words=normalize(query.value).split(/\s+/).filter(Boolean);
+    const matches=rows.filter(row=>(group==='All'||row.family===group)&&
+      words.every(word=>/^(?:b|n|ch)?\d{1,2}$/.test(word)?row.search.split(' ').includes(word):row.search.includes(word)));
+    for(const b of groups.children)b.setAttribute('aria-pressed',String(b.textContent===group));
+    el('pcCount').textContent=matches.length+' '+(matches.length===1?'preset':'presets')+' · MHz';
+    grid.replaceChildren();list.scrollTop=0;
+    if(!matches.length){
+      const empty=document.createElement('p');empty.className='pcEmpty';empty.style.gridColumn='1/-1';
+      empty.textContent='No matches. Try another frequency or choose All.';grid.append(empty);
+    }
+    for(const row of matches){
+      const b=document.createElement('button'),name=document.createElement('b');
+      const freq=document.createElement('span'),detail=document.createElement('small');
+      b.type='button';b.dataset.khz=String(row.khz);
+      name.textContent=row.title;freq.textContent=row.freq+' MHz';detail.textContent=row.detail;
+      b.append(name,freq,detail);b.onclick=()=>apply(row);grid.append(b);
+    }
+    targetHint();
+  }
+  for(const family of ['All',...new Set(rows.map(row=>row.family))]){
+    const button=document.createElement('button');button.type='button';button.textContent=family;
+    button.onclick=()=>{group=family;render()};groups.append(button);
+  }
+  open.onclick=()=>{
+    const selected=el('singleWindow').selectedIndex;
+    target.replaceChildren();
+    if(isPan()){
+      target.add(new Option('Panorama center','all'));
+      for(let i=0;i<3;i++)target.add(new Option('Window '+(i+1)+' · '+['Purple','Yellow','Green'][i],String(i)));
+    }else target.add(new Option('Single · Window '+(selected+1),String(selected)));
+    target.disabled=!isPan();query.value='';group='All';
+    render();dialog.showModal();query.focus();
+  };
+  target.onchange=targetHint;
+  query.oninput=render;
+  query.onkeydown=e=>{
+    if(e.key==='ArrowDown'){e.preventDefault();grid.querySelector('button')?.focus()}
+    if(e.key==='Enter'&&!e.isComposing){e.preventDefault();grid.querySelector('button')?.click()}
+  };
+  grid.onkeydown=e=>{
+    if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+    const buttons=[...grid.querySelectorAll('button')];
+    const columns=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+    const next=buttons.indexOf(e.target)+({ArrowUp:-columns,ArrowDown:columns,ArrowLeft:-1,ArrowRight:1})[e.key];
+    e.preventDefault();
+    if(next<0)query.focus();else buttons[next]?.focus();
+  };
+  el('pcClose').onclick=()=>dialog.close();
+  dialog.onclose=()=>open.focus({preventScroll:true});
+})();
+</script>
+<style>
+#firmwareDialog{width:min(570px,96vw)}
+#firmwareDialog .stack{padding:16px;gap:14px}
+#firmwareDialog strong{color:var(--accent)}
+#firmwareDialog p{overflow-wrap:anywhere}
+#fwFile{padding:9px;width:100%;color:var(--sub)}
+#fwFile::file-selector-button{font:inherit;font-weight:600;color:var(--text);background:var(--panel);border:1px solid #43576b;padding:6px 9px;border-radius:5px;cursor:pointer;margin-right:10px}
+#fwSummary{line-height:1.6;color:var(--sub);font-size:13px}
+#fwStage{font-size:14px;line-height:1.5}
+#fwProgress{width:100%;height:10px;accent-color:var(--accent)}
+#firmwareDialog .actions{justify-content:flex-end}
+</style>
+<dialog id="firmwareDialog" aria-labelledby="fwTitle">
+  <div class="heading">
+    <h2 id="fwTitle">Install ESP8266 firmware</h2>
+    <button id="fwClose" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="stack">
+    <div>
+      <h3>Local Arduino image</h3>
+      <p class="hint">Choose a complete ESP8266 Arduino .bin for this board, including its bootloader. The image stays on this computer.</p>
+    </div>
+    <input type="file" id="fwFile" accept=".bin" aria-label="Local ESP8266 firmware binary">
+    <p class="mono" id="fwSummary" hidden></p>
+    <div>
+      <h3>USB installation</h3>
+      <p class="hint">Checking the board resets it into the ROM bootloader at 115,200 baud and switches to 1,500,000 baud. You will confirm the detected target before writing.</p>
+    </div>
+    <p class="hint">Use a trusted build. Installation replaces the firmware at address 0x000000 without a backup or a full-chip erase. Settings can change. Keep the USB cable connected until verification finishes.</p>
+    <div>
+      <div class="line"><h3 id="fwStep">Ready</h3><output id="fwPercent"></output></div>
+      <progress id="fwProgress" value="0" max="100" aria-labelledby="fwStep"></progress>
+      <p id="fwStage" role="status" aria-live="polite"></p>
+    </div>
+    <p class="hint">Requires Chrome with Web Serial. The first board check loads Espressif esptool-js 0.8.3 from esm.sh and checks its integrity. A blocked download leaves the board untouched.</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="fwCancel">Close</button>
+    <button type="button" id="fwConnect" class="primary" disabled><svg><use href="#i-usb"/></svg>Check board over USB</button>
+  </div>
+</dialog>
+<script>
+// Import only the pinned, self-contained ESM build, after a user chooses a port.
+// No firmware image, credentials or device information are sent to the CDN.
+(()=>{
+  'use strict';
+  const by=id=>document.getElementById(id);
+  const dialog=by('firmwareDialog'),file=by('fwFile'),check=by('fwConnect');
+  const opener=document.createElement('button');
+  opener.id='firmware';opener.type='button';opener.textContent='Firmware';
+  opener.setAttribute('aria-haspopup','dialog');opener.setAttribute('aria-controls',dialog.id);
+  by('wifi').after(opener);
+  const moduleURL='https://esm.sh/@espressif/esptool-js@0.8.3/es2022/esptool-js.bundle.mjs';
+  const integrity='sha384-ol1dCHN8TkfoqMgr7no8+DGJCIBSIRmlyKgx56Q44Gd2SQUgFhcZxlZ1vlX0zaUp';
+  const rate=1500000,limit=1024*1024;
+  let loaderModule=null,image=null,busy=false,revision=0;
+  class FlashError extends Error{}
+  function requireOK(ok,reason){if(!ok)throw new FlashError(reason)}
+  function unavailable(){
+    if(!navigator.serial||!window.isSecureContext)return 'Open the local file in desktop Chrome with Web Serial enabled.';
+    if(usb||wifi||running||demo||active||connecting||managing||recovery||by('network').open)
+      return 'Close the USB port and Wi-Fi stream, stop any reconnect attempt and exit the demo. Then reopen Firmware.';
+    return '';
+  }
+  function update(step,text,percent=0,tone=''){
+    by('fwStep').textContent=step;by('fwStage').textContent=text;
+    by('fwStage').className=tone;by('fwProgress').value=percent;
+    by('fwPercent').textContent=percent?percent+'%':'';
+  }
+  function lock(value){
+    busy=value;file.disabled=value;check.disabled=value||!image;
+    by('fwClose').disabled=by('fwCancel').disabled=value;
+  }
+  function close(){if(!busy)dialog.close()}
+  by('fwClose').onclick=by('fwCancel').onclick=close;
+  dialog.oncancel=e=>{if(busy)e.preventDefault()};
+  dialog.onclose=()=>{revision++;image=null;file.value='';by('fwSummary').textContent=''};
+  opener.onclick=()=>{
+    const blocked=unavailable();image=null;file.value='';
+    by('fwSummary').hidden=true;lock(false);file.disabled=!!blocked;
+    update(blocked?'Unavailable':'Choose a file',blocked||'Select the .bin to inspect it locally.',0,blocked?'warn':'');
+    dialog.showModal();
+  };
+
+  // Arduino ESP8266 core tools/elf2bin.py writes eboot at 0 and the app at
+  // 0x1000. For its CRC, the eight bytes holding length and CRC are zeroed.
+  function inspect(bytes){
+    const len=bytes.length;
+    requireOK(len>=0x1020&&len<=limit&&!(len%16),'Expected a complete, aligned ESP8266 Arduino image up to 1 MiB.');
+    const view=new DataView(bytes.buffer,bytes.byteOffset,len),word=p=>view.getUint32(p,true);
+    const sizes=[512,256,1024,2048,4096,2048,4096,0,8192,16384];
+    const size=sizes[bytes[3]>>4]*1024;
+    requireOK(size&&len<=size&&bytes[2]<=3&&[0,1,2,15].includes(bytes[3]&15),'Invalid SPI flash size, mode or speed in the image header.');
+    for(const base of [0,0x1000]){
+      const end=base?len:0x1000,count=bytes[base+1],entry=word(base+4);
+      requireOK(bytes[base]===0xe9&&count>=1&&count<=16&&entry>=0x40100000&&entry<0x40110000&&
+        bytes[base+2]===bytes[2]&&bytes[base+3]===bytes[3],'Expected ESP8266 Arduino bootloader and application headers at 0x0 and 0x1000.');
+      let off=base+8,checksum=0xef;
+      for(let i=0;i<count;i++){
+        requireOK(off+8<=end,'Incomplete segment header.');
+        const addr=word(off),n=word(off+4);off+=8;
+        requireOK(off+n<end&&((addr>=0x3ffe8000&&addr+n<=0x40000000)||
+          (addr>=0x40100000&&addr+n<=0x40110000)||(base&&addr>=0x40200000&&addr+n<=0x40300000)),
+          'Invalid ESP8266 segment address or length.');
+        if(!base)for(let j=off;j<off+n;j++)checksum^=bytes[j];
+        off+=n;
+      }
+      if(!base)requireOK(bytes[off|15]===checksum,'Bootloader checksum mismatch.');
+      else requireOK((off|15)===len-1,'Unexpected data after the application.');
+    }
+    requireOK(word(0x1010)===len,'Embedded image length does not match the file.');
+    let crc=0xffffffff;
+    for(let j=0;j<len;j++){
+      if(j<0x1010||j>=0x1018)crc^=bytes[j]<<24;
+      for(let bit=0;bit<8;bit++)crc=(crc<<1)^((crc>>>31)?0x04c11db7:0);
+    }
+    requireOK((crc>>>0)===word(0x1014),'Image CRC mismatch. Select an intact Arduino build.');
+    return {bytes,size,mode:['QIO','QOUT','DIO','DOUT'][bytes[2]]};
+  }
+  file.onchange=async()=>{
+    const id=++revision,f=file.files[0];
+    image=null;check.disabled=true;by('fwSummary').hidden=true;
+    if(!f){update('Choose a file','Select the .bin to inspect it locally.');return}
+    try{
+      requireOK(/\.bin$/i.test(f.name)&&f.size>=0x1020&&f.size<=limit,'Choose a complete ESP8266 Arduino .bin up to 1 MiB.');
+      const bytes=new Uint8Array(await f.arrayBuffer());
+      if(id!==revision)return;
+      image={...inspect(bytes),name:f.name};
+      const label=image.size>=limit?image.size/limit+' MiB':image.size/1024+' KiB';
+      by('fwSummary').textContent=bytes.length.toLocaleString('en-US')+' bytes · '+image.mode+' · '+label+' flash · 0x000000';
+      by('fwSummary').hidden=false;
+      update('File checked','Image structure and CRC passed. Choose the USB port for your ESP8266.',0,'accent');
+      check.disabled=false;
+    }catch(error){
+      if(id===revision)update('File rejected',error instanceof FlashError?error.message:'The file could not be read.',0,'bad');
+    }
+  };
+  async function loadTools(){
+    if(loaderModule)return loaderModule;
+    let blob;
+    try{
+      const response=await fetch(moduleURL,{integrity,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(30000)});
+      if(!response.ok)throw Error();
+      blob=URL.createObjectURL(new Blob([await response.arrayBuffer()],{type:'text/javascript'}));
+      const lib=await import(blob);
+      if(!lib.Transport||!lib.ESPLoader||!(await lib.getStubJsonByChipName('ESP8266'))?.text)throw Error();
+      loaderModule=lib;return lib;
+    }catch{
+      throw new FlashError('The verified esptool-js module could not load. Check network access to esm.sh and browser restrictions. No board was opened.');
+    }finally{if(blob)URL.revokeObjectURL(blob)}
+  }
+  function guard(e){e.preventDefault();e.returnValue=''}
+  check.onclick=async()=>{
+    if(!image||busy)return;
+    const blocked=unavailable();
+    if(blocked){update('Unavailable',blocked,0,'warn');return}
+    const data=image;
+    let transport,loader,identified=false,writing=false,verified=false,reset=false;
+    let stage='port',hashOK=false;
+    lock(true);window.addEventListener('beforeunload',guard);
+    try{
+      update('Select a port','Select the USB serial port attached to your ESP8266.');
+      const port=await navigator.serial.requestPort();
+      requireOK(!port.readable&&!port.writable,'That port is already open. Close the serial monitor and try again.');
+      update('Loading flasher','Checking esptool-js and the ESP8266 RAM stub…',4);
+      const {Transport,ESPLoader}=await loadTools();
+      requireOK(!unavailable(),'Receiver activity resumed. Close all receiver connections and try again.');
+      const log=s=>{if(writing&&String(s).includes('Hash of data verified.'))hashOK=true};
+      const terminal={write:log,writeLine:log,clean(){}};
+      stage='sync';
+      update('Checking target','Synchronizing with the ROM at 115,200 baud…',9);
+      transport=new Transport(port,false);
+      loader=new ESPLoader({transport,baudrate:rate,romBaudrate:115200,terminal,debugLogging:false});
+      // Detect first, before loading any RAM stub or writing flash.
+      await loader.detectChip('default_reset',4);
+      requireOK(loader.chip?.CHIP_NAME==='ESP8266'&&!loader.secureDownloadMode,'Unsupported target. Only ESP8266 boards are accepted.');
+      const model=await loader.chip.getChipDescription(loader);
+      requireOK(model==='ESP8266EX','Expected ESP8266EX. This target is not supported.');
+      identified=true;stage='speed';
+      update('Checking target','ESP8266EX detected. Checking the link at 1,500,000 baud…',13);
+      await loader.runStub();
+      requireOK(loader.IS_STUB,'The ESP8266 verification stub did not start.');
+      await loader.changeBaud();
+      requireOK(transport.baudrate===rate&&loader.IS_STUB&&!loader.secureDownloadMode,'The board did not confirm 1,500,000 baud with verification enabled.');
+      const size=await loader.detectFlashSize();
+      requireOK(size&&loader.flashSizeBytes(size)===data.size,'The detected flash size does not match the image. Choose a build for this board.');
+      const target=model+' · '+size+' · '+data.mode;
+      update('Ready to install',target+' · The next step replaces the current firmware.',17);
+      const prompt='Install '+data.name+' on '+target+'?\n\nWrite '+data.bytes.length.toLocaleString('en-US')+
+        ' bytes at 0x000000. This replaces existing firmware without a backup. Keep USB connected until verified.';
+      if(!window.confirm(prompt)){update('Canceled','The board was checked. No firmware was written.');return}
+      requireOK(!unavailable()&&port.readable&&port.writable&&transport.baudrate===rate,'The link changed. Check the target again.');
+      writing=true;stage='write';
+      update('Writing firmware',target+' · Keep USB connected.',18);
+      await loader.writeFlash({
+        fileArray:[{data:data.bytes,address:0}],compress:true,eraseAll:false,
+        flashMode:'keep',flashFreq:'keep',flashSize:'keep',
+        reportProgress:(_,done,total)=>{
+          if(!total)return;
+          const progress=Math.min(1,done/total);
+          if(progress>=1)update('Verifying','Comparing the flash digest with the local image…',95);
+          else update('Writing firmware',target+' · Keep USB connected.',18+Math.floor(76*progress));
+        }
+      });
+      // 0.8.3 verifies the padded image against the ESP8266 stub's flash MD5.
+      // A write alone, or a skipped verification, must never show success.
+      requireOK(hashOK,'The write finished without a confirmed digest comparison. Recheck the image and retry.');
+      verified=true;
+      update('Verified','Firmware verified. Restarting the board…',99);
+      await loader.after('hard_reset');reset=true;
+      update('Installed',target+' · Flash verified. Close this panel and reopen USB after the board restarts.',100,'accent');
+    }catch(e){
+      if(verified)update('Verified','Flash verified. Automatic restart failed. Reset the ESP8266 manually.',100,'warn');
+      else if(stage==='port'&&e.name==='NotFoundError')update('Canceled','No USB port selected.');
+      else{
+        const reasons={
+          port:'Chrome could not open the port chooser. Check Web Serial permissions.',
+          sync:'The ROM did not respond. Check the cable, close other serial apps and retry in bootloader mode.',
+          speed:'Could not verify the board at 1,500,000 baud. Check the USB adapter and flash chip.',
+          write:'The flash write or digest verification failed. The firmware may be incomplete. Re-enter bootloader mode and retry.'
+        };
+        update(writing?'Installation not verified':'No firmware written',e instanceof FlashError?e.message:reasons[stage],0,'bad');
+      }
+    }finally{
+      if(identified&&!writing&&!reset)try{await loader.after('hard_reset')}catch{}
+      if(transport)try{await transport.disconnect()}catch{
+        update(verified?'Verified':'Port error',(verified?'Flash verified. ':'')+'Unplug and reconnect the USB cable before using the port again.',verified?100:0,'warn');
+      }
+      window.removeEventListener('beforeunload',guard);
+      lock(false);if(verified)check.disabled=true;
+    }
+  };
+})();
+</script>
+</body>
+</html>
