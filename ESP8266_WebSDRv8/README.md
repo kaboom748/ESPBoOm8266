@@ -1,18 +1,61 @@
 # ESPBoOm8266 · WebSDR V8.5
 
-Open [WebSDR-V8.html](WebSDR-V8.html) in desktop Chrome. The [V8.5 firmware](ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino) adds optional per-board PLL calibration, active and saved network reporting and capture ownership checks. USB runs at 1,500,000 baud. The viewer works offline. The optional firmware installer loads a verified module on demand. Earlier V8.3 boards can stream with this viewer using manual PLL correction.
+Use an **ESP8266EX as a receive-only spectrum viewer**. The board captures short bursts of complex I/Q samples. A standalone HTML file in desktop Chrome draws the spectrum and waterfall, combines three overlapping windows and exports the data.
 
-By default, the receiver tunes the radio, captures I/Q and sends the samples with CRC32 checksums. Chrome computes the FFTs, combines overlapping spectra and draws the waterfall. **Compact** zoom and **ESP · SPEC** optionally compute a spectrum on the board.
+**[Viewer](WebSDR-V8.5.html) · [D1 mini firmware](ESP8266_WebSDRv8/build/esp8266.esp8266.d1_mini/ESP8266_WebSDRv8.ino.bin) · [Arduino sketch](ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino) · [Bench results](#bench-results) · [Build from source](#build-from-source)**
+
+| Connection | Best for | How it works |
+|---|---|---|
+| USB | First setup, offline use and maintenance | Web Serial at **1,500,000 baud, 8N1** |
+| Wi-Fi | Faster LIVE acquisition | One direct TCP WebSocket on port 81 |
+| Local demo | Trying the interface without a board | Simulated I/Q generated in Chrome |
+
+The ESP does not host the viewer. Open the downloaded HTML file on your computer. Normal operation needs no server, browser extension, relay or Internet connection. The optional browser installer downloads a flashing module on first use.
+
+> [!IMPORTANT]
+> The receiver takes snapshots. At 40 MS/s a 2,048-pair BANK0 capture lasts **51.2 µs**. There are gaps between captures, including in LIVE mode. The three panorama windows are acquired in sequence. Brief transmissions can be missed, and displayed power is relative **dBFS**.
 
 ## Quick start
 
-1. Open the HTML file directly in Chrome. Choose **Local demo** to explore simulated signals without a board, or close the serial monitor, click **Open USB** and select your board. USB acquisition works without a router.
-2. For Wi-Fi, open **Network** with USB connected. Use **Scan for networks** or enter the SSID manually. Supply the password or select **Open network without a password**. Leaving the password blank keeps the saved password for the same SSID.
-3. Use a 2.4 GHz access point on channels 1–11. Leave **Automatic IP address (DHCP)** checked or enter an IPv4 address, gateway, subnet mask and DNS server. Choose whether to **Connect automatically at startup**. Click **Save and connect**. To store changes for later, use **Save to board**. The viewer checks the saved settings. A successful association tests the password.
-4. Once the receiver has an IP address, click **Open stream**, then close the panel to resume acquisition. Grant local network access in Chrome if prompted. Use the **USB / Wi-Fi** selector to choose the sample transport. USB can remain open for administration.
-5. Use **Pause** to inspect a capture and **Resume** to continue. The network panel pauses acquisition while it is open.
+1. Download [WebSDR-V8.5.html](WebSDR-V8.5.html) with GitHub’s **Download raw file** button. Open the saved file in desktop Chrome. Select **Local demo** to explore the viewer, then **Exit demo** before connecting hardware.
+2. If the board is already running WebSDR V8.5, skip installation. Otherwise [install the firmware](#install-the-firmware) or [build it from source](#build-from-source).
+3. Connect the board with a USB data cable. Close any serial monitor using that port. Click **Open USB** and select your ESP8266. The spectrum should start updating without a router.
+4. Choose **Single** to examine one window or **Panorama** to combine three. Use **Pause** to inspect a capture and **Resume** to continue.
+5. For Wi-Fi streaming, follow the [network setup](#set-up-wi-fi) below. USB can stay connected for administration.
 
-The application and browser use **1,500,000 baud, 8N1**. This is fixed. The USB delay controls the pause between blocks, independently of the baud rate.
+## Install the firmware
+
+The prebuilt image targets a **D1 mini with an ESP8266EX, a 26 MHz crystal and 4 MB flash**. Check your board before writing. See [build profiles](#build-profiles) if you use another module or want to reproduce the bench configuration.
+
+1. Download [ESP8266_WebSDRv8.ino.bin](ESP8266_WebSDRv8/build/esp8266.esp8266.d1_mini/ESP8266_WebSDRv8.ino.bin). Only the `.bin` goes on the board. The `.elf` and `.map` files are build artifacts.
+2. In the viewer, close USB and Wi-Fi streaming, exit the demo, then click **Firmware**. Select the downloaded `.bin`.
+3. Click **Check board over USB**. Chrome loads Espressif esptool-js 0.8.3 from esm.sh and checks the module’s integrity. The firmware file stays on your computer.
+4. Check the detected chip and flash size. Confirm installation only if they match. The installer writes at address `0x000000` without a backup or a full-chip erase. Settings can change.
+5. Keep USB connected through verification. After the board restarts, close the installer and click **Open USB**.
+
+The ESP8266 ROM loader synchronizes at 115,200 baud, then the installer switches to 1,500,000 baud. The running WebSDR application always uses **1,500,000 baud**. USB delay changes the time between blocks while the serial speed stays fixed.
+
+## Set up Wi-Fi
+
+1. With USB open, click **Network**. Opening this panel pauses capture.
+2. Use **Scan for networks** or enter the SSID manually. Choose a 2.4 GHz access point on channel **1–11**. A saved or connected network can be absent from a scan. The viewer labels those entries separately.
+3. Enter the password, or explicitly select **Open network without a password**. Leaving the password blank keeps an existing password only for the same saved SSID.
+4. Choose **Automatic IP address (DHCP)** or enter a static IP, gateway, mask and DNS server. Enable **Connect automatically at startup** if desired.
+5. Click **Save and connect**. **Save to board** alone stores settings for later. The viewer reads back the saved fields. Association with the access point checks the password.
+6. After an IP address appears, click **Open stream** and close the panel. Use the **USB / Wi-Fi** selector to switch the acquisition link.
+
+To reconnect without USB, first use **Show** or **Copy key** while connected by USB and record the receiver address. Enter both in **Network** on the same local network. The page keeps the pairing key in memory. A DHCP address may change.
+
+| Action | Effect |
+|---|---|
+| **Close stream** | Closes the browser’s Wi-Fi stream. USB takes over if available. The board stays associated. |
+| **Disconnect** | Disconnects the radio from the access point and keeps the saved profile. |
+| **Connect** / **Reconnect** | Uses the saved profile. Save any edits first. |
+| **Forget network** | Removes the network settings and password. Preserves the pairing key and PLL trim. |
+| **Restart ESP** | Reboots the board. Reopen USB after startup. |
+| **Factory reset** | Clears network settings and PLL trim, replaces the pairing key and restarts the board. |
+
+Use a trusted local network. A bare address opens `ws://host:81/ws`. The board accepts one WebSocket client and transmits unencrypted data. Keep the pairing key private and avoid port forwarding. Configuration and key retrieval require USB.
 
 ## Acquisition and tuning
 
@@ -22,7 +65,7 @@ The application and browser use **1,500,000 baud, 8N1**. This is fixed. The USB 
 | BANK0 · 8-bit | 40 MS/s | Upper eight bits of each signed 10-bit component, A − jB | 4,096 |
 | Estimator | 1.6 MS/s | Sums reduced to signed 8-bit values, I + jQ | 4,096 |
 
-These rates describe sampling inside a burst. The USB or Wi-Fi link carries separate blocks with gaps between them. This release runs the CPU at 160 MHz and does not enable experimental 80 MS/s capture.
+Chrome normally computes the FFT from full I/Q. **Compact** and **ESP · SPEC** can reduce transfer volume by computing a spectrum on the ESP. The CPU runs at 160 MHz. This version supports 40 MS/s BANK0 and 1.6 MS/s Estimator bursts.
 
 - **Panorama** combines three successive captures. The default BANK0 centers are 2,412, 2,437 and 2,462 MHz. Each nominal 40 MHz window overlaps its neighbor by 15 MHz, giving a 2,392–2,482 MHz display. Estimator defaults to 2,436, 2,437 and 2,438 MHz. These snapshots have gaps and do not form one phase-coherent recording.
 - **Center** shifts the group together. For example, enter **2010** and press Enter with the default BANK0 spacing. The three centers become 1,985, 2,010 and 2,035 MHz. At zero ppm, Auto requests 2,382, 2,412 and 2,442 MHz from the PLL at 5/6. Use − and + to step the group, or edit each center independently. Keep centers in ascending order with adjacent windows overlapping. **Default** restores the source’s centers and ratios.
@@ -30,11 +73,17 @@ These rates describe sampling inside a burst. The USB or Wi-Fi link carries sepa
 - **Auto** selects 5/6 below 2,300 MHz and 1/1 at or above it. You can override each window’s ratio. The tuning step is 1 kHz. The firmware accepts PLL requests from 2,050 to 3,200 MHz. Individual boards can reject settings within that interval. A failed window cancels the panorama. Adjust the setting and resume if paused. Verify reception against a known signal.
 - **Presets** provides 104 searchable references. Choose the panorama center to move all three windows together, an individual window, or the active Single window. Band midpoints are tuning aids. Identifying a network or decoding its traffic is outside the scope of the viewer.
 - **FFT size** and **Samples** support 256, 512, 1,024 and 2,048. **Match FFT** uses one block per window. The FFT length determines bin spacing. A 2,048-pair BANK0 burst spans 51.2 µs at 40 MS/s. The same sample count spans 1.28 ms with the Estimator.
+
+<details>
+<summary>Detector, gain, precision, phase and capture rate</summary>
+
 - **Detector** combines FFT blocks within each capture. **Mean** averages linear power and tapers overlapping windows. **Maximum** keeps the strongest result at each frequency, including overlaps. **Max + 50%** adds half-block steps inside the capture in Chrome. Try 2,048 samples with FFT 256 for short bursts. The maximum generally raises the displayed noise floor. All three settings use just one FFT per window when samples equal FFT size.
 - **Format and capture timing** selects 10-bit or 8-bit BANK0 I/Q. The smaller format trades two low bits for 20% less data. Estimator always uses its own 8-bit format. **Fixed** requests an offset of 0–999 µs within each millisecond of the board clock. **Random** varies it across windows to reduce repeated alignment with periodic signals. **Off** adds no phase wait. Each board has an independent clock. This is a software trigger target without a measured ADC timestamp.
 - **Auto** next to RF gain uses full I/Q in Chrome. It checks the largest component across all windows, drops gain promptly near clipping and raises gain only after several quiet captures. The averaged trace and peak hold restart after a gain change. Historical waterfall rows keep their captured gain. Use manual gain for comparative measurements.
 - **ESP · SPEC** requests a full spectrum from a single BANK0 snapshot with DC removal and the Mean or Maximum detector. Turn off Fill DC bins, WFM audio and automatic gain. The transmitted spectrum has 0.625 dB steps. The 8-bit I/Q selector affects raw transfers only. Unsupported combinations use Chrome with a message. Select Chrome for I/Q exports. All modes use snapshots separated by gaps.
 - **RF gain** ranges from 0 to 29. **Capture limit** sets a ceiling of 1–60 captures per second. **MAX** lets the receiver start again as soon as the radio and output link are ready. The default LIVE mode needs one start command for the entire run. The ESP sends successive snapshots. Chrome processes the newest complete one if it falls behind.
+
+</details>
 
 ## Spectrum and waterfall
 
@@ -45,19 +94,37 @@ These rates describe sampling inside a burst. The USB or Wi-Fi link carries sepa
 - **Zoom data** defaults to **Full I/Q**. For **Compact**, select Chrome, Single, BANK0, 10-bit, Mean, FFT ≥ 512, manual gain, phase off and DC removal on. Disable DC fill and audio, then zoom in. The ESP sends the visible bins with a small margin at 0.625 dB per step. The page falls back to full I/Q when the board lacks this feature or declines the preview. Zoom does not increase spectral resolution.
 - **PNG** saves the visible plots. **Spectrum CSV** exports available spectrum bins. **I/Q CSV** exports decoded pairs with tuning metadata. **Raw I/Q** saves the packed payload in window order. The two I/Q exports require a full I/Q capture.
 
+**Latest peak** is the strongest bin in the current capture. Under **Diagnostics and measurement limits**, check how often the strongest bin fell within one bin of that peak over the last 12 captures. A persistent spur can also repeat. Retune slightly and compare the same absolute frequency before identifying a signal.
+
+### WFM audio
+
+Start a live capture and choose **Enable audio** under **WFM audio**. Chrome plays slowed mono fragments from individual I/Q bursts with gaps between them. Audio requires full I/Q and is unavailable in the demo.
+
+Set the center and width in MHz, click **Center in view**, or drag the blue band or its edges. Alt + wheel changes width. Hold Shift to pan through the band. Keep the listening band inside one capture window and at least two FFT bins wide. Adjust **Volume** and **Squelch** to control playback and the estimated signal-to-noise threshold. Keep the tab visible for playback.
+
 ## Frequency calibration
 
-Open **Diagnostics and measurement limits**. With a calibrated board, **Use board calibration** applies the stored trim by default. The displayed **Applied** value is the one used. A previously saved manual correction takes precedence when it is nonzero. To compare with no correction, uncheck the box and enter zero under **Manual PLL correction**. The two corrections are alternatives. The browser remembers the choice by receiver. Frequency correction is independent of BANK0 amplitude compensation.
+There are two independent corrections. **Use board calibration** changes PLL tuning in ppm. **ESP8266 compensation** changes displayed BANK0 levels in dB.
 
-Chrome requests the target center multiplied by 1 for direct conversion or 6/5 for divided operation, multiplied by (1 + ppm / 1,000,000), rounded to integer kHz. Direct protocol users must apply the same calculation once. DATA2 reports the PLL divider readback. Its agreement with the request checks programming. The actual oscillator error requires a reference. Compact and SPEC packets have no divider readback field.
+In **Diagnostics and measurement limits**, check **Applied** to see the active trim. A board with a valid stored trim uses it by default. A remembered manual override can take precedence. To run uncorrected, uncheck **Use board calibration** and set **Manual PLL correction** to zero. The viewer remembers the selection per board.
 
-For a new board, measure a stable known tone on both sides of center with manual correction set to zero. Reject clipped, ambiguous or weak observations. Estimate ppm as 1,000,000 times the difference between the indicated and reference frequencies divided by the nominal center, all in the same units. Use several independent tones, then recheck with different offsets. The common amplitude switch cannot correct frequency errors. Individual trim values from other units should not be reused.
+1. Start at zero correction and measure a stable reference on both sides of the center. Reject weak, ambiguous or clipped captures.
+2. Estimate `ppm = 1,000,000 × (indicated frequency − reference frequency) / nominal center` using the same units throughout. A positive value raises the requested PLL frequency.
+3. Enter the result under **Manual PLL correction**. Verify it with different tone offsets. Each board needs its own measurement.
+4. Optionally store the verified value on the receiver over USB. Stop acquisition and close the viewer’s USB connection before opening a separate serial terminal at 1,500,000 baud. Send one command per line.
 
-To store a verified trim on the board, stop acquisition and use the USB protocol at 1,500,000 baud. Send `TRIM 15` for +1.5 ppm, `TRIM -15` for −1.5 ppm, or `TRIM CLEAR` to remove it. Accepted range is ±150.0 ppm in tenths. Read back `calPpm10` in `NET?` and reopen the viewer connection. A null or missing value means no valid board trim. Every unit starts with its own data. No calibration or network credentials are embedded in the distributed binary.
+| USB command | Effect |
+|---|---|
+| `TRIM 15` | Store +1.5 ppm |
+| `TRIM -15` | Store −1.5 ppm |
+| `TRIM CLEAR` | Remove the stored trim |
+| `NET?` | Inspect `calPpm10`. A null or missing value means no valid board trim is available. |
 
-**Interpretation.** Check individual test points and failures in [VALIDATION.md](VALIDATION.md). Unsupported PLL settings can vary by board. If the PLL rejects a setting, change the center or ratio and resume. A validated transfer alone says nothing about reception at the chosen frequency. Check a moving reference, the source-off floor and a second tuning before assigning a signal. The viewer reports relative dBFS. For time-critical events, monitor the sampled time indicator and the longest frame interval.
+The permitted range is ±150.0 ppm in 0.1 ppm steps. Close the terminal, reconnect the viewer and check **Applied**. The calibration is stored separately from the Wi-Fi profile.
 
-## ESP8266 compensation
+For custom clients, compute `PLL_kHz = round(target_kHz × multiplier × (1 + ppm / 1,000,000))` once. Use a multiplier of 1 for direct tuning or 6/5 for the 5/6 mixer setting. DATA2 reports the PLL divider readback. This checks the programmed divider. It cannot measure oscillator drift or confirm that an RF signal was received.
+
+### BANK0 amplitude compensation
 
 Select **Display → ESP8266 compensation** to adjust the relative levels in BANK0. The option starts off. While paused, switch it on and off to compare the exact same samples, spectrum, peak hold and waterfall. The cursor reports the change at a bin. Auto contrast uses the original measurements so switching views keeps the color scale stable. With local storage, Chrome remembers the switch for each receiver. All receivers use the same curve.
 
@@ -71,25 +138,50 @@ Between these points the gain changes linearly in dB. The outer taper avoids app
 
 On-screen levels and spectrum exports follow the switch. Corrected PNG and CSV filenames include `ESP8266-compensated`. The extended spectrum CSV also includes the uncorrected trace and the effective change in dB. Frequency coordinates, receiver gain, raw I/Q, I/Q CSV, audio and sampling rate are unchanged.
 
-The curve is an estimate based on two ESP8266EX boards near 2.412 GHz at gain 9 and a 1/1 ratio. Use at other gains, frequencies or ratios is experimental. See [the measured response and limitations](VALIDATION.md).
+The shared curve was estimated on two ESP8266EX boards near 2.412 GHz at gain 9 and a 1/1 ratio. Use at other gains, frequencies or ratios is experimental.
 
-## WFM audio
+## Bench results
 
-Start a live capture and choose **Enable audio** under **WFM audio**. Chrome plays slowed mono fragments from individual I/Q bursts with gaps between them. Audio requires full I/Q and is unavailable in the demo.
+The following observations come from **two ESP8266EX boards** running the source-built DOUT configuration described below. A HackRF Pro in a closed RF enclosure provided a relative frequency reference. Its clock was not independently calibrated. These figures describe the tested units and conditions.
 
-Set the center and width in MHz, click **Center in view**, or drag the blue band or its edges. Alt + wheel changes width. Hold Shift to pan through the band. Keep the listening band inside one capture window and at least two FFT bins wide. Adjust **Volume** and **Squelch** to control playback and the estimated signal-to-noise threshold. Keep the tab visible for playback.
+| Center | Observation |
+|---|---|
+| 1,800 MHz | Both boards rejected the requested PLL setting at 5/6. |
+| 1,955 MHz | The Estimator passed all eight tone checks. BANK0 passed the four checks at the higher reference level. The other four were inconclusive. |
+| 2,010 MHz | Both boards received the reference at 5/6. |
+| 2,400 MHz | All eight verification measurements passed. The largest interpolated error was 103 Hz relative to the HackRF. |
+| 2,900 MHz | No tone measurement passed the screening criteria. |
 
-## Networking and recovery
+Across **21 center frequencies**, 137 of 182 tone observations passed and 45 were inconclusive. Eight PLL refusals and one failed control CRC prevented additional comparisons. Extra checks concentrated on difficult settings. These counts do not establish continuous coverage between test points.
 
-- Before removing USB, use **Show** or **Copy key** and note the board’s address. From another PC on the same network, enter both under **Network** and select **Open stream**. Each board has its own pairing key. The page keeps it in memory only. DHCP addresses can change.
-- A bare IP address or hostname uses `ws://host:81/ws`. You can also enter a trusted `ws://` or `wss://` URL without embedded credentials, a query or a fragment. The ESP accepts one WebSocket client and uses unencrypted WebSocket. Secure WebSocket requires a separate TLS endpoint. Enter only trusted destinations, protect the key and avoid Internet port forwarding.
-- While capture is active, Chrome retries interrupted Wi-Fi streams with increasing delays and checks the receiver ID before continuing. If the board’s address or key changes, reopen **Network** and pair again. **Close stream** closes the browser connection. **Disconnect** takes the board offline while keeping its saved network. It stays offline until a connection request or the next automatic startup.
-- **Refresh** reads device status. **Health** and **Last reset**, when available, open read-only HTTP diagnostics on port 80. The latter reports the previous reset reason. To restart, use **Restart ESP** over USB.
-- **Forget network** erases the Wi-Fi settings and keeps the pairing key and PLL trim. **Factory reset** also clears PLL calibration, replaces the pairing key and restarts the board. These commands, setup and key retrieval require USB. The board stores settings and the key in unencrypted flash. It never returns the router password.
-- If USB drops packets, increase **USB delay (µs)** from 1,500 to 3,000 and click **Apply**. This temporary setting accepts 0–5,000 µs between transmission blocks and resets on reboot. The default uses 64-byte blocks. Check that the USB bridge supports the fixed serial speed.
-- During Wi-Fi capture, the receiver returns to the access point’s channel and checks the radio state before transferring data. Joining a network can briefly interrupt USB acquisition. If the router is unavailable, use **Disconnect** over USB to work offline.
+At 2,048 points, bin spacing is **19,531.25 Hz for BANK0** and **781.25 Hz for the Estimator**. Interpolation can locate an isolated tone more precisely than one bin. It does not improve separation of adjacent signals. In the final live Estimator check at 2,010 and 2,400 MHz, the strongest bin fell within one bin of the reference in 77 of 80 observations.
 
-## Diagnostics and compatibility
+### Wi-Fi LIVE
+
+Both receivers streamed 10-bit, three-window panoramas concurrently for 120 seconds.
+
+| Receiver | Panoramas | Panoramas/s | Intervals over 250 ms | Longest interval |
+|---|---:|---:|---:|---:|
+| A | 2,729 | 22.74 | 14 | 356 ms |
+| B | 2,719 | 22.65 | 9 | 386 ms |
+
+No CRC errors or spontaneous disconnections occurred during this interval. Both streams recovered after a deliberate WebSocket closure. These short runs do not guarantee continuous acquisition or long-term stability.
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| USB port unavailable | Close other serial applications. Use a data cable and a USB bridge that supports 1,500,000 baud. |
+| Incomplete USB frames or CRC errors | Increase **Network → USB delay (µs)** from 1,500 to 3,000 and click **Apply**. The setting resets after reboot. |
+| Wi-Fi connects but acquisition is unavailable | Verify that the AP uses channels 1–11. Close the Network panel to resume capture. |
+| Error 201, 202, 203 or 204 | Check SSID and coverage for 201, credentials and security for 202, association limits for 203 and handshake timing for 204. A transient failure can clear on retry. |
+| Wi-Fi stream interrupted | Chrome retries while capture is active. Check the receiver address, key and network status. **Health** and **Last reset** open read-only diagnostics on port 80. |
+| A window rejects the requested frequency | Try **Single**, adjust the center or ratio, and resume. A failed window cancels the entire panorama. |
+| Waterfall brightness changes | Select **Manual** contrast and set **Floor** and **Range**. Keep RF gain fixed to compare levels. |
+| Uncertain or missing peaks | Inspect clipping, bin spacing, peak repeatability, sampled time and the longest frame interval. Check a known reference at a second tuning. |
+
+<details>
+<summary>LIVE timing, TCP recovery, GPIO and stored preferences</summary>
 
 **Sampled time per window** estimates the fraction of elapsed time covered by valid snapshots, using the received frame rate and the nominal burst duration. The spectrum CSV keeps its four original columns by default. Enable the extended CSV option in Diagnostics to append the latest unsmoothed capture, detector, gain and sequence.
 
@@ -101,20 +193,16 @@ Peak TCP wait is the longest observed period with pending output and no ACK prog
 
 **Accessory GPIO** is under Network → Maintenance with USB open. GPIO 4, 5, 12, 13 and 14 start in high impedance. Read pins reports the selected drive states. A high or low output can remain active when closing USB. Use High-Z to release it before disconnecting. Only use compatible 3.3 V accessory inputs.
 
-**Diagnostics and measurement limits** shows timing, CRC, clipping estimates, transport recovery and the latest rejected request. Duplicate or stale frames are discarded. Set **Board PLL correction · ppm** using a known reference. A positive correction raises the requested PLL frequency. The default is 0 ppm. The range is ±150 ppm in 0.1 ppm steps.
-
 When local storage is available, Chrome keeps preferences and up to eight recent tuning settings per board ID. Click a setting to recall it. The plot split is saved separately. Moving the HTML file or changing browser profiles may affect permissions and saved preferences.
 
-| Feature | Requirement |
-|---|---|
-| Standard V8 captures | The page retains the V8 `RX` protocol and whole-payload CRC. Older V8 firmware can connect over compatible Wi-Fi. USB requires the fixed 1,500,000 baud application speed. |
-| Per-window CRC, timing and PLL readback | V8.1 with `RX2` support advertised by the board. Otherwise the page uses `RX`. |
-| Compact zoom | V8.1 with `ZCAP` support. |
-| Extended counters and read-only HTTP status | V8.1 firmware. |
-| Audio, tuning gestures, display controls and reconnection | Browser features. Audio uses full I/Q from a live receiver. |
-| LIVE streaming | V8.3 firmware with `live` enabled. On older Wi-Fi firmware, Chrome requests one capture at a time. |
+</details>
 
-V8.5 retains `CAP20`, `SCAN`, `RAW?`, `STAT?`, `PERF?` and `SWEEP?`. Legacy tuning commands use the 2,412–2,462 MHz range. WebSocket clients must still authenticate. The standalone V8.4 page is the intended client.
+## Protocol reference
+
+The standalone V8.5 viewer uses capabilities advertised by the receiver. V8.3 firmware supports LIVE with manual PLL correction. Stored board trim and separate active and saved network reporting require V8.5. Legacy commands include `CAP20`, `SCAN`, `RAW?`, `STAT?`, `PERF?` and `SWEEP?`. Legacy tuning commands use 2,412–2,462 MHz.
+
+<details>
+<summary>Capture commands and status fields</summary>
 
 | V8.5 command | Purpose |
 |---|---|
@@ -130,18 +218,36 @@ V8.5 retains `CAP20`, `SCAN`, `RAW?`, `STAT?`, `PERF?` and `SWEEP?`. Legacy tuni
 | `TICK 42` and `STOP 42` | Renew a 3.2 s lease or stop the stream. The page renews about every 680 ms. Status travels in the same stream roughly every five seconds. Wait for `@42 END` before changing plans. |
 | `REPLAY 42` | Legacy single-request USB capture only. Resend a cached DATA2 or ZDATA1 payload once. |
 
-## Building and flashing
+</details>
 
-To install the supplied binary in Chrome, close both receiver links and exit the demo. Click **Firmware**, select `bin/ESP8266_WebSDRv8.ino.bin`, check the detected ESP8266EX and flash size, then confirm installation. Chrome downloads the integrity-pinned Espressif esptool-js 0.8.3 module from esm.sh on the first board check. The file stays local. The installer writes at address zero without a backup or a full-chip erase. Only install a trusted image. The manual upload path below remains available.
+## Build from source
 
-Open [ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino](ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino) in Arduino IDE with all six headers in the same folder. Use ESP8266 Arduino core 3.1.2, Generic ESP8266 Module, a 26 MHz crystal, 160 MHz CPU, DOUT, 4 MB flash with a 1 MB filesystem, NodeMCU reset, lwIP v2 Higher Bandwidth with features (MSS 1,460) and the default MMU settings. No external libraries are required.
+Open [ESP8266_WebSDRv8.ino](ESP8266_WebSDRv8/ESP8266_WebSDRv8.ino) in Arduino IDE. Keep all six headers beside it in the inner `ESP8266_WebSDRv8` folder. Use ESP8266 Arduino core **3.1.2**, a **26 MHz** crystal, **160 MHz CPU**, **4 MB flash** and default MMU settings.
 
-```text
+### Build profiles
+
+| Setting | D1 mini binary in this folder | Source build used for the bench |
+|---|---|---|
+| Board profile | D1 mini | Generic ESP8266 Module |
+| Flash mode | DIO | DOUT |
+| Flash / filesystem | 4 MB / 2 MB | 4 MB / 1 MB |
+| lwIP TCP MSS | 536 bytes | 1,460 bytes, Higher Bandwidth with features |
+| Image size | 347,072 bytes | 347,088 bytes |
+
+The two builds use the same V8.5 application sources. The published D1 mini binary passed the viewer’s offline image checks. The RF and throughput tests above used the DOUT build. To reproduce those settings, run the following from this README’s directory.
+
+```sh
 arduino-cli compile --fqbn esp8266:esp8266:generic:xtal=160,FlashMode=dout,eesz=4M1M,ResetMethod=nodemcu,ip=hb2f --build-path build ESP8266_WebSDRv8
 ```
 
 Check the linker map after each build. Both `iqStorage` and `_data_start` must start at `0x3FFE8000`, and `_bss_start` must be at or above `0x3FFEA040`. The driver checks this layout at runtime. The radio registers are specific to this hardware and SDK.
 
-Close the browser’s USB connection before uploading. Use the standard ESP8266 ROM startup sequence and flash at 1,500,000 baud once the loader starts. Reopen USB in Chrome after the board restarts. The V8.5 application always runs its UART at 1,500,000 baud, 8N1.
+Published D1 mini image SHA-256
 
-This release builds on V6 NOCOPY, V7 Wi-Fi V4 and the CartoRF experiments. The repository’s GPL applies, with the WebSocket adaptations under [LGPL 2.1 or later](COPYING.LESSER) and the MIT notice in [Radio.h](ESP8266_WebSDRv8/Radio.h). See [VALIDATION.md](VALIDATION.md) for the test scope and limitations.
+```text
+90d7ac6cf78b6e929e3cc85ff3bfef67881045492c5e3a7cdd25f2cd760c7209
+```
+
+## Credits and licenses
+
+ESPBoOm8266 builds on earlier V6, V7 and CartoRF work and credits [ESPARGOS / ESP-WebSDR](https://github.com/ESPARGOS/esp-web-sdr). See the [repository license](../LICENSE). [Radio.h](ESP8266_WebSDRv8/Radio.h) includes the MIT notice for work adapted from SP8ESA. [Socket.h](ESP8266_WebSDRv8/Socket.h) includes attribution for the WebSocket code adapted from Links2004/arduinoWebSockets under LGPL-2.1-or-later.
