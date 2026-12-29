@@ -1,3 +1,6 @@
+<img width="1888" height="903" alt="11111" src="https://github.com/user-attachments/assets/3f176800-7c3b-4f48-bb88-2fce60c06dd8" />
+<img width="842" height="740" alt="22222" src="https://github.com/user-attachments/assets/86e7171f-0add-4fb7-8e84-bf622718a5d8" />
+
 # ESPBoOm8266 · WebSDR V8.5
 
 Use an **ESP8266EX as a receive-only spectrum viewer**. The board captures short bursts of complex I/Q samples. A standalone HTML file in desktop Chrome draws the spectrum and waterfall, combines three overlapping windows and exports the data.
